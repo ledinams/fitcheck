@@ -4,7 +4,8 @@ Protokoll der Arbeitsschritte mit dem KI-Agenten. Grundlage für die KI-Deklarat
 
 - **Tool:** Claude Code (Anthropic), Desktop-App, Modell Claude Fable 5.2
 - **Grundlage:** [Master-Prompt](prompts/00_master-prompt.md) und [AGENTS.md](../AGENTS.md) (über [CLAUDE.md](../CLAUDE.md) eingebunden)
-- **Ab Schritt 11 (01.12.2026):** Claude (Anthropic), Modell Claude Opus 5.5
+- **Schritt 11 (01.12.2026):** Claude (Anthropic), Modell Claude Opus 5.5
+- **Schritt 12 (01.12.2026):** wieder Claude Code mit Claude Fable 5.2
 - **Spalte «Selbst geprüft / geändert»:** Hier trägt der Verfasser ein, was er nach jedem Schritt selbst kontrolliert, getestet oder angepasst hat.
 
 > **Hinweis zum Ablauf am 14.11.2026:** Der Master-Prompt sieht vor, dass der Agent zuerst einen Plan zeigt und nach jedem Schritt auf ein OK wartet. Der Verfasser hat den Agenten in der Sitzung ausdrücklich beauftragt, alles in einem Durchgang fertigzustellen («bitte mache es komplett fertig»). Die Schritte unten wurden deshalb ohne Zwischenstopps direkt nacheinander umgesetzt.
@@ -132,6 +133,39 @@ Protokoll der Arbeitsschritte mit dem KI-Agenten. Grundlage für die KI-Deklarat
 | **Konzepte** | `AGENTS.md` als gemeinsame Regeldatei für verschiedene Agents, Continuous Deployment (Push auf `main` → Netlify baut neu), Umgebungsvariablen ausserhalb des Repositories. |
 | **Commits** | siehe https://github.com/ledinams/fitcheck/commits/main |
 | **Selbst geprüft / geändert** | _TODO (Amsal)_ |
+
+## Schritt 12 – Redesign im «Apple-Stil» nach dem Mockup (Übung 11)
+
+| | |
+|---|---|
+| **Datum** | 01.12.2026 |
+| **Tool / Modell** | Claude Code (Anthropic), Desktop-App, Modell Claude Fable 5.2 |
+| **Auftrag** | «Mir gefällt das Design nicht. Ich möchte es im Apple-Stil haben – so, als würde Steve Jobs diese App machen.» Dazu: den ganzen Code einmal durchgehen und Übung 11 fertig machen. |
+| **Was die KI gemacht hat** | Zuerst den ganzen Code gelesen (alle Seiten, Komponenten, Server-Dateien) und mit dem Mockup aus Übung 10 verglichen. Befund: Das Mockup ist hell und reduziert, der Prototyp war dunkel im Streetwear-Stil. Darum wurde die Gestaltung auf das Mockup zurückgeführt: neue Design-Tokens in `app.css` (Weiss, Hellgrau, Schwarz, ein Orange als Akzent), Systemschrift statt «Archivo Black», schwarze Primärbuttons, graue Kacheln ohne Rahmen, segmentierte Auswahl, Dialog und Meldungen wie im Mockup. Alle 20 Komponenten und alle Seiten wurden angepasst. Neu: `HangerIcon` und `GhostIcon` (selbst gezeichnete Icons, weil es sie in Bootstrap Icons nicht gibt) – die Emojis in der Oberfläche sind weg. Navigation wie im Mockup: Home, Schrank, Würfeln, Outfits, Community (Feed, Battles und Rangliste als Tabs). Rangliste als Podest, Statistik mit grosser Nutzungsquote. Aus dem Mockup neu umgesetzt: «Mit diesem Teil würfeln» auf der Teil-Detailseite (`/builder?item=[id]`). Der Button heisst jetzt überall «Würfeln» statt «Shuffle» (stand so schon in den Regeln). `AGENTS.md`, README und alle Screenshots wurden nachgeführt. |
+| **Kleine Änderungen an der Logik** | `+page.server.js` (Dashboard) lädt zusätzlich das neueste Outfit für die Puppe und das Datum. `feed/+page.server.js` berechnet «vor 2 Std.» (`timeAgoLabel` in `dates.js`). `outfitLogic.js`: neue Funktion `recentlyWorn`, die `usageRate` jetzt benutzt. `db/outfits.js` gibt bei den Teilen eines Outfits auch `createdAt` mit, damit das Gespenst-Symbol bei nie getragenen Teilen stimmt. `builder/+page.server.js` kennt den Parameter `item`. An den Regeln (Validierung, Besitzer-Prüfung, Abstimmen) wurde nichts geändert. |
+| **Konzepte** | CSS-Variablen als Design-Tokens, Bootstrap-Variablen überschreiben, `grid-template-areas` (gleiche Bausteine, andere Anordnung auf Handy und Desktop), `:has()`, `position: sticky`, Kontrast nach WCAG berechnen, `$derived.by`. |
+| **Commits** | `style: Redesign im Apple-Stil nach dem Mockup` (enthält auch «Mit diesem Teil würfeln») · `docs: README, AGENTS.md, KI-Log und Screenshots zum Redesign` |
+| **Selbst geprüft / geändert** | _TODO (Amsal)_ |
+
+**Tests durch die KI am 01.12.2026** (eingebauter Browser, lokale Test-Datenbank im Arbeitsspeicher mit den Seed-Daten):
+
+- Alle Seiten auf Handy-Breite (375 px) und am Desktop (1280 px) angesehen, kein horizontales Scrollen.
+- Durchgeklickt: Anmelden, «Heute getragen», Bewertung im Feed, Stimme im Battle, Würfeln, «Mit diesem Teil würfeln» (Teil ist gesetzt und gesperrt), Outfit speichern, Löschen-Dialog öffnen und abbrechen, Schrank filtern, Profil-Menü.
+- Zwei Testbilder (JPEG, nicht freigestellt) über die echte Action hochgeladen: Sie erscheinen als Sticker auf der Puppe.
+- Kontraste nachgerechnet: Text mind. 4.5:1, grosse Zahlen und Symbole mind. 3:1.
+- `npm run build` läuft ohne Fehler und ohne Warnungen.
+
+**Dabei gefundene und behobene Fehler:**
+
+| Fehler | Ursache | Lösung |
+|---|---|---|
+| Würfel-Button auf dem Handy unter dem Bildschirmrand | Einstellungen standen zwischen Puppe und Button | Reihenfolge geändert: Button direkt unter der Puppe (`grid-template-areas`) |
+| «Heute getragen» auf dem Handy erst nach Scrollen sichtbar | Puppe war zu gross | Puppe auf dem Handy kleiner |
+| Zeile in «Schrankhüter» ragte rechts hinaus | Grid-Spalte wuchs mit langem Namen | `minmax(0, 1fr)` |
+| Badge «Öffentlich» verdeckte den Kopf der Puppe | Badge lag oben links über der Puppe | kleiner Kreis mit Weltkugel oben rechts |
+| Graue Flammen kaum erkennbar | Kontrast 2.96:1 | dunkleres Grau (3.3:1) |
+
+**Nicht getestet:** echte Handys, Bedienung nur mit Tastatur und Screenreader, Betrieb mit MongoDB Atlas (lokal gibt es keinen Zugang zur Atlas-Adresse).
 
 ---
 

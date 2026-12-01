@@ -61,19 +61,39 @@ npm run seed     # Demo-Daten in die Datenbank schreiben (braucht .env mit DB_UR
 - Validierung in jeder Action mit `fail(400, { error, values })` – das Formular behält die Eingaben.
 - Keine Secrets im Repository: `DB_URI` steht nur in `.env` (lokal) bzw. in Netlify.
 
-## Design-Tokens (in `src/app.css`)
+## Design («Apple-Stil» nach dem Mockup aus Übung 10)
+
+Seit dem 01.12.2026 gilt das helle, reduzierte Design aus dem Mockup. Der Abschnitt «Design» im
+Master-Prompt (dunkles Streetwear-Design) ist damit überholt.
+
+**Tokens (in `src/app.css`)**
 
 | Token | Wert | Verwendung |
 |---|---|---|
-| `--fc-bg` | `#0b0b0f` | Seitenhintergrund |
-| `--fc-card` | `#16161d` | Karten |
-| `--fc-text` | `#f5f5f7` | Text |
-| `--fc-muted` | `#9a9aa5` | gedämpfter Text |
-| `--fc-accent` | `#c6ff3d` | Electric Lime – der eine Akzent (Primärbuttons, aktive Zustände) |
-| `--fc-pink` | `#ff3d8b` | Hot Pink – nur im Battle-Bereich |
-| `--fc-radius` | `20px` | grosse Rundungen |
+| `--fc-bg` | `#ffffff` | Seitenhintergrund |
+| `--fc-card` | `#f4f4f2` | Karten und Kacheln (warmes Hellgrau) |
+| `--fc-surface` | `#ffffff` | weisse Fläche auf einer grauen Karte (Inputs, Buttons, Bilder) |
+| `--fc-ink` | `#111111` | Text, Primärbuttons, aktive Zustände |
+| `--fc-muted` | `#6e6e73` | gedämpfter Text |
+| `--fc-accent` | `#ff5b2e` | Orange – der EINE Akzent (vergessene Teile, Flammen, Schalter, «Live») |
+| `--fc-accent-text` | `#c93a12` | dunkleres Orange für kleinen Text (Kontrast) |
+| `--fc-danger` | `#d92d32` | Rot – nur für Löschen und Fehler |
+| `--fc-radius` | `24px` | grosse Rundungen (Karten), `--fc-radius-sm` = 14 px (Buttons, Inputs) |
 
-- Schriften: «Archivo Black» für Titel, «Inter» für Text (Google Fonts, OFL).
+**Regeln**
+
+- **Weniger ist mehr:** viel Weissraum, keine Farbverläufe, keine Rahmen um Karten, Schatten nur für
+  schwebende Elemente (Menü, Dialog, Toast).
+- **Ein Primärbutton pro Ansicht:** schwarz (`.btn-primary`). Nebenaktionen sind hellgrau (`.btn-ghost`),
+  «Löschen» ist ein roter Text-Button (`.btn-text-danger`).
+- **Orange sparsam:** nur dort, wo es etwas zu tun oder zu beachten gibt. Nie als Fläche für Buttons.
+- **Schrift:** Systemschrift (auf Apple-Geräten San Francisco), sonst «Inter» (Google Fonts, OFL).
+  Titel fett und eng gesetzt, normale Gross-/Kleinschreibung (keine Versalien-Titel).
+- **Icons statt Emojis:** Bootstrap Icons, dazu die zwei selbst gezeichneten Icons `HangerIcon`
+  (Kleiderbügel) und `GhostIcon` (Gespenst = «vergessen»). Keine Emojis in der Oberfläche.
+- **Bausteine aus `app.css` wiederverwenden** statt neu erfinden: `.fc-card`, `.fc-card-outline`,
+  `.fc-chip`, `.fc-segments`, `.fc-badge`, `.fc-round-btn`, `.fc-topbar` / `.fc-back`, `.fc-grid`.
+- Auf einer grauen Karte sind Inputs, Chips und `.btn-ghost` automatisch weiss (Regeln `.fc-card ...`).
 - Motion dezent und schnell (max. 600 ms), `prefers-reduced-motion` respektieren.
 
 ## Usability-Regeln (wichtiger als Effekte)
@@ -83,7 +103,8 @@ npm run seed     # Demo-Daten in die Datenbank schreiben (braucht .env mit DB_UR
 - Leerzustände mit `EmptyState` und einem klaren nächsten Schritt.
 - Bestätigung vor dem Löschen (`ConfirmDialog`).
 - Touch-Ziele mind. 44 px, Labels für alle Inputs, sichtbarer Fokus, Alt-Texte.
-- Einheitliche Begriffe: immer **«Teil»** (nie «Item» oder «Kleidungsstück» in der Oberfläche), «Outfit», «Würfeln», «Heute getragen».
+- Einheitliche Begriffe: immer **«Teil»** (nie «Item» oder «Kleidungsstück» in der Oberfläche), «Outfit», «Würfeln» (nie «Shuffle»), «Heute getragen».
+- Kontrast: Text mind. 4.5:1, grosse Zahlen und Icons mind. 3:1 (bei neuen Farben nachrechnen).
 - Sprache der App: Deutsch, locker, aber verständlich.
 
 ## Arbeitsweise
@@ -94,7 +115,7 @@ npm run seed     # Demo-Daten in die Datenbank schreiben (braucht .env mit DB_UR
 3. Nach jedem Schritt in 3–5 Sätzen erklären, was gebaut wurde und welches Konzept dahintersteckt.
 4. Jeden Schritt in [docs/ki-log.md](docs/ki-log.md) eintragen (Datum, Auftrag, was gemacht wurde, Platz für die eigene Prüfung).
 5. Keine fremden Bilder, Fonts oder Icons ohne Lizenz. Alles Verwendete steht im README-Anhang (Kap. 7).
-6. Das Referenz-Mockup aus Übung 10 liegt in `docs/mockup/`. Layout und Flows richten sich danach;
-   bewusste Abweichungen (z. B. Farbschema) werden im README (Kap. 3.4.1) begründet.
+6. Das Referenz-Mockup aus Übung 10 liegt in `docs/mockup/`. Layout, Flows und Gestaltung richten sich
+   danach; bewusste Abweichungen werden im README (Kap. 3.4.1) begründet.
 7. Deployment: Netlify baut bei jedem Push auf `main` automatisch (Einstellungen in `netlify.toml`).
    `DB_URI` ist nur in Netlify gesetzt (Site configuration → Environment variables), nie im Repository.

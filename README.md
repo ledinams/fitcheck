@@ -53,10 +53,10 @@ FitCheck ist ein digitaler Kleiderschrank fürs Handy. Man fotografiert seine Te
 
 - **Kernfunktionalität:**
   1. **Schrank füllen:** Teil fotografieren → Name und Kategorie wählen → speichern. Nur drei Pflichtfelder, damit das Erfassen schnell geht. Teile lassen sich ansehen, filtern, suchen, bearbeiten und löschen.
-  2. **Outfit würfeln:** Im Builder stellt der «Shuffle» ein Outfit auf der Puppe zusammen. Der Zufall ist **gewichtet**: Teile, die lange nicht getragen wurden, kommen öfter («Vergessene Teile zurückholen»). Einzelne Teile kann man mit einem Schloss sperren und weiterwürfeln – oder alles von Hand in den Karussells auswählen.
+  2. **Outfit würfeln:** Im Builder stellt der Würfel ein Outfit auf der Puppe zusammen. Der Zufall ist **gewichtet**: Teile, die lange nicht getragen wurden, kommen öfter («Vergessene Teile zurückholen»). Einzelne Teile kann man mit einem Schloss sperren und weiterwürfeln – oder alles von Hand in den Karussells auswählen.
   3. **Speichern & «Heute getragen»:** Outfits werden gespeichert. Ein Tipp auf «Heute getragen» erhöht den Tragezähler aller Teile und setzt «zuletzt getragen» auf heute.
   4. **Überblick:** Das Dashboard zeigt Anzahl Teile, Outfits, vergessene Teile und die Nutzungsquote. Die Statistik zeigt Top-Teile, Schrankhüter und den Verlauf.
-  5. **Community:** Outfits können öffentlich geteilt, im Feed mit 1–5 🔥 bewertet und in Fit-Battles gegeneinander gestellt werden.
+  5. **Community:** Outfits können öffentlich geteilt, im Feed mit 1–5 Flammen bewertet und in Fit-Battles gegeneinander gestellt werden.
 - **Annahmen [Optional]:**
   - Wer wenig Pflichtfelder ausfüllen muss, erfasst mehr Teile (darum nur Foto, Name, Kategorie).
   - Ein gewichteter Zufall bringt vergessene Teile zurück in die Rotation, ohne dass man selbst daran denken muss.
@@ -112,37 +112,38 @@ Die Durchführung erfolgt phasenbasiert; dokumentiert die wichtigsten Ergebnisse
   | `/closet/new` | Teil hinzufügen |
   | `/closet/[id]` | Teil-Detail mit Tragehistorie |
   | `/closet/[id]/edit` | Teil bearbeiten |
-  | `/builder` | Outfit-Builder mit Shuffle (`?outfit=[id]` = bestehendes Outfit bearbeiten) |
+  | `/builder` | Outfit-Builder mit Würfel (`?outfit=[id]` = bestehendes Outfit bearbeiten, `?item=[id]` = mit einem bestimmten Teil würfeln) |
   | `/outfits` | Meine Outfits |
   | `/outfits/[id]` | Outfit-Detail mit «Heute getragen» |
   | `/feed` | Öffentliche Outfits bewerten |
   | `/battles`, `/battles/new`, `/battles/[id]` | Battle-Übersicht, Battle starten, VS-Screen |
-  | `/leaderboard` | Rangliste «Härtester Fit der Woche» |
+  | `/leaderboard` | Rangliste «Top-Fits dieser Woche» |
   | `/stats` | Statistik |
 
-  **Navigation (mobile-first):** Auf dem Handy liegt unten eine Bottom-Navigation mit fünf Punkten (Home, Schrank, 🎲 Würfeln, Outfits, Battles). «Würfeln» ist als grosser Knopf in der Mitte hervorgehoben, weil es die wichtigste Aktion ist. Feed, Rangliste und Statistik sind über die Community-Tabs bzw. das Profil-Menü erreichbar. Ab 992 px Breite ersetzt eine Top-Navigation mit allen acht Punkten die Bottom-Navigation. Der aktive Punkt ist farbig markiert, Detailseiten haben einen «Zurück»-Link.
+  **Navigation (mobile-first):** Auf dem Handy liegt unten eine Bottom-Navigation mit fünf Punkten (Home, Schrank, Würfeln, Outfits, Community) – gleich wie im Mockup. «Würfeln» ist als schwarzes Quadrat in der Mitte hervorgehoben, weil es die wichtigste Aktion ist. «Community» fasst Feed, Battles und Rangliste zusammen; gewechselt wird über eine segmentierte Auswahl oben auf der Seite. Die Statistik ist über das Profil-Menü und die Zahlenreihe auf dem Dashboard erreichbar. Ab 992 px Breite ersetzt eine Top-Navigation mit sechs Punkten (dieselben fünf plus Statistik) die Bottom-Navigation. Der aktive Punkt ist schwarz und fett markiert, Detailseiten haben oben links einen «Zurück»-Link mit dem Namen der übergeordneten Seite.
 
 - **User Interface Design:**
 
   | Screen | Erläuterung |
   |---|---|
-  | ![Start-Seite](docs/screenshots/01-start.jpg) | **Start:** Eine einzige Frage, ein Feld, ein Button. Rechts die leere Puppe als Vorgeschmack. |
-  | ![Dashboard](docs/screenshots/02-dashboard.jpg) | **Dashboard:** Begrüssung mit dem grossen CTA «Outfit würfeln», darunter vier Kennzahlen als Kacheln. |
-  | ![Kleiderschrank](docs/screenshots/03-schrank.jpg) | **Schrank:** Karten-Raster mit Suche, Sortierung und Kategorie-Chips. Das 👻-Badge markiert vergessene Teile. |
-  | ![Teil hinzufügen](docs/screenshots/04-teil-hinzufuegen.jpg) | **Teil hinzufügen:** Links das Foto mit Vorschau, rechts die drei Pflichtfelder. Optionale Angaben sind klar abgesetzt. |
-  | ![Outfit-Builder](docs/screenshots/06-builder.jpg) | **Builder:** Links die Puppe mit Pose, Filtern und Shuffle, rechts pro Slot ein Karussell mit Schloss. |
-  | ![Outfit-Detail](docs/screenshots/07-outfit-detail.jpg) | **Outfit-Detail:** Die Hauptaktion «Heute getragen» ist der grösste Button. |
-  | ![Battle](docs/screenshots/10-battle-vs.jpg) | **VS-Screen:** Zwei Puppen, grosses «VS», ein Tipp pro Stimme. Pink ist die Farbe des Battle-Bereichs. |
-  | ![Handy](docs/screenshots/15-handy-dashboard.jpg) | **Handy-Ansicht:** Bottom-Navigation mit hervorgehobenem Würfel. |
+  | ![Start-Seite](docs/screenshots/01-start.jpg) | **Start:** Oben die Puppe als Bühne, darunter eine klare Aussage, ein Feld und ein Button. |
+  | ![Dashboard](docs/screenshots/02-dashboard.jpg) | **Dashboard (Desktop):** Begrüssung mit Datum, eine grosse Karte mit der Hauptaktion «Outfit würfeln», darunter vier Kennzahlen in einer Zeile. |
+  | ![Kleiderschrank](docs/screenshots/03-schrank.jpg) | **Schrank:** Raster aus grauen Kacheln mit Suche, Sortierung und Kategorie-Chips. Das Badge «Vergessen» mit dem Gespenst markiert lange nicht getragene Teile. |
+  | ![Teil hinzufügen](docs/screenshots/04-teil-hinzufuegen.jpg) | **Teil hinzufügen:** Foto mit Vorschau, darunter die Pflichtfelder Name und Kategorie. Optionale Angaben stehen abgesetzt in einer grauen Karte. |
+  | ![Outfit-Builder](docs/screenshots/06-builder.jpg) | **Würfeln (Desktop):** Links die Puppe mit Pose, Filtern und dem Würfel-Button, rechts pro Slot ein Karussell mit Schloss. |
+  | ![Outfit-Detail](docs/screenshots/07-outfit-detail.jpg) | **Outfit-Detail:** Die Hauptaktion «Heute getragen» ist der einzige schwarze Button. «Löschen» steht als roter Text ganz unten. |
+  | ![Battle](docs/screenshots/10-battle-vs.jpg) | **VS-Screen:** Zwei Puppen, «VS» in der Mitte, ein Tipp pro Stimme. |
+  | ![Handy](docs/screenshots/15-handy-dashboard.jpg) | **Dashboard (Handy):** dieselbe Seite mit Bottom-Navigation; der Würfel in der Mitte ist hervorgehoben. |
 
-  Weitere Screenshots liegen in [docs/screenshots/](docs/screenshots/). _TODO (Amsal): Nach dem Deployment bei Bedarf durch Screenshots der Live-App ersetzen._
+  Weitere Screenshots liegen in [docs/screenshots/](docs/screenshots/). Alle Screenshots stammen vom 01.12.2026 (nach dem Redesign) und zeigen die App mit den Demo-Daten aus dem Seed-Script. _TODO (Amsal): Nach dem Deployment bei Bedarf durch Screenshots der Live-App ersetzen._
 
 - **Designentscheidungen:**
-  - **Dunkles Streetwear-Design mit einem Akzent:** Fast-Schwarz als Hintergrund, Electric Lime (`#c6ff3d`) als einzige knallige Farbe für Primäraktionen und aktive Zustände. Hot Pink (`#ff3d8b`) ist dem Battle-Bereich vorbehalten – so erkennt man sofort, wo man ist. Alle Farben sind CSS-Variablen in [src/app.css](src/app.css) und auf die Bootstrap-Variablen gemappt.
+  - **Heller «Apple-Stil» mit einem Akzent:** Weisser Hintergrund, hellgraue Karten (`#f4f4f2`), fast schwarzer Text. Primäraktionen sind schwarze Buttons – pro Ansicht möglichst nur einer. Orange (`#ff5b2e`) ist die einzige Farbe und steht nur dort, wo es etwas zu beachten gibt (vergessene Teile, Flammen, «Live», die eigene Stimme). Als Schrift dient die Systemschrift des Geräts (auf Apple-Geräten San Francisco), sonst «Inter». Alle Farben sind CSS-Variablen in [src/app.css](src/app.css) und auf die Bootstrap-Variablen gemappt.
+  - **Icons statt Emojis:** Bootstrap Icons, ergänzt durch zwei selbst gezeichnete Icons (Kleiderbügel als Logo und für «Schrank», Gespenst für «vergessen»). So sieht die App auf jedem Gerät gleich aus.
   - **Die Puppe als Herzstück:** Eine selbst gezeichnete, geschlechtsneutrale SVG-Silhouette. Teile liegen in prozentual positionierten Zonen, damit die Puppe in jeder Grösse funktioniert (Detailseite, Mini-Karte, Battle).
   - **Usability vor Effekten:** Jede Aktion gibt Feedback (Toast, Inline-Fehler, Lade-Zustand am Button). Leerzustände nennen immer den nächsten Schritt. Vor dem Löschen kommt ein Bestätigungsdialog. Touch-Ziele sind mindestens 44 px gross, Fokus ist sichtbar, `prefers-reduced-motion` schaltet Animationen ab.
   - **Einheitliche Sprache:** In der ganzen App heisst es «Teil», «Outfit», «Würfeln», «Heute getragen».
-  - **Abweichung vom Mockup (Übung 10):** Das [Referenz-Mockup](docs/mockup/) ist hell und reduziert gestaltet. Informationsarchitektur und Workflows (Outfit würfeln → speichern → «Heute getragen», Teil erfassen, Battle) wurden übernommen, das Farbschema im Prototyp aber auf ein dunkles Streetwear-Design umgestellt (gemäss Übung 11 erlaubt: «darf beliebig angepasst oder erweitert werden»). _TODO (Amsal): Begründung in eigenen Worten ergänzen._
+  - **Abgleich mit dem Mockup (Übung 10):** Die erste Version des Prototyps (14.11.2026) war dunkel im Streetwear-Stil gestaltet und wich damit vom hellen, reduzierten [Referenz-Mockup](docs/mockup/) ab. Am 01.12.2026 wurde die Gestaltung auf das Mockup zurückgeführt: Farben, Typografie, Bottom-Navigation, Kacheln, Listen, Bestätigungsdialog und Meldungen entsprechen jetzt den Mockup-Screens (siehe [KI-Log, Schritt 12](docs/ki-log.md)). Bewusste Abweichungen: (1) Im Builder bleibt pro Slot ein Karussell mit allen Teilen statt der Pfeile aus dem Mockup – so sieht man die ganze Auswahl auf einen Blick. (2) «Teil hinzufügen» ist ein Formular mit Chips statt einer Liste mit Auswahl-Seiten – das ist im Browser schneller zu bedienen. (3) Es gibt eine schmale Kopfzeile mit Logo und Profil-Menü, die im Mockup fehlt – darüber wechselt man das Profil. (4) Der Name des Outfits wird direkt im Builder eingegeben statt in einem eigenen Blatt. _TODO (Amsal): Begründung in eigenen Worten ergänzen._
   - **Wenig Pflichtfelder:** Farbe wird aus dem Foto vorgeschlagen, Anlass und Saison sind freiwillig. Teile ohne Angabe passen im Filter zu allem.
 
 #### 3.4.2. Umsetzung (Technik)
@@ -150,7 +151,7 @@ Die Durchführung erfolgt phasenbasiert; dokumentiert die wichtigsten Ergebnisse
 - **Technologie-Stack:** SvelteKit 3 (verbindliche Vorgabe) mit Svelte 5 (Runes), JavaScript, Vite 8.
   - `@sveltejs/adapter-netlify` – Deployment auf Netlify (Vorgabe aus Übung 7).
   - `mongodb` – offizieller MongoDB-Treiber, einzige Laufzeit-Abhängigkeit. Begründung: Vorgabe des Moduls (MongoDB Atlas).
-  - Bootstrap 5.3 und Bootstrap Icons per CDN, Google Fonts «Archivo Black» und «Inter».
+  - Bootstrap 5.3 und Bootstrap Icons per CDN. Schrift: Systemschrift des Geräts, als Ersatz «Inter» von Google Fonts.
   - **Keine weiteren npm-Pakete:** Bildverkleinerung (Canvas), Diagramme (SVG/CSS), Dialoge (`<dialog>`) und Toasts sind selbst umgesetzt.
 - **Tooling:** VS Code, Git/GitHub, Netlify, MongoDB Atlas, Node.js 24. _TODO (Amsal): eigene Erweiterungen/Tools ergänzen._ Der Einsatz von KI ist in Kap. 6 beschrieben.
 - **Vorgehen bei der Implementierung:** Die Umsetzung folgte den Phasen aus dem [Master-Prompt](docs/prompts/00_master-prompt.md): zuerst Setup und Datenbank-Schicht, dann Phase 1 (Profil, Schrank, Builder, Outfits, Dashboard), dann Phase 2 (Feed, Battles, Rangliste, Statistik), am Schluss Seed-Script und Dokumentation. Nach jedem Block wurde `npm run build` ausgeführt und die Funktion im Browser geprüft (Desktop- und Handy-Breite). Die einzelnen Schritte, Prüfungen und gefundenen Fehler stehen im [KI-Log](docs/ki-log.md). Zusammenspiel von eigener Arbeit und KI: siehe Kap. 6. _TODO (Amsal): eigene Prüf- und Überarbeitungsschritte ergänzen._
@@ -163,13 +164,14 @@ Die Durchführung erfolgt phasenbasiert; dokumentiert die wichtigsten Ergebnisse
     | Komponente | Aufgabe |
     |---|---|
     | `Mannequin` | Puppe mit Zonen, Posen und klickbaren Slots |
-    | `OutfitBuilder`, `SlotCarousel` | Builder mit Shuffle, Karussell pro Slot mit Schloss |
+    | `OutfitBuilder`, `SlotCarousel` | Builder mit Würfel, Karussell pro Slot mit Schloss |
     | `ItemForm`, `ImageUpload` | Formular für Teile, Foto-Upload mit Vorschau |
     | `ItemCard`, `OutfitCard`, `BattleCard` | Karten für Listen |
     | `BattleVs`, `RatingFlames`, `CommunityTabs` | VS-Screen, Bewertung, Community-Navigation |
     | `BarList`, `UsageChart` | Diagramme der Statistik (CSS bzw. SVG) |
     | `TopNav`, `BottomNav` | Navigation für Desktop bzw. Handy |
     | `Toast`, `ConfirmDialog`, `EmptyState`, `SubmitButton`, `FilterChips` | Feedback und Bedienelemente |
+    | `HangerIcon`, `GhostIcon` | selbst gezeichnete Icons (Kleiderbügel, Gespenst für «vergessen») |
 
 - **Daten & Schnittstellen:**
   - **Datenbank:** MongoDB Atlas, Datenbank `FitCheckDB`. Zugriff nur auf dem Server über [src/lib/server/db.js](src/lib/server/db.js), das die Funktionen aus [src/lib/server/db/](src/lib/server/db/) (eine Datei pro Collection) sammelt.
@@ -231,17 +233,17 @@ Dokumentiert hier Erweiterungen über den Mindestumfang hinaus.
 ### 4.1 Software-Erweiterungen
 
 #### 4.1.1 Gewichteter Randomizer mit Lock («Vergessene Teile zurückholen»)
-- **Beschreibung & Nutzen:** Der Shuffle würfelt nicht rein zufällig, sondern bevorzugt Teile, die lange nicht getragen wurden. Mit dem Schloss bleiben einzelne Teile beim nächsten Wurf gleich. Filter für Anlass und Saison grenzen die Auswahl ein. Nutzen: Vergessene Teile kommen von selbst zurück in die Rotation – das ist die Kern-Idee der App.
+- **Beschreibung & Nutzen:** Der Würfel wählt nicht rein zufällig, sondern bevorzugt Teile, die lange nicht getragen wurden. Mit dem Schloss bleiben einzelne Teile beim nächsten Wurf gleich. Filter für Anlass und Saison grenzen die Auswahl ein. Nutzen: Vergessene Teile kommen von selbst zurück in die Rotation – das ist die Kern-Idee der App.
 - **Abgrenzung zum Mindestumfang:** Der Mindestumfang verlangt Daten anzeigen, erstellen und bearbeiten. Ein Algorithmus, der aus den Trage-Daten Vorschläge berechnet, geht darüber hinaus.
-- **Umsetzung:** Gewicht pro Teil = `1 + Tage seit zuletzt getragen`, höchstens 60 (nie getragen = 60). Reine Funktionen in [src/lib/outfitLogic.js](src/lib/outfitLogic.js): `itemWeight`, `pickWeighted` (Glücksrad-Prinzip), `matchesFilter`, `shuffleOutfit`. Die Slot-Machine-Animation (ca. 600 ms) und das Schloss stecken in [OutfitBuilder.svelte](src/lib/components/OutfitBuilder.svelte) (Funktion `shuffle`) und [SlotCarousel.svelte](src/lib/components/SlotCarousel.svelte). Der Schalter «Vergessene Teile zurückholen» ist standardmässig an.
-- **Nachweise:** ![Builder nach dem Shuffle](docs/screenshots/06-builder.jpg) Der Wurf enthält mehrere Teile mit 👻-Badge (lange nicht getragen). Geprüft am 14.11.2026 im Browser: Shuffle, Schloss, Filter und Speichern.
+- **Umsetzung:** Gewicht pro Teil = `1 + Tage seit zuletzt getragen`, höchstens 60 (nie getragen = 60). Reine Funktionen in [src/lib/outfitLogic.js](src/lib/outfitLogic.js): `itemWeight`, `pickWeighted` (Glücksrad-Prinzip), `matchesFilter`, `shuffleOutfit`. Die Slot-Machine-Animation (ca. 600 ms) und das Schloss stecken in [OutfitBuilder.svelte](src/lib/components/OutfitBuilder.svelte) (Funktion `shuffle`) und [SlotCarousel.svelte](src/lib/components/SlotCarousel.svelte). Der Schalter «Vergessene Teile zurückholen» ist standardmässig an. Von der Detailseite eines Teils aus startet «Mit diesem Teil würfeln» den Builder mit genau diesem Teil (gesperrt) und würfelt den Rest dazu (`/builder?item=[id]`, siehe [builder/+page.server.js](src/routes/builder/+page.server.js)).
+- **Nachweise:** ![Builder nach dem Würfeln](docs/screenshots/06-builder.jpg) Der Wurf enthält Teile mit dem Gespenst-Symbol (lange nicht getragen). Geprüft am 14.11.2026 und erneut am 01.12.2026 im Browser: Würfeln, Schloss, Filter, «Mit diesem Teil würfeln» und Speichern.
 - **Bezug zur Evaluation:** _TODO (Amsal): nach dem Usability-Test ergänzen. Andernfalls: «Nein»._
 
 #### 4.1.2 Mannequin-Darstellung mit Posen
 - **Beschreibung & Nutzen:** Outfits werden nicht als Liste, sondern auf einer Puppe gezeigt. Freigestellte Bilder sehen aus wie angezogen, normale Fotos erscheinen als «Sticker» mit weissem Rand. Drei Posen (Standard, Hand an der Hüfte, Walk) lockern die Darstellung auf. Nutzen: Man sieht auf einen Blick, wie die Teile zusammen wirken.
 - **Abgrenzung zum Mindestumfang:** Eine eigene visuelle Darstellungsform mit selbst gezeichneter Grafik statt einer einfachen Daten-Anzeige.
 - **Umsetzung:** [Mannequin.svelte](src/lib/components/Mannequin.svelte): SVG-Silhouette aus wenigen Formen (`SHAPES` pro Pose), darüber absolut positionierte Zonen in Prozent (`BASE_ZONES`, `POSE_ZONES`), Ebenen-Reihenfolge über `z-index`. Leere Slots zeigen im Builder ein «+», das zum passenden Karussell springt.
-- **Nachweise:** ![Outfit auf der Puppe](docs/screenshots/07-outfit-detail.jpg) ![Mini-Puppen in der Outfit-Liste (Handy)](docs/screenshots/16-handy-outfits.jpg) ![Normale Fotos als Sticker](docs/screenshots/17-sticker-fotos.png)
+- **Nachweise:** ![Outfit auf der Puppe](docs/screenshots/07-outfit-detail.jpg) ![Mini-Puppen in der Outfit-Liste (Handy)](docs/screenshots/16-handy-outfits.jpg) ![Normale Fotos als Sticker (zwei Testbilder)](docs/screenshots/17-sticker-fotos.jpg)
 - **Bezug zur Evaluation:** _TODO (Amsal). Andernfalls: «Nein»._
 
 #### 4.1.3 Bild-Upload mit Client-Komprimierung und Bild-Endpoint
@@ -252,14 +254,14 @@ Dokumentiert hier Erweiterungen über den Mindestumfang hinaus.
 - **Bezug zur Evaluation:** _TODO (Amsal). Andernfalls: «Nein»._
 
 #### 4.1.4 Community-Feed mit Bewertungen
-- **Beschreibung & Nutzen:** Outfits können öffentlich gestellt werden und erscheinen im Feed. Andere bewerten mit 1–5 🔥. Angezeigt werden Durchschnitt und Anzahl, sortierbar nach «Neu» und «Top bewertet». Nutzen: ehrliches, schnelles Feedback.
+- **Beschreibung & Nutzen:** Outfits können öffentlich gestellt werden und erscheinen im Feed. Andere bewerten mit 1–5 Flammen. Angezeigt werden Durchschnitt und Anzahl, sortierbar nach «Neu» und «Top bewertet». Nutzen: ehrliches, schnelles Feedback.
 - **Abgrenzung zum Mindestumfang:** Mehrbenutzer-Funktion mit Regeln (eigene Outfits nicht bewertbar, eine Bewertung pro User und Outfit, nachträglich änderbar).
 - **Umsetzung:** [feed/+page.server.js](src/routes/feed/+page.server.js) (Action `rate`), [db/ratings.js](src/lib/server/db/ratings.js) (`rateOutfit` mit Upsert, `getRatingSummary`), [RatingFlames.svelte](src/lib/components/RatingFlames.svelte).
 - **Nachweise:** ![Feed](docs/screenshots/08-feed.jpg) Die Regeln wurden am 14.11.2026 serverseitig geprüft: Bewertung des eigenen Outfits und Werte ausserhalb 1–5 werden mit Status 400 abgelehnt.
 - **Bezug zur Evaluation:** _TODO (Amsal). Andernfalls: «Nein»._
 
 #### 4.1.5 Fit-Battles mit Abstimmung und Rangliste
-- **Beschreibung & Nutzen:** Zwei öffentliche Outfits treten gegeneinander an. Nur Dritte dürfen abstimmen, pro Person eine Stimme. Nach der Stimme erscheinen animierte Prozent-Balken. Ein Battle endet nach 10 Stimmen oder 48 Stunden, der Gewinner bekommt Krone und Konfetti. Die Rangliste zeigt den «härtesten Fit der Woche». Nutzen: spielerischer Anreiz, Outfits zu teilen.
+- **Beschreibung & Nutzen:** Zwei öffentliche Outfits treten gegeneinander an. Nur Dritte dürfen abstimmen, pro Person eine Stimme. Nach der Stimme erscheinen animierte Prozent-Balken. Ein Battle endet nach 10 Stimmen oder 48 Stunden, der Gewinner bekommt ein Gewinner-Badge und Konfetti. Die Rangliste zeigt die «Top-Fits dieser Woche» als Podest. Nutzen: spielerischer Anreiz, Outfits zu teilen.
 - **Abgrenzung zum Mindestumfang:** Eigener Spielmodus mit Zuständen (offen/beendet), Zeitlimit, Berechtigungen und Auswertung.
 - **Umsetzung:** [db/battles.js](src/lib/server/db/battles.js) (`createBattle`, `voteBattle`, lazy Schliessen), [battleView.js](src/lib/server/battleView.js) (Aufbereitung für die Anzeige), [BattleVs.svelte](src/lib/components/BattleVs.svelte), Routen unter [src/routes/battles/](src/routes/battles/) und [leaderboard/+page.server.js](src/routes/leaderboard/+page.server.js).
 - **Nachweise:** ![VS-Screen](docs/screenshots/10-battle-vs.jpg) ![Beendetes Battle mit Gewinner](docs/screenshots/11-battle-gewinner.jpg) ![Rangliste](docs/screenshots/12-rangliste.jpg) Geprüft am 14.11.2026: Stimme abgeben, Stimme im eigenen Battle (wird abgelehnt), Battle mit zufälligem Gegner starten.
@@ -269,7 +271,7 @@ Dokumentiert hier Erweiterungen über den Mindestumfang hinaus.
 - **Beschreibung & Nutzen:** Die Statistik zeigt Nutzungsquote (auch im Zeitverlauf), die fünf meistgetragenen Teile, die Verteilung nach Kategorie und die «Schrankhüter». Nutzen: Man sieht schwarz auf weiss, was man wirklich trägt.
 - **Abgrenzung zum Mindestumfang:** Auswertung und Visualisierung der Daten statt reiner Anzeige.
 - **Umsetzung:** Reine Funktionen in [stats.js](src/lib/stats.js) (`usageHistory`, `shelfWarmers`, `topWorn`, `countByCategory`). Diagramme ohne Chart-Library: [BarList.svelte](src/lib/components/BarList.svelte) (CSS) und [UsageChart.svelte](src/lib/components/UsageChart.svelte) (SVG, mit Tooltip und Tabellen-Ansicht als barrierefreie Alternative).
-- **Nachweise:** ![Statistik](docs/screenshots/13-statistik.jpg) ![Diagramme und Schrankhüter](docs/screenshots/14-statistik-diagramme.jpg)
+- **Nachweise:** ![Statistik](docs/screenshots/13-statistik.jpg) ![Schrankhüter und Verlauf](docs/screenshots/14-statistik-diagramme.jpg)
 - **Bezug zur Evaluation:** _TODO (Amsal). Andernfalls: «Nein»._
 
 #### 4.1.7 Profil light: Mehrbenutzerbetrieb ohne Passwort
@@ -326,7 +328,7 @@ Dokumentiert hier Erweiterungen über den Mindestumfang hinaus.
   │   ├── seed.js                Demo-Daten anlegen
   │   └── demoGarments.js        selbst gezeichnete SVG-Kleider
   └── src/
-      ├── app.html               HTML-Rahmen (Bootstrap, Icons, Fonts per CDN)
+      ├── app.html               HTML-Rahmen (Bootstrap, Icons, Schrift per CDN)
       ├── app.css                Design-Tokens und globale Styles
       ├── env.js                 Definition der Umgebungsvariablen
       ├── hooks.server.js        User aus dem Cookie lesen
@@ -336,7 +338,7 @@ Dokumentiert hier Erweiterungen über den Mindestumfang hinaus.
       │   ├── stats.js           Auswertungen (reine Funktionen)
       │   ├── imageTools.js      Bildverkleinerung im Browser
       │   ├── dates.js, colors.js, toast.svelte.js
-      │   ├── components/        20 Svelte-Komponenten
+      │   ├── components/        22 Svelte-Komponenten
       │   └── server/            db.js, db/*.js, session.js, itemForm.js, battleView.js
       └── routes/                Seiten (siehe Kap. 3.4.1) und /api/images/[id]
   ```
@@ -351,7 +353,7 @@ Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im 
 > **TODO (Amsal):** Dieses Kapitel prüfen und mit der eigenen Sicht ergänzen. Die Angaben unten beschreiben, was der KI-Agent am 14.11.2026 gemacht hat (Details im [KI-Log](docs/ki-log.md)).
 
 ### 6.1 KI-Tools
-- **Eingesetzte Tools**: Claude Code (Anthropic) in der Desktop-App, Modell Claude Fable 5.2. Für Übung 11 (AGENTS.md, GitHub-Repository, Netlify-Deployment) zusätzlich Claude (Anthropic), Modell Claude Opus 5.5 – siehe [KI-Log, Schritt 11](docs/ki-log.md). _TODO (Amsal): weitere Tools ergänzen, z. B. das Tool, mit dem der Master-Prompt entstanden ist._
+- **Eingesetzte Tools**: Claude Code (Anthropic) in der Desktop-App, Modell Claude Fable 5.2. Für Übung 11 (AGENTS.md, GitHub-Repository, Netlify-Deployment) zusätzlich Claude (Anthropic), Modell Claude Opus 5.5 – siehe [KI-Log, Schritt 11](docs/ki-log.md). Das Redesign im «Apple-Stil» nach dem Mockup (01.12.2026) stammt wieder von Claude Code mit Claude Fable 5.2 – siehe [KI-Log, Schritt 12](docs/ki-log.md). _TODO (Amsal): weitere Tools ergänzen, z. B. das Tool, mit dem der Master-Prompt entstanden ist._
 - **Zweck & Umfang**: Agentic Coding. Der Agent hat auf Basis des [Master-Prompts](docs/prompts/00_master-prompt.md) den gesamten Code des Prototyps erzeugt: Projekt-Setup, Datenbank-Schicht, alle Seiten und Komponenten, die SVG-Grafiken (Puppe, Logo, Illustrationen, Demo-Kleider), das Seed-Script sowie die ausgefüllten Teile dieser Dokumentation (Kap. 2, 3.4, 4, 5, 7). Der Agent hat die App ausserdem selbst im Browser getestet und die Screenshots in [docs/screenshots/](docs/screenshots/) erstellt.
 - **Eigene Leistung (Abgrenzung):** Idee, Problemanalyse, Zielgruppe und How-Might-We-Fragen (Übung 8), Anforderungen und Design-Vorgaben im Master-Prompt. _TODO (Amsal): ergänzen – Mockup, Review des Codes, eigene Änderungen, Deployment, Usability-Test, Kap. 1, 3.1–3.3, 3.5 und 6.3._
 
@@ -377,10 +379,8 @@ _TODO (Amsal): Nutzen, Grenzen, Risiken/Qualitätssicherung._
   | MongoDB Node.js Driver (`mongodb`) | https://github.com/mongodb/node-mongodb-native | Apache-2.0 |
   | Bootstrap 5.3.2 (per CDN) | https://getbootstrap.com | MIT |
   | Bootstrap Icons 1.11.3 (per CDN) | https://icons.getbootstrap.com | MIT |
-  | Schrift «Archivo Black» (Google Fonts) | https://fonts.google.com/specimen/Archivo+Black | SIL Open Font License 1.1 |
-  | Schrift «Inter» (Google Fonts) | https://fonts.google.com/specimen/Inter | SIL Open Font License 1.1 |
-  | Emojis (🎲 🔥 👻 👑 …) | Schrift des jeweiligen Geräts – es werden keine Emoji-Grafiken mitgeliefert | – |
-  | Logo, Puppe (Silhouette), Illustrationen der Leerzustände, Demo-Kleider | selbst erstellt für dieses Projekt (mit KI-Unterstützung, siehe Kap. 6) | eigene Inhalte |
+  | Schrift «Inter» (Google Fonts) – nur als Ersatz, wenn das Gerät keine Apple-Systemschrift hat | https://fonts.google.com/specimen/Inter | SIL Open Font License 1.1 |
+  | Logo, Puppe (Silhouette), Icons Kleiderbügel und Gespenst, Illustrationen der Leerzustände, Demo-Kleider | selbst erstellt für dieses Projekt (mit KI-Unterstützung, siehe Kap. 6) | eigene Inhalte |
   | Demo-Daten (Namen, Outfits) | frei erfunden | eigene Inhalte |
   | Problemstellung | _TODO (Amsal): Greenpeace (2025), genaue Quellenangabe_ | – |
 
