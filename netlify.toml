@@ -1,0 +1,10 @@
+# Build-Einstellungen für Netlify (gleich wie im Tutorial «Deployment mit SvelteKit und Netlify»).
+# Netlify baut bei jedem Push auf main automatisch neu.
+# Die Umgebungsvariable DB_URI wird NICHT hier eingetragen, sondern in Netlify unter
+# Site configuration → Environment variables (Zugangsdaten gehören nie ins Repository).
+[build]
+  command = "npm run build"
+  publish = "build"
+
+[build.environment]
+  NODE_VERSION = "22"

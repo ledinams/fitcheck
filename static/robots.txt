@@ -1,0 +1,3 @@
+# Prototyp für ein Studienprojekt – soll nicht in Suchmaschinen erscheinen
+User-agent: *
+Disallow: /
