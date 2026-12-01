@@ -3,8 +3,10 @@ import { POSES, SLOTS, emptySlots } from '#lib/constants.js';
 import db from '#lib/server/db.js';
 import { setFlash } from '#lib/server/session.js';
 
-// Lädt alle Teile für die Karussells. Mit /builder?outfit=[id] wird zusätzlich
-// ein bestehendes Outfit geladen (Bearbeiten).
+// Lädt alle Teile für die Karussells.
+// - /builder?outfit=[id]  lädt zusätzlich ein bestehendes Outfit (Bearbeiten)
+// - /builder?shuffle=1    würfelt sofort
+// - /builder?item=[id]    startet mit diesem Teil und würfelt den Rest dazu
 export async function load({ locals, url }) {
 	const ownerId = locals.user.id;
 
@@ -19,11 +21,18 @@ export async function load({ locals, url }) {
 		outfit = { _id: found._id, name: found.name, slots: found.slots, pose: found.pose };
 	}
 
+	const items = await db.getItems(ownerId);
+
+	// Das Start-Teil wird nur übernommen, wenn es in der eigenen Liste vorkommt –
+	// eine fremde oder erfundene ID in der URL wird einfach ignoriert.
+	const startItem = items.find((item) => item._id === url.searchParams.get('item'));
+
 	return {
-		items: await db.getItems(ownerId),
+		items,
 		outfit,
 		outfitCount: await db.countOutfits(ownerId),
-		autoShuffle: url.searchParams.has('shuffle') // /builder?shuffle=1 würfelt sofort
+		startItemId: startItem ? startItem._id : null,
+		autoShuffle: url.searchParams.has('shuffle') || Boolean(startItem)
 	};
 }
 
@@ -49,7 +58,7 @@ export const actions = {
 			return fail(400, { error: 'Gib deinem Outfit einen Namen.' });
 		}
 		if (itemIds.length === 0) {
-			return fail(400, { error: 'Wähle mindestens ein Teil aus – oder drück auf Shuffle.' });
+			return fail(400, { error: 'Wähle mindestens ein Teil aus – oder tippe auf «Würfeln».' });
 		}
 
 		// Sicherheit: Jedes Teil muss dem User gehören und in den richtigen Slot passen.

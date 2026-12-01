@@ -37,6 +37,6 @@ export const actions = {
 			});
 		}
 
-		return { success: true, message: 'Stimme gezählt! ⚡' };
+		return { success: true, message: 'Deine Stimme ist gezählt.' };
 	}
 };

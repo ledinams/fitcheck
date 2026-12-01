@@ -14,13 +14,15 @@
 	<title>Teil hinzufügen – FitCheck</title>
 </svelte:head>
 
-<a class="fc-back" href="/closet">
-	<i class="bi bi-arrow-left" aria-hidden="true"></i>
-	Zurück zum Schrank
-</a>
+<div class="fc-topbar">
+	<a class="fc-back" href="/closet" aria-label="Zurück zum Schrank">
+		<i class="bi bi-chevron-left" aria-hidden="true"></i>
+		Schrank
+	</a>
+</div>
 
-<h1 class="mb-2">Teil hinzufügen</h1>
-<p class="text-secondary mb-4">Foto, Name, Kategorie – fertig. Alles andere ist freiwillig.</p>
+<h1>Neues Teil</h1>
+<p class="fc-sub mb-4">Foto, Name, Kategorie – fertig. Alles andere ist freiwillig.</p>
 
 {#key formVersion}
 	<ItemForm

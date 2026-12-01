@@ -34,7 +34,7 @@ export function itemWeight(item, now = new Date()) {
 }
 
 /**
- * Gilt ein Teil als «vergessen» (👻)?
+ * Gilt ein Teil als «vergessen» (Gespenst-Symbol)?
  * Ja, wenn es länger als 30 Tage nicht getragen wurde. Bei nie getragenen Teilen
  * zählt das Datum, an dem das Teil erfasst wurde – ein frisch hochgeladenes Teil
  * ist also nicht sofort «vergessen».
@@ -133,12 +133,16 @@ export function shuffleOutfit(itemsBySlot, locked = {}, options = {}) {
 	return result;
 }
 
+/** Alle Teile, die in den letzten 30 Tagen getragen wurden. */
+export function recentlyWorn(items, now = new Date()) {
+	return items.filter((item) => item.lastWornAt && daysSince(item.lastWornAt, now) <= FORGOTTEN_DAYS);
+}
+
 /**
  * Nutzungsquote: Wie viel Prozent der Teile wurden in den letzten 30 Tagen getragen?
  * Leerer Schrank -> 0.
  */
 export function usageRate(items, now = new Date()) {
 	if (items.length === 0) return 0;
-	const worn = items.filter((item) => item.lastWornAt && daysSince(item.lastWornAt, now) <= FORGOTTEN_DAYS);
-	return Math.round((worn.length / items.length) * 100);
+	return Math.round((recentlyWorn(items, now).length / items.length) * 100);
 }

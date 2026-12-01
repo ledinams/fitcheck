@@ -67,7 +67,7 @@ export const actions = {
 			return fail(500, { error: 'Das Battle konnte nicht gestartet werden. Bitte versuch es nochmals.', values });
 		}
 
-		setFlash(cookies, url, `Battle gestartet: «${outfitA.name}» vs. «${outfitB.name}» ⚡ Jetzt stimmt die Community ab.`);
+		setFlash(cookies, url, `Battle gestartet: «${outfitA.name}» vs. «${outfitB.name}». Jetzt stimmt die Community ab.`);
 		redirect(303, '/battles/' + id);
 	}
 };

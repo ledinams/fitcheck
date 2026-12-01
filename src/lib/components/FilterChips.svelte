@@ -2,7 +2,7 @@
 	// Filter-Chips: eine Reihe von Knöpfen, von denen genau einer aktiv ist.
 	//
 	// Props:
-	// - options: [{ value, label, emoji?, count? }]
+	// - options: [{ value, label, count? }]
 	// - value:   aktuell gewählter Wert – mit bind:value an die Eltern-Seite gekoppelt
 	// - label:   Beschreibung der Gruppe für Screenreader
 	// - scroll:  true = eine Zeile zum seitlichen Wischen (Handy)
@@ -19,9 +19,6 @@
 			aria-pressed={value === option.value}
 			onclick={() => (value = option.value)}
 		>
-			{#if option.emoji}
-				<span aria-hidden="true">{option.emoji}</span>
-			{/if}
 			{option.label}
 			{#if option.count !== undefined}
 				<span class="count">{option.count}</span>

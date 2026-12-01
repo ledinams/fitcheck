@@ -37,7 +37,8 @@ export async function resolveOutfits(outfits) {
 						imageId: item.imageId,
 						transparent: item.transparent,
 						wearCount: item.wearCount,
-						lastWornAt: item.lastWornAt
+						lastWornAt: item.lastWornAt,
+						createdAt: item.createdAt // nötig für isForgotten() bei nie getragenen Teilen
 					}
 				: null;
 		}

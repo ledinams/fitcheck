@@ -5,6 +5,7 @@
 	import { daysSince, formatDate, wornLabel } from '#lib/dates.js';
 	import { isForgotten } from '#lib/outfitLogic.js';
 	import ConfirmDialog from '#lib/components/ConfirmDialog.svelte';
+	import GhostIcon from '#lib/components/GhostIcon.svelte';
 	import SubmitButton from '#lib/components/SubmitButton.svelte';
 
 	let { data, form } = $props();
@@ -14,6 +15,8 @@
 	let category = $derived(getCategory(item.category));
 	// Tragehistorie: neueste zuerst, höchstens 10 Einträge
 	let history = $derived([...(item.wornDates ?? [])].reverse().slice(0, 10));
+	// Tage seit dem letzten Tragen (null = noch nie getragen)
+	let idleDays = $derived(daysSince(item.lastWornAt));
 
 	let showDelete = $state(false); // Dialog offen?
 	let deleting = $state(false);
@@ -23,40 +26,41 @@
 	<title>{item.name} – FitCheck</title>
 </svelte:head>
 
-<a class="fc-back" href="/closet">
-	<i class="bi bi-arrow-left" aria-hidden="true"></i>
-	Zurück zum Schrank
-</a>
+<div class="fc-topbar">
+	<a class="fc-back" href="/closet" aria-label="Zurück zum Schrank">
+		<i class="bi bi-chevron-left" aria-hidden="true"></i>
+		Schrank
+	</a>
+	<a class="fc-action" href="/closet/{item._id}/edit">Bearbeiten</a>
+</div>
 
 {#if form?.error}
 	<p class="fc-alert mb-3" role="alert">
-		<i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>
+		<i class="bi bi-exclamation-circle-fill" aria-hidden="true"></i>
 		{form.error}
 	</p>
 {/if}
 
-<div class="row g-4 mt-0">
-	<div class="col-md-5">
-		<div class="image fc-card fc-image-bg">
-			<img class:photo={!item.transparent} src="/api/images/{item.imageId}" alt={item.name} />
-		</div>
+<!-- Drei Bereiche: Bild, Kopf (Name) und Rest. Wo sie liegen, bestimmt grid-template-areas im CSS:
+     Handy = untereinander, ab Tablet = Bild links, Kopf und Rest rechts. -->
+<div class="layout">
+	<div class="image fc-image-bg">
+		<img class:photo={!item.transparent} src="/api/images/{item.imageId}" alt={item.name} />
 	</div>
 
-	<div class="col-md-7">
-		<p class="fc-label mb-2">
-			<span aria-hidden="true">{category?.emoji}</span>
-			{category?.label}
+	<div class="head">
+		<h1>{item.name}</h1>
+		<p class="fc-sub">
+			{category?.label}{#if item.colorName}&nbsp;· {item.colorName}{/if}
 		</p>
-		<h1 class="mb-3">{item.name}</h1>
 
-		<div class="d-flex flex-wrap gap-2 mb-4">
+		<div class="tags">
 			{#if isForgotten(item)}
-				<span class="fc-badge fc-badge-accent">👻 Vergessen – hol es zurück!</span>
+				<span class="fc-badge fc-badge-accent">
+					<GhostIcon />
+					Vergessen
+				</span>
 			{/if}
-			<span class="fc-badge">
-				<span class="dot" style="background:{item.color}" aria-hidden="true"></span>
-				{item.colorName || 'Farbe'}
-			</span>
 			{#each item.occasions ?? [] as occasion (occasion)}
 				<span class="fc-badge">{occasion}</span>
 			{/each}
@@ -64,35 +68,35 @@
 				<span class="fc-badge">{season}</span>
 			{/each}
 		</div>
+	</div>
 
-		<!-- Kennzahlen -->
+	<div class="body">
+		<!-- Kennzahlen. Im HTML steht zuerst die Bezeichnung (dt), dann der Wert (dd) –
+		     das CSS dreht die Reihenfolge um, damit die Zahl oben steht. -->
 		<dl class="facts">
-			<div class="fc-card fact">
-				<dt class="fc-label">Getragen</dt>
-				<dd>{item.wearCount}×</dd>
+			<div>
+				<dt class="fc-label">getragen</dt>
+				<dd class="fc-number">{item.wearCount}×</dd>
 			</div>
-			<div class="fc-card fact">
-				<dt class="fc-label">Zuletzt</dt>
-				<dd>{item.lastWornAt ? `vor ${daysSince(item.lastWornAt)} T.` : 'nie'}</dd>
+			<div>
+				<dt class="fc-label">seit zuletzt</dt>
+				<dd class="fc-number">
+					{idleDays === null ? 'nie' : `${idleDays} ${idleDays === 1 ? 'Tag' : 'Tage'}`}
+				</dd>
 			</div>
-			<div class="fc-card fact">
-				<dt class="fc-label">Im Schrank seit</dt>
-				<dd>{formatDate(item.createdAt)}</dd>
+			<div>
+				<dt class="fc-label">in Outfits</dt>
+				<dd class="fc-number">{data.outfits.length}</dd>
 			</div>
 		</dl>
 
-		<div class="d-flex flex-wrap gap-2 mb-4">
-			<a class="btn btn-primary" href="/closet/{item._id}/edit">
-				<i class="bi bi-pencil" aria-hidden="true"></i>
-				Bearbeiten
-			</a>
-			<button type="button" class="btn btn-outline-danger" onclick={() => (showDelete = true)}>
-				<i class="bi bi-trash" aria-hidden="true"></i>
-				Löschen
-			</button>
-		</div>
+		<!-- Hauptaktion: Der Würfel baut ein Outfit um genau dieses Teil herum -->
+		<a class="btn btn-primary btn-lg w-100" href="/builder?item={item._id}">
+			<i class="bi bi-dice-5" aria-hidden="true"></i>
+			Mit diesem Teil würfeln
+		</a>
 
-		<section class="fc-card block">
+		<section class="block">
 			<h2>Tragehistorie</h2>
 			{#if history.length === 0}
 				<p class="text-secondary mb-0">
@@ -100,27 +104,24 @@
 				</p>
 			{:else}
 				<p class="text-secondary">{wornLabel(item.lastWornAt)} · insgesamt {item.wearCount}×</p>
-				<ul class="history">
+				<ul class="fc-card list">
 					{#each history as date, index (index)}
 						<li>
-							<i class="bi bi-check2-circle text-accent" aria-hidden="true"></i>
+							<i class="bi bi-check-lg" aria-hidden="true"></i>
 							{formatDate(date)}
 						</li>
 					{/each}
 				</ul>
 			{/if}
+			<p class="form-text mt-2 mb-0">Im Schrank seit {formatDate(item.createdAt)}.</p>
 		</section>
 
-		<section class="fc-card block">
+		<section class="block">
 			<h2>In diesen Outfits</h2>
 			{#if data.outfits.length === 0}
-				<p class="text-secondary">Dieses Teil ist noch in keinem Outfit.</p>
-				<a class="btn btn-ghost" href="/builder">
-					<span aria-hidden="true">🎲</span>
-					Outfit würfeln
-				</a>
+				<p class="text-secondary mb-0">Dieses Teil ist noch in keinem Outfit.</p>
 			{:else}
-				<ul class="outfit-links">
+				<ul class="fc-card list">
 					{#each data.outfits as outfit (outfit._id)}
 						<li>
 							<a href="/outfits/{outfit._id}">
@@ -132,14 +133,21 @@
 				</ul>
 			{/if}
 		</section>
+
+		<!-- Löschen steht bewusst ganz unten und ist nur ein roter Text -->
+		<div class="delete">
+			<button type="button" class="btn btn-text-danger" onclick={() => (showDelete = true)}>
+				Teil löschen
+			</button>
+		</div>
 	</div>
 </div>
 
 <!-- Bestätigung vor dem Löschen -->
 <ConfirmDialog
 	bind:open={showDelete}
-	title="Teil wirklich löschen?"
-	text="«{item.name}» wird endgültig gelöscht und aus allen Outfits entfernt. Das kann nicht rückgängig gemacht werden."
+	title="Teil löschen?"
+	text="«{item.name}» wird aus deinem Schrank und aus allen Outfits entfernt. Das kann nicht rückgängig gemacht werden."
 >
 	<form
 		method="POST"
@@ -153,16 +161,42 @@
 			};
 		}}
 	>
-		<SubmitButton loading={deleting} class="btn-danger">
-			<i class="bi bi-trash" aria-hidden="true"></i>
-			Ja, löschen
-		</SubmitButton>
+		<SubmitButton loading={deleting} class="btn-danger">Löschen</SubmitButton>
 	</form>
 </ConfirmDialog>
 
 <style>
+	.layout {
+		display: grid;
+		gap: 1.25rem;
+		grid-template-areas:
+			'image'
+			'head'
+			'body';
+	}
+
+	/* Ab Tablet: Bild links (bleibt beim Scrollen stehen), Text rechts */
+	@media (min-width: 768px) {
+		.layout {
+			grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+			grid-template-rows: auto 1fr;
+			grid-template-areas:
+				'image head'
+				'image body';
+			column-gap: 3rem;
+		}
+
+		.image {
+			position: sticky;
+			top: calc(var(--fc-top-nav) + 1.5rem);
+			align-self: start;
+		}
+	}
+
 	.image {
+		grid-area: image;
 		aspect-ratio: 1 / 1;
+		border-radius: var(--fc-radius);
 		overflow: hidden;
 	}
 
@@ -170,7 +204,7 @@
 		width: 100%;
 		height: 100%;
 		object-fit: contain;
-		padding: 8%;
+		padding: 12%;
 	}
 
 	.image img.photo {
@@ -178,71 +212,91 @@
 		padding: 0;
 	}
 
-	.dot {
-		width: 11px;
-		height: 11px;
-		border-radius: 50%;
-		border: 1px solid rgba(255, 255, 255, 0.35);
+	.head {
+		grid-area: head;
 	}
 
+	.tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		margin-top: 0.9rem;
+	}
+
+	.body {
+		grid-area: body;
+		min-width: 0;
+	}
+
+	/* Zahlenreihe: drei Felder, oben und unten eine Haarlinie, dazwischen Trennstriche */
 	.facts {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 0.6rem;
-		margin-bottom: 1.5rem;
+		margin: 0 0 1.25rem;
+		padding: 0.9rem 0;
+		border-top: 1px solid var(--fc-border);
+		border-bottom: 1px solid var(--fc-border);
+		text-align: center;
 	}
 
-	.fact {
-		padding: 0.8rem 0.9rem;
+	.facts div {
+		display: flex;
+		flex-direction: column-reverse; /* Zahl (dd) oben, Bezeichnung (dt) unten */
+		gap: 0.3rem;
 	}
 
-	.fact dd {
-		margin: 0.3rem 0 0;
-		font-family: var(--fc-font-head);
-		font-size: clamp(1rem, 4vw, 1.4rem);
+	.facts div + div {
+		border-left: 1px solid var(--fc-border);
+	}
+
+	.facts dd {
+		margin: 0;
+		font-size: 1.375rem;
 	}
 
 	.block {
-		padding: 1.25rem;
-		margin-bottom: 1rem;
+		margin-top: 2.25rem;
 	}
 
 	.block h2 {
-		font-size: 1.05rem;
-		margin-bottom: 0.75rem;
+		font-size: 1.25rem;
+		margin-bottom: 0.6rem;
 	}
 
-	.history,
-	.outfit-links {
+	/* Liste wie in den iOS-Einstellungen: graue Karte, Zeilen durch Haarlinien getrennt */
+	.list {
 		list-style: none;
 		margin: 0;
-		padding: 0;
+		padding: 0 1rem;
 	}
 
-	.history li {
+	.list li {
 		display: flex;
 		align-items: center;
 		gap: 0.6rem;
-		padding: 0.35rem 0;
+		min-height: 48px;
 	}
 
-	.outfit-links a {
+	.list li + li {
+		border-top: 1px solid var(--fc-border);
+	}
+
+	.list a {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		min-height: 44px;
-		padding: 0 0.25rem;
-		border-bottom: 1px solid var(--fc-border);
-		color: var(--fc-text);
-		font-weight: 600;
+		flex: 1;
+		min-height: 48px;
+		color: var(--fc-ink);
 		text-decoration: none;
 	}
 
-	.outfit-links li:last-child a {
-		border-bottom: 0;
+	.list a .bi {
+		color: var(--fc-faint);
 	}
 
-	.outfit-links a:hover {
-		color: var(--fc-accent);
+	.delete {
+		margin-top: 2rem;
+		text-align: center;
 	}
 </style>

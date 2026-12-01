@@ -12,16 +12,15 @@
 
 <div class="fc-section-head head">
 	<div>
-		<p class="fc-label mb-1">
+		<h1>Outfits</h1>
+		<p class="fc-sub">
 			{data.outfits.length}
 			{data.outfits.length === 1 ? 'Outfit' : 'Outfits'}
 		</p>
-		<h1 class="mb-0">Deine Outfits</h1>
 	</div>
 	{#if data.outfits.length > 0}
-		<a class="btn btn-primary" href="/builder">
-			<span aria-hidden="true">🎲</span>
-			Neues Outfit
+		<a class="fc-round-btn" href="/builder" aria-label="Neues Outfit zusammenstellen">
+			<i class="bi bi-plus-lg" aria-hidden="true"></i>
 		</a>
 	{/if}
 </div>
@@ -44,7 +43,6 @@
 
 <style>
 	.head {
-		align-items: flex-end;
 		margin-bottom: 1.5rem;
 	}
 </style>

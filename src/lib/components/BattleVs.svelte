@@ -1,8 +1,8 @@
 <script>
-	// VS-Screen eines Battles: zwei Puppen nebeneinander, grosses «VS» in der Mitte.
-	// - Darf man abstimmen, ist jede Seite ein Absende-Button (ein Tipp = eine Stimme).
-	// - Danach (oder wenn man nicht abstimmen darf) erscheinen animierte Prozent-Balken.
-	// - Ist das Battle beendet, bekommt der Gewinner Krone, Glow und Konfetti.
+	// VS-Screen eines Battles: zwei Puppen nebeneinander, «VS» in der Mitte.
+	// - Darf man abstimmen, hat jede Seite einen Button «Stimme geben» (ein Tipp = eine Stimme).
+	// - Danach (oder wenn man nicht abstimmen darf) erscheinen die Prozentwerte und ein Balken.
+	// - Ist das Battle beendet, bekommt der Gewinner ein Badge und Konfetti.
 	import { enhance } from '$app/forms';
 	import { BATTLE_MAX_VOTES } from '#lib/constants.js';
 	import { timeLeftLabel } from '#lib/dates.js';
@@ -14,8 +14,8 @@
 
 	// Beide Seiten als Liste, damit das Markup nur einmal geschrieben werden muss
 	let sides = $derived([
-		{ key: 'A', outfit: battle.outfitA, percent: battle.percentA, votes: battle.votesA },
-		{ key: 'B', outfit: battle.outfitB, percent: battle.percentB, votes: battle.votesB }
+		{ key: 'A', outfit: battle.outfitA, percent: battle.percentA },
+		{ key: 'B', outfit: battle.outfitB, percent: battle.percentB }
 	]);
 
 	let isClosed = $derived(battle.status === 'closed');
@@ -23,8 +23,15 @@
 		battle.winner === 'A' ? battle.outfitA : battle.winner === 'B' ? battle.outfitB : null
 	);
 
+	// Welche Seite liegt vorne? Ihre Prozentzahl wird schwarz, die andere grau.
+	let leader = $derived.by(() => {
+		if (battle.percentA > battle.percentB) return 'A';
+		if (battle.percentB > battle.percentA) return 'B';
+		return null; // Gleichstand
+	});
+
 	// Konfetti: 16 Schnipsel mit zufälliger Position, Verzögerung und Farbe
-	const CONFETTI_COLORS = ['#c6ff3d', '#ff3d8b', '#f5f5f7'];
+	const CONFETTI_COLORS = ['#111111', '#ff5b2e', '#c7c7cc'];
 	const confetti = Array.from({ length: 16 }, (_, index) => ({
 		left: Math.round(Math.random() * 100),
 		delay: (Math.random() * 0.8).toFixed(2),
@@ -32,20 +39,18 @@
 	}));
 </script>
 
-<!-- Statuszeile -->
-<p class="status" role="status">
+<!-- Statuszeile direkt unter dem Seitentitel -->
+<p class="fc-sub status" role="status">
 	{#if isClosed}
 		{#if winnerOutfit}
-			<span aria-hidden="true">🏆</span>
-			«{winnerOutfit.name}» gewinnt mit {Math.max(battle.percentA, battle.percentB)} %
+			«{winnerOutfit.name}» gewinnt mit {Math.max(battle.percentA, battle.percentB)} %.
 		{:else}
-			<span aria-hidden="true">🤝</span>
-			Unentschieden – beide Fits sind gleich hart
+			Unentschieden – beide Outfits haben gleich viele Stimmen.
 		{/if}
 	{:else if battle.canVote}
-		Welcher Fit ist härter? Tippe auf deinen Favoriten.
+		Tippe auf deinen Favoriten.
 	{:else if battle.myVote}
-		Du hast für «{battle.myVote === 'A' ? battle.outfitA.name : battle.outfitB.name}» gestimmt.
+		Deine Stimme ist gezählt.
 	{:else}
 		Du bist selbst dabei – abstimmen dürfen nur andere.
 	{/if}
@@ -67,18 +72,29 @@
 			{@const won = isClosed && battle.winner === side.key}
 			{@const lost = isClosed && battle.winner !== 'draw' && battle.winner !== side.key}
 
-			<div class="side side-{side.key}" class:won class:lost>
-				{#if won}
-					<span class="crown" role="img" aria-label="Gewinner">👑</span>
-					<div class="confetti" aria-hidden="true">
-						{#each confetti as piece, index (index)}
-							<span style="left:{piece.left}%;animation-delay:{piece.delay}s;background:{piece.color}"></span>
-						{/each}
-					</div>
-				{/if}
+			<div class="side" class:lost>
+				<!-- Kachel mit der Puppe. Die Seite, für die man gestimmt hat, bekommt einen schwarzen Rahmen. -->
+				<div class="tile fc-image-bg" class:chosen={battle.myVote === side.key}>
+					{#if won}
+						<span class="fc-badge fc-badge-white winner">
+							<i class="bi bi-trophy-fill" aria-hidden="true"></i>
+							Gewinner
+						</span>
+						<div class="confetti" aria-hidden="true">
+							{#each confetti as piece, index (index)}
+								<span style="left:{piece.left}%;animation-delay:{piece.delay}s;background:{piece.color}"></span>
+							{/each}
+						</div>
+					{/if}
 
-				<div class="doll">
-					<Mannequin items={side.outfit.items} pose={side.outfit.pose} />
+					<div class="doll">
+						<Mannequin items={side.outfit.items} pose={side.outfit.pose} />
+					</div>
+
+					<!-- Das «VS» hängt an der rechten Kante der linken Kachel und ragt in den Abstand hinein -->
+					{#if side.key === 'A'}
+						<span class="vs" aria-hidden="true">VS</span>
+					{/if}
 				</div>
 
 				<h2 class="name">{side.outfit.name}</h2>
@@ -86,179 +102,182 @@
 
 				{#if battle.canVote}
 					<!-- name/value: So weiss die Action, für welche Seite gestimmt wurde -->
-					<button type="submit" name="choice" value={side.key} class="btn btn-pink vote" disabled={voting}>
+					<button
+						type="submit"
+						name="choice"
+						value={side.key}
+						class="btn btn-primary vote"
+						disabled={voting}
+						aria-label="Stimme für «{side.outfit.name}» geben"
+					>
 						{#if voting}
 							<span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
-						{:else}
-							<i class="bi bi-hand-thumbs-up-fill" aria-hidden="true"></i>
 						{/if}
-						Stimme für diesen Fit
+						Stimme geben
 					</button>
+				{:else if battle.showResult}
+					<p class="percent fc-number" class:leading={leader === side.key}>{side.percent} %</p>
+					{#if battle.myVote === side.key}
+						<p class="yours">Deine Stimme</p>
+					{/if}
 				{/if}
 			</div>
 		{/each}
-
-		<div class="vs" aria-hidden="true">VS</div>
 	</div>
 </form>
 
-<!-- Ergebnis: animierte Prozent-Balken -->
+<!-- Ergebnis als ein Balken: der schwarze Teil gehört der linken Seite -->
 {#if battle.showResult}
-	<div class="result fc-card" aria-label="Zwischenstand">
-		<!-- Zahlen in Textfarbe; der farbige Punkt daneben zeigt, zu welcher Seite sie gehören -->
-		<div class="numbers">
-			<span class="percent"><span class="swatch a" aria-hidden="true"></span>{battle.percentA} %</span>
-			<span class="votes">
-				{battle.total}
-				{battle.total === 1 ? 'Stimme' : 'Stimmen'}
-			</span>
-			<span class="percent">{battle.percentB} %<span class="swatch b" aria-hidden="true"></span></span>
-		</div>
+	<div class="bar" role="img" aria-label="Stand: {battle.percentA} zu {battle.percentB} Prozent">
 		<!-- Der Balken startet bei 50:50 und wächst auf den echten Wert (CSS-Animation) -->
-		<div class="bar">
-			<div class="fill" style="--percent:{battle.percentA}%"></div>
-		</div>
-		<div class="numbers small">
-			<span>{battle.votesA} für «{battle.outfitA.name}»</span>
-			<span>{battle.votesB} für «{battle.outfitB.name}»</span>
-		</div>
+		<div class="fill" style="--percent:{battle.percentA}%"></div>
 	</div>
 {/if}
 
 <p class="meta">
+	{battle.total}
+	{battle.total === 1 ? 'Stimme' : 'Stimmen'} ·
 	{#if isClosed}
-		Battle beendet · {battle.total} {battle.total === 1 ? 'Stimme' : 'Stimmen'}
+		Battle beendet
 	{:else}
-		<i class="bi bi-clock" aria-hidden="true"></i>
-		{timeLeftLabel(battle.endsAt)} · endet nach {BATTLE_MAX_VOTES} Stimmen oder 48 Stunden
+		{timeLeftLabel(battle.endsAt)} (endet nach {BATTLE_MAX_VOTES} Stimmen oder 48 Stunden)
 	{/if}
 </p>
 
 <style>
 	.status {
-		margin-bottom: 1rem;
-		font-weight: 700;
-		font-size: 1.05rem;
-		text-align: center;
+		margin-bottom: 1.25rem;
 	}
 
 	.arena {
-		position: relative;
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 0.75rem;
 	}
 
 	.side {
-		position: relative;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		padding: 1.25rem 0.75rem 1rem;
-		border: 1px solid var(--fc-border);
-		border-radius: var(--fc-radius);
-		background:
-			radial-gradient(circle at 50% 30%, rgba(var(--fc-accent-rgb), 0.1), transparent 60%), var(--fc-card);
 		text-align: center;
-		overflow: hidden;
-		transition:
-			opacity 0.3s ease,
-			border-color 0.3s ease;
+		min-width: 0;
+		transition: opacity 0.3s ease;
 	}
 
-	.side-B {
-		background:
-			radial-gradient(circle at 50% 30%, rgba(var(--fc-pink-rgb), 0.12), transparent 60%), var(--fc-card);
-	}
-
-	/* Gewinner: Lime-Rahmen mit Glow. Verlierer: blasser. */
-	.side.won {
-		border-color: var(--fc-accent);
-		box-shadow: 0 0 40px rgba(var(--fc-accent-rgb), 0.28);
-		animation: glow 1.6s ease-in-out 2;
-	}
-
+	/* Verlierer: blasser */
 	.side.lost {
-		opacity: 0.55;
+		opacity: 0.5;
 	}
 
-	@keyframes glow {
-		50% {
-			box-shadow: 0 0 70px rgba(var(--fc-accent-rgb), 0.5);
-		}
+	.tile {
+		position: relative;
+		width: 100%;
+		/* oben viel Luft: Dort sitzt bei einem beendeten Battle das Badge «Gewinner» */
+		padding: 2.75rem 0.75rem 1rem;
+		border: 2px solid transparent;
+		border-radius: var(--fc-radius);
+	}
+
+	/* Meine Wahl: schwarzer Rahmen */
+	.tile.chosen {
+		border-color: var(--fc-ink);
 	}
 
 	.doll {
 		width: 100%;
-		max-width: 190px;
+		max-width: 170px;
+		margin: 0 auto;
 	}
 
-	.crown {
+	/* «VS» als weisser Kreis: halb auf der linken Kachel, halb im Abstand zur rechten */
+	.vs {
 		position: absolute;
-		top: 0.4rem;
+		top: 50%;
+		right: 0;
+		z-index: 8;
+		/* 50 % der eigenen Breite + halber Spaltenabstand (0.75rem / 2) + Rahmen der Kachel */
+		transform: translate(calc(50% + 0.375rem + 2px), -50%);
+		display: grid;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+		border-radius: 50%;
+		background: var(--fc-surface);
+		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+		font-size: 0.875rem;
+		font-weight: 700;
+	}
+
+	.winner {
+		position: absolute;
+		top: 0.6rem;
 		left: 50%;
 		z-index: 7;
-		font-size: 2rem;
-		transform: translateX(-50%) rotate(-8deg);
+		transform: translateX(-50%);
 		animation: drop 0.5s ease-out;
+	}
+
+	.winner .bi {
+		color: var(--fc-accent);
 	}
 
 	@keyframes drop {
 		from {
-			transform: translate(-50%, -40px) rotate(-30deg);
+			transform: translate(-50%, -24px);
 			opacity: 0;
 		}
 	}
 
 	.name {
-		margin: 0.6rem 0 0.15rem;
-		font-size: clamp(0.9rem, 3.4vw, 1.25rem);
+		max-width: 100%;
+		margin: 0.75rem 0 0.1rem;
+		font-size: 1.0625rem;
+		font-weight: 600;
+		letter-spacing: -0.012em;
 	}
 
 	.owner {
 		margin: 0;
+		font-size: 0.875rem;
 		color: var(--fc-muted);
-		font-size: 0.85rem;
 	}
 
 	.vote {
-		margin-top: 0.9rem;
 		width: 100%;
-		font-size: 0.9rem;
+		margin-top: 0.75rem;
 	}
 
-	/* Das grosse «VS» sitzt genau zwischen den beiden Seiten */
-	.vs {
-		position: absolute;
-		top: 38%;
-		left: 50%;
-		z-index: 8;
-		transform: translate(-50%, -50%) rotate(-6deg);
-		display: grid;
-		place-items: center;
-		width: clamp(52px, 12vw, 84px);
-		height: clamp(52px, 12vw, 84px);
-		border-radius: 50%;
-		background: var(--fc-pink);
-		border: 4px solid var(--fc-bg);
-		color: #ffffff;
-		font-family: var(--fc-font-head);
-		font-size: clamp(1.1rem, 4vw, 1.9rem);
-		box-shadow: 0 8px 30px rgba(var(--fc-pink-rgb), 0.5);
+	.percent {
+		margin: 0.6rem 0 0;
+		font-size: clamp(1.5rem, 6vw, 2rem);
+		color: #8e8e93; /* die Seite, die hinten liegt, ist grau */
 	}
 
-	/* Konfetti fällt über die Gewinner-Seite */
+	.percent.leading {
+		color: var(--fc-ink);
+	}
+
+	.yours {
+		margin: 0.25rem 0 0;
+		font-size: 0.8125rem;
+		font-weight: 500;
+		color: var(--fc-accent-text);
+	}
+
+	/* Konfetti fällt über die Gewinner-Kachel (overflow: hidden schneidet es am Rand ab) */
 	.confetti {
 		position: absolute;
 		inset: 0;
+		border-radius: inherit;
+		overflow: hidden;
 		pointer-events: none;
 	}
 
 	.confetti span {
 		position: absolute;
 		top: -12px;
-		width: 7px;
-		height: 12px;
+		width: 6px;
+		height: 11px;
 		border-radius: 2px;
 		opacity: 0;
 		animation: fall 1.8s ease-in 2;
@@ -275,60 +294,20 @@
 		}
 	}
 
-	/* Ergebnis */
-	.result {
-		margin-top: 0.75rem;
-		padding: 1rem 1.1rem;
-	}
-
-	.numbers {
-		display: flex;
-		align-items: baseline;
-		justify-content: space-between;
-		gap: 0.75rem;
-	}
-
-	.percent {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.5rem;
-		font-family: var(--fc-font-head);
-		font-size: clamp(1.5rem, 6vw, 2.2rem);
-	}
-
-	.swatch {
-		width: 12px;
-		height: 12px;
-		border-radius: 50%;
-	}
-
-	.swatch.a {
-		background: var(--fc-accent);
-	}
-
-	.swatch.b {
-		background: var(--fc-pink);
-	}
-
-	.votes {
-		color: var(--fc-muted);
-		font-size: 0.85rem;
-		font-weight: 600;
-	}
-
+	/* Ergebnis-Balken */
 	.bar {
-		height: 14px;
-		margin: 0.5rem 0;
+		height: 8px;
+		margin-top: 1.5rem;
 		border-radius: 999px;
-		background: var(--fc-pink); /* rechter Teil (B) */
+		background: var(--fc-card-2); /* rechter Teil (B) */
 		overflow: hidden;
 	}
 
 	.fill {
 		height: 100%;
 		width: var(--percent);
-		background: var(--fc-accent); /* linker Teil (A) */
-		border-right: 3px solid var(--fc-bg);
+		border-radius: 999px;
+		background: var(--fc-ink); /* linker Teil (A) */
 		animation: grow 0.6s ease-out;
 	}
 
@@ -338,19 +317,10 @@
 		}
 	}
 
-	.numbers.small {
-		font-size: 0.8rem;
-		color: var(--fc-muted);
-	}
-
-	.numbers.small span:last-child {
-		text-align: right;
-	}
-
 	.meta {
 		margin: 0.9rem 0 0;
 		color: var(--fc-muted);
-		font-size: 0.85rem;
+		font-size: 0.875rem;
 		text-align: center;
 	}
 </style>

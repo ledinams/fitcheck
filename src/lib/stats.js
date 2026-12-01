@@ -62,7 +62,6 @@ export function countByCategory(items) {
 	return CATEGORIES.map((category) => ({
 		id: category.id,
 		label: category.label,
-		emoji: category.emoji,
 		count: items.filter((item) => item.category === category.id).length
 	})).sort((a, b) => b.count - a.count);
 }

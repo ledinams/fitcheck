@@ -34,6 +34,29 @@ export function formatDate(date) {
 	}).format(new Date(date));
 }
 
+/** Wochentag und Datum für die Begrüssung, z. B. «Sonntag, 22. November». */
+export function formatDay(date = new Date()) {
+	return new Intl.DateTimeFormat('de-CH', {
+		weekday: 'long',
+		day: 'numeric',
+		month: 'long',
+		timeZone: APP_TIMEZONE
+	}).format(new Date(date));
+}
+
+/** Wie lange ist etwas her? Z. B. «gerade eben», «vor 2 Std.», «vor 3 Tagen» (für den Feed). */
+export function timeAgoLabel(date, now = new Date()) {
+	const minutes = Math.floor((now.getTime() - new Date(date).getTime()) / 60000);
+	if (minutes < 1) return 'gerade eben';
+	if (minutes < 60) return `vor ${minutes} Min.`;
+
+	const hours = Math.floor(minutes / 60);
+	if (hours < 24) return `vor ${hours} Std.`;
+
+	const days = Math.floor(hours / 24);
+	return days === 1 ? 'gestern' : `vor ${days} Tagen`;
+}
+
 /** Kurzer Text für «zuletzt getragen», z. B. «Vor 12 Tagen getragen». */
 export function wornLabel(lastWornAt, now = new Date()) {
 	const days = daysSince(lastWornAt, now);

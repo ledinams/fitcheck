@@ -25,7 +25,7 @@ export async function load({ params, locals }) {
 }
 
 export const actions = {
-	// «✅ Heute getragen»: Tragezähler und «zuletzt getragen» aller Teile aktualisieren.
+	// «Heute getragen»: Tragezähler und «zuletzt getragen» aller Teile aktualisieren.
 	wear: async ({ params, locals }) => {
 		const ownerId = locals.user.id;
 		const outfit = await loadOwnOutfit(params.id, locals.user);
@@ -65,12 +65,12 @@ export const actions = {
 			return fail(500, { error: 'Das konnte nicht gespeichert werden. Bitte versuch es nochmals.' });
 		}
 
-		// Feedback mit Persönlichkeit – z. B. «Nice! 4 Teile aktualisiert. «Jeansjacke» war 47 Tage nicht mehr draussen 🔥»
+		// Feedback mit Persönlichkeit – z. B. «Nice! 4 Teile aktualisiert. «Jeansjacke» war 47 Tage nicht mehr draussen.»
 		let message = `Nice! ${count} ${count === 1 ? 'Teil' : 'Teile'} aktualisiert.`;
 		if (comeback && comebackDays >= 7) {
-			message += ` «${comeback.name}» war ${comebackDays} Tage nicht mehr draussen 🔥`;
+			message += ` «${comeback.name}» war ${comebackDays} Tage nicht mehr draussen.`;
 		} else if (firstTimer) {
-			message += ` «${firstTimer.name}» trägst du zum ersten Mal ✨`;
+			message += ` «${firstTimer.name}» trägst du zum ersten Mal.`;
 		}
 		return { success: true, message };
 	},
@@ -95,7 +95,7 @@ export const actions = {
 		return {
 			success: true,
 			message: makePublic
-				? 'Dein Outfit ist jetzt im Feed sichtbar und kann bewertet werden. 🔥'
+				? 'Dein Outfit ist jetzt im Feed sichtbar und kann bewertet werden.'
 				: 'Dein Outfit ist wieder privat.'
 		};
 	},

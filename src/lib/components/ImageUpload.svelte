@@ -68,7 +68,7 @@
 </script>
 
 <div
-	class="upload"
+	class="upload fc-card"
 	class:dragging
 	role="group"
 	aria-label="Foto des Teils"
@@ -79,7 +79,7 @@
 	<div class="preview fc-image-bg">
 		{#if processing}
 			<div class="state" role="status">
-				<span class="spinner-border text-accent" aria-hidden="true"></span>
+				<span class="spinner-border" aria-hidden="true"></span>
 				<span>Bild wird verkleinert …</span>
 			</div>
 		{:else if previewUrl || currentUrl}
@@ -97,7 +97,7 @@
 		<!-- capture="environment" öffnet auf dem Handy direkt die Rück-Kamera.
 		     Der Knopf ist nur auf Touch-Geräten sichtbar (siehe CSS). -->
 		<label class="btn btn-ghost camera">
-			<i class="bi bi-camera-fill" aria-hidden="true"></i>
+			<i class="bi bi-camera" aria-hidden="true"></i>
 			Foto aufnehmen
 			<input type="file" accept="image/*" capture="environment" onchange={onInputChange} />
 		</label>
@@ -111,35 +111,36 @@
 
 	{#if info && !error}
 		<p class="info" role="status">
-			<i class="bi bi-check-circle-fill text-accent" aria-hidden="true"></i>
+			<i class="bi bi-check-circle-fill" aria-hidden="true"></i>
 			{info}
 		</p>
 	{/if}
 
 	{#if error}
 		<p class="fc-alert mb-0" role="alert">
-			<i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>
+			<i class="bi bi-exclamation-circle-fill" aria-hidden="true"></i>
 			{error}
 		</p>
 	{/if}
 </div>
 
 <style>
+	/* Graue Kachel für das Foto. Beim Drag & Drop bekommt sie einen gestrichelten Rahmen. */
 	.upload {
 		display: grid;
 		gap: 0.75rem;
 		padding: 0.75rem;
-		border: 2px dashed var(--fc-border-strong);
-		border-radius: var(--fc-radius);
+		outline: 2px dashed transparent;
+		outline-offset: -2px;
 		transition:
-			border-color 0.15s ease,
+			outline-color 0.15s ease,
 			background 0.15s ease;
 	}
 
 	/* Rückmeldung beim Drag & Drop */
 	.upload.dragging {
-		border-color: var(--fc-accent);
-		background: rgba(var(--fc-accent-rgb), 0.07);
+		outline-color: var(--fc-ink);
+		background: var(--fc-card-2);
 	}
 
 	.preview {
@@ -158,7 +159,7 @@
 		width: 100%;
 		height: 100%;
 		object-fit: contain;
-		padding: 0.5rem;
+		padding: 0.75rem;
 	}
 
 	.state {
@@ -169,11 +170,12 @@
 		padding: 1rem;
 		color: var(--fc-muted);
 		text-align: center;
-		font-weight: 600;
+		font-size: 0.9375rem;
 	}
 
 	.state .bi {
-		font-size: 2.4rem;
+		font-size: 2.2rem;
+		color: var(--fc-faint);
 	}
 
 	.buttons {
@@ -197,7 +199,7 @@
 	}
 
 	.buttons .btn:has(input:focus-visible) {
-		outline: 2px solid var(--fc-accent);
+		outline: 2px solid var(--fc-ink);
 		outline-offset: 2px;
 	}
 
@@ -217,7 +219,8 @@
 		align-items: center;
 		gap: 0.5rem;
 		margin: 0;
-		font-size: 0.88rem;
+		padding: 0 0.25rem;
+		font-size: 0.875rem;
 		color: var(--fc-muted);
 	}
 </style>

@@ -11,7 +11,7 @@
 
 	let category = $state('alle'); // gewählter Kategorie-Chip
 	let search = $state(''); // Suchtext
-	// Start-Sortierung kommt einmalig aus der URL (z. B. Link «Vergessene Teile» vom Dashboard)
+	// Start-Sortierung kommt einmalig aus der URL (z. B. Link «Vergessen» vom Dashboard)
 	// svelte-ignore state_referenced_locally
 	let sort = $state(['new', 'most', 'forgotten'].includes(data.sort) ? data.sort : 'new');
 
@@ -21,7 +21,6 @@
 		...CATEGORIES.map((c) => ({
 			value: c.id,
 			label: c.label,
-			emoji: c.emoji,
 			count: data.items.filter((item) => item.category === c.id).length
 		}))
 	]);
@@ -58,15 +57,14 @@
 	<title>Dein Schrank – FitCheck</title>
 </svelte:head>
 
-<div class="fc-section-head head">
+<div class="fc-section-head">
 	<div>
-		<p class="fc-label mb-1">{data.items.length} {data.items.length === 1 ? 'Teil' : 'Teile'}</p>
-		<h1 class="mb-0">Dein Schrank</h1>
+		<h1>Schrank</h1>
+		<p class="fc-sub">{data.items.length} {data.items.length === 1 ? 'Teil' : 'Teile'}</p>
 	</div>
 	{#if data.items.length > 0}
-		<a class="btn btn-primary" href="/closet/new">
+		<a class="fc-round-btn" href="/closet/new" aria-label="Teil hinzufügen">
 			<i class="bi bi-plus-lg" aria-hidden="true"></i>
-			<span>Teil hinzufügen</span>
 		</a>
 	{/if}
 </div>
@@ -84,13 +82,7 @@
 		<div class="search">
 			<label for="closet-search" class="visually-hidden">Teile nach Name durchsuchen</label>
 			<i class="bi bi-search" aria-hidden="true"></i>
-			<input
-				id="closet-search"
-				type="search"
-				class="form-control"
-				placeholder="Teil suchen …"
-				bind:value={search}
-			/>
+			<input id="closet-search" type="search" class="form-control" placeholder="Suchen" bind:value={search} />
 		</div>
 
 		<div class="sort">
@@ -103,14 +95,14 @@
 		</div>
 	</div>
 
-	<div class="mb-4">
+	<div class="chips">
 		<FilterChips options={chipOptions} bind:value={category} label="Nach Kategorie filtern" scroll />
 	</div>
 
 	{#if visibleItems.length === 0}
 		<!-- Leerzustand: Filter/Suche liefern nichts -->
 		<div class="fc-card no-results" role="status">
-			<p class="fw-bold mb-1">Nichts gefunden</p>
+			<p class="fw-semibold mb-1">Nichts gefunden</p>
 			<p class="text-secondary">Kein Teil passt zu deiner Suche oder diesem Filter.</p>
 			<button type="button" class="btn btn-ghost" onclick={resetFilters}>Filter zurücksetzen</button>
 		</div>
@@ -124,21 +116,16 @@
 {/if}
 
 <style>
-	.head {
-		align-items: flex-end;
-		margin-bottom: 1.5rem;
-	}
-
 	.toolbar {
 		display: grid;
 		grid-template-columns: 1fr;
 		gap: 0.6rem;
-		margin-bottom: 0.9rem;
+		margin-bottom: 0.6rem;
 	}
 
 	@media (min-width: 576px) {
 		.toolbar {
-			grid-template-columns: 1fr 260px;
+			grid-template-columns: 1fr 270px;
 		}
 	}
 
@@ -146,6 +133,7 @@
 		position: relative;
 	}
 
+	/* Lupe im Suchfeld */
 	.search .bi {
 		position: absolute;
 		left: 1rem;
@@ -156,7 +144,11 @@
 	}
 
 	.search input {
-		padding-left: 2.6rem;
+		padding-left: 2.7rem;
+	}
+
+	.chips {
+		margin-bottom: 1.25rem;
 	}
 
 	.no-results {

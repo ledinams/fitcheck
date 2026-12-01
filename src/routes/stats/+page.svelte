@@ -3,6 +3,7 @@
 	import { wornLabel } from '#lib/dates.js';
 	import BarList from '#lib/components/BarList.svelte';
 	import EmptyState from '#lib/components/EmptyState.svelte';
+	import GhostIcon from '#lib/components/GhostIcon.svelte';
 	import UsageChart from '#lib/components/UsageChart.svelte';
 
 	let { data } = $props();
@@ -25,9 +26,8 @@
 		data.categories.map((category) => ({
 			key: category.id,
 			label: category.label,
-			emoji: category.emoji,
 			value: category.count,
-			valueLabel: `${category.count} ${category.count === 1 ? 'Teil' : 'Teile'}`
+			valueLabel: String(category.count)
 		}))
 	);
 </script>
@@ -36,7 +36,6 @@
 	<title>Statistik – FitCheck</title>
 </svelte:head>
 
-<p class="fc-label mb-1">Dein Schrank in Zahlen</p>
 <h1 class="mb-4">Statistik</h1>
 
 {#if data.itemCount === 0}
@@ -47,57 +46,48 @@
 		cta="Erstes Teil hinzufügen"
 	/>
 {:else}
-	<!-- Kennzahlen -->
-	<dl class="tiles">
-		<div class="fc-card tile">
-			<dt class="fc-label">Nutzungsquote</dt>
-			<dd>{data.usageRate}<small>%</small></dd>
-			<p class="note">
-				{#if data.usageChange === null || data.usageChange === 0}
-					der Teile in den letzten 30 Tagen getragen
-				{:else}
-					<!-- Richtung als Pfeil UND Text (nicht nur über Farbe) -->
-					<i class="bi {data.usageChange > 0 ? 'bi-arrow-up-right' : 'bi-arrow-down-right'}" aria-hidden="true"></i>
-					{data.usageChange > 0 ? '+' : '−'}{Math.abs(data.usageChange)} Punkte in 8 Wochen
-				{/if}
-			</p>
+	<!-- Die wichtigste Zahl ganz gross: die Nutzungsquote -->
+	<section class="usage" aria-labelledby="usage-title">
+		<h2 id="usage-title" class="visually-hidden">Nutzungsquote</h2>
+		<div class="usage-head">
+			<p class="big fc-number">{data.usageRate} %</p>
+			<p class="usage-text">deiner Teile hast du in den letzten 30 Tagen getragen.</p>
 		</div>
-		<div class="fc-card tile">
+		<!-- Fortschrittsbalken aus CSS: der schwarze Teil ist so breit wie die Quote -->
+		<div class="meter" aria-hidden="true"><span style="width:{data.usageRate}%"></span></div>
+		<p class="fc-label mt-2 mb-0">
+			{data.wornCount} von {data.itemCount}
+			{data.itemCount === 1 ? 'Teil' : 'Teilen'} getragen
+			{#if data.usageChange !== null && data.usageChange !== 0}
+				<!-- Richtung als Pfeil UND Text (nicht nur über Farbe) -->
+				·
+				<i class="bi {data.usageChange > 0 ? 'bi-arrow-up-right' : 'bi-arrow-down-right'}" aria-hidden="true"></i>
+				{data.usageChange > 0 ? '+' : '−'}{Math.abs(data.usageChange)} Punkte in 8 Wochen
+			{/if}
+		</p>
+	</section>
+
+	<!-- Drei weitere Kennzahlen in einer Zeile. Im HTML steht zuerst die Bezeichnung (dt), dann
+	     der Wert (dd) – das CSS dreht die Reihenfolge um, damit die Zahl oben steht. -->
+	<dl class="facts fc-card-outline">
+		<div>
 			<dt class="fc-label">Schrankhüter</dt>
-			<dd>{data.warmerCount}</dd>
-			<p class="note">seit über 30 Tagen nicht getragen</p>
+			<dd class="fc-number" class:text-accent={data.warmerCount > 0}>{data.warmerCount}</dd>
 		</div>
-		<div class="fc-card tile">
+		<div>
 			<dt class="fc-label">Nie getragen</dt>
-			<dd>{data.neverWornCount}</dd>
-			<p class="note">von {data.itemCount} {data.itemCount === 1 ? 'Teil' : 'Teilen'}</p>
+			<dd class="fc-number">{data.neverWornCount}</dd>
 		</div>
-		<div class="fc-card tile">
+		<div>
 			<dt class="fc-label">Getragen total</dt>
-			<dd>{data.totalWears}<small>×</small></dd>
-			<p class="note">alle Teile zusammen</p>
+			<dd class="fc-number">{data.totalWears}×</dd>
 		</div>
 	</dl>
 
 	<div class="panels">
-		<!-- Nutzungsquote im Zeitverlauf -->
-		<section class="fc-card panel wide" aria-labelledby="usage-title">
-			<h2 id="usage-title">Nutzungsquote im Zeitverlauf</h2>
-			<p class="lead-text">
-				Anteil deiner Teile, die du in den jeweils letzten 30 Tagen getragen hast – ein Messpunkt pro Woche.
-			</p>
-			{#if data.history.length < 2}
-				<p class="text-secondary mb-0">
-					Der Verlauf erscheint, sobald dein Schrank mindestens zwei Wochen alt ist.
-				</p>
-			{:else}
-				<UsageChart points={data.history} />
-			{/if}
-		</section>
-
 		<!-- Top 5 -->
-		<section class="fc-card panel" aria-labelledby="top-title">
-			<h2 id="top-title">Top 5 – meistgetragen</h2>
+		<section aria-labelledby="top-title">
+			<h2 id="top-title">Am meisten getragen</h2>
 			{#if topRows.length === 0}
 				<p class="text-secondary mb-0">
 					Noch nichts getragen. Öffne ein Outfit und tippe auf «Heute getragen».
@@ -108,29 +98,17 @@
 		</section>
 
 		<!-- Verteilung nach Kategorie -->
-		<section class="fc-card panel" aria-labelledby="category-title">
+		<section aria-labelledby="category-title">
 			<h2 id="category-title">Teile nach Kategorie</h2>
 			<BarList rows={categoryRows} label="Anzahl Teile pro Kategorie" />
 		</section>
 
 		<!-- Schrankhüter -->
-		<section class="fc-card panel wide" aria-labelledby="warmers-title">
-			<div class="fc-section-head">
-				<h2 id="warmers-title">
-					<span aria-hidden="true">👻</span>
-					Schrankhüter
-				</h2>
-				{#if data.warmerCount > 0}
-					<a class="btn btn-primary" href="/builder?shuffle=1">
-						<span aria-hidden="true">🎲</span>
-						Zurückholen
-					</a>
-				{/if}
-			</div>
+		<section class="wide" aria-labelledby="warmers-title">
+			<h2 id="warmers-title">Schrankhüter</h2>
 
 			{#if data.warmers.length === 0}
 				<p class="text-secondary mb-0">
-					<span aria-hidden="true">🙌</span>
 					Kein Teil hängt seit über 30 Tagen ungetragen im Schrank. Stark!
 				</p>
 			{:else}
@@ -144,73 +122,122 @@
 								<span class="thumb fc-image-bg">
 									<img class:photo={!item.transparent} src="/api/images/{item.imageId}" alt="" loading="lazy" />
 								</span>
-								<span class="info">
-									<span class="name">{item.name}</span>
-									<span class="sub">
-										{item.lastWornAt ? `zuletzt getragen vor ${item.idleDays} Tagen` : 'noch nie getragen'}
-									</span>
-								</span>
-								<span class="days">
-									<strong>{item.idleDays}</strong>
-									Tage
+								<span class="name">{item.name}</span>
+								<!-- Wie lange nicht getragen? In der Akzentfarbe, mit Gespenst als Zeichen für «vergessen» -->
+								<span class="idle">
+									<GhostIcon />
+									{item.lastWornAt ? `${item.idleDays} Tage` : 'nie getragen'}
 								</span>
 							</a>
 						</li>
 					{/each}
 				</ul>
-				{#if data.warmerCount > data.warmers.length}
-					<a class="more" href="/closet?sort=forgotten">Alle {data.warmerCount} Schrankhüter ansehen</a>
-				{/if}
+				<!-- Unter der Liste: zuerst der Button, daneben (Handy: darunter) der Link zu allen Schrankhütern -->
+				<div class="after-list">
+					<a class="btn btn-primary btn-lg" href="/builder?shuffle=1">
+						<i class="bi bi-dice-5" aria-hidden="true"></i>
+						Vergessene Teile zurückholen
+					</a>
+					{#if data.warmerCount > data.warmers.length}
+						<a class="fc-action" href="/closet?sort=forgotten">Alle {data.warmerCount} Schrankhüter ansehen</a>
+					{/if}
+				</div>
+			{/if}
+		</section>
+
+		<!-- Nutzungsquote im Zeitverlauf -->
+		<section class="wide" aria-labelledby="history-title">
+			<h2 id="history-title">Verlauf</h2>
+			<p class="lead-text">
+				Anteil deiner Teile, die du in den jeweils letzten 30 Tagen getragen hast – ein Messpunkt pro Woche.
+			</p>
+			{#if data.history.length < 2}
+				<p class="text-secondary mb-0">
+					Der Verlauf erscheint, sobald dein Schrank mindestens zwei Wochen alt ist.
+				</p>
+			{:else}
+				<UsageChart points={data.history} />
 			{/if}
 		</section>
 	</div>
 {/if}
 
 <style>
-	.tiles {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 0.75rem;
+	/* Grosse Zahl links, erklärender Text rechts daneben */
+	.usage-head {
+		display: flex;
+		align-items: center;
+		gap: 1.25rem;
 		margin-bottom: 1rem;
 	}
 
-	@media (min-width: 992px) {
-		.tiles {
-			grid-template-columns: repeat(4, minmax(0, 1fr));
-		}
-	}
-
-	.tile {
-		padding: 1.1rem;
-	}
-
-	.tile dd {
-		margin: 0.35rem 0 0.25rem;
-		font-family: var(--fc-font-head);
-		font-size: clamp(2.1rem, 8vw, 3rem);
-		line-height: 1;
-	}
-
-	.tile small {
-		font-size: 0.5em;
-		margin-left: 0.1em;
-		color: var(--fc-muted);
-	}
-
-	.note {
+	.big {
 		margin: 0;
-		font-size: 0.8rem;
-		color: var(--fc-muted);
+		font-size: clamp(3.25rem, 15vw, 5rem);
+		white-space: nowrap;
 	}
 
+	.usage-text {
+		max-width: 22ch;
+		margin: 0;
+		color: var(--fc-muted);
+		line-height: 1.35;
+	}
+
+	.meter {
+		height: 10px;
+		border-radius: 999px;
+		background: var(--fc-card-2);
+		overflow: hidden;
+	}
+
+	.meter span {
+		display: block;
+		height: 100%;
+		border-radius: 999px;
+		background: var(--fc-ink);
+	}
+
+	/* Zahlenreihe: drei Felder, getrennt durch feine Linien */
+	.facts {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		margin: 1.75rem 0 0;
+		padding: 0.9rem 0;
+		text-align: center;
+	}
+
+	.facts div {
+		display: flex;
+		flex-direction: column-reverse; /* Zahl (dd) oben, Bezeichnung (dt) unten */
+		gap: 0.3rem;
+		padding: 0 0.25rem;
+	}
+
+	.facts div + div {
+		border-left: 1px solid var(--fc-border);
+	}
+
+	.facts dd {
+		margin: 0;
+		font-size: clamp(1.3rem, 5.4vw, 1.75rem);
+	}
+
+	/* Abschnitte: Handy untereinander, Desktop zwei Spalten ("wide" = über die ganze Breite) */
 	.panels {
 		display: grid;
-		gap: 1rem;
+		gap: 2.75rem;
+		margin-top: 2.75rem;
+	}
+
+	.panels section {
+		min-width: 0;
 	}
 
 	@media (min-width: 992px) {
 		.panels {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: 4rem;
 		}
 
 		.wide {
@@ -218,25 +245,20 @@
 		}
 	}
 
-	.panel {
-		padding: 1.25rem;
-		min-width: 0;
-	}
-
-	.panel h2 {
-		font-size: 1.05rem;
+	.panels h2 {
 		margin-bottom: 0.75rem;
 	}
 
 	.lead-text {
-		font-size: 0.88rem;
-		color: var(--fc-muted);
 		max-width: 60ch;
+		font-size: 0.9375rem;
+		color: var(--fc-muted);
 	}
 
 	.warmers {
 		display: grid;
-		gap: 0.25rem;
+		/* minmax(0, 1fr): Die Spalte wird nie breiter als der Bildschirm – lange Namen werden gekürzt */
+		grid-template-columns: minmax(0, 1fr);
 		list-style: none;
 		margin: 0;
 		padding: 0;
@@ -245,7 +267,7 @@
 	@media (min-width: 768px) {
 		.warmers {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
-			gap: 0.25rem 1.5rem;
+			column-gap: 4rem;
 		}
 	}
 
@@ -254,14 +276,12 @@
 		align-items: center;
 		gap: 0.8rem;
 		min-height: 56px;
-		padding: 0.4rem 0.5rem;
-		border-radius: 12px;
-		color: var(--fc-text);
+		color: var(--fc-ink);
 		text-decoration: none;
 	}
 
-	.warmer:hover {
-		background: rgba(255, 255, 255, 0.05);
+	.warmer:hover .name {
+		text-decoration: underline;
 	}
 
 	.thumb {
@@ -269,7 +289,7 @@
 		width: 44px;
 		height: 44px;
 		flex-shrink: 0;
-		border-radius: 10px;
+		border-radius: 11px;
 		overflow: hidden;
 	}
 
@@ -277,7 +297,7 @@
 		width: 100%;
 		height: 100%;
 		object-fit: contain;
-		padding: 8%;
+		padding: 10%;
 	}
 
 	.thumb img.photo {
@@ -285,43 +305,44 @@
 		padding: 0;
 	}
 
-	.info {
-		display: flex;
-		flex-direction: column;
+	.name {
 		flex: 1;
 		min-width: 0;
-	}
-
-	.name {
-		font-weight: 600;
+		font-weight: 500;
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
 	}
 
-	.sub {
-		font-size: 0.78rem;
-		color: var(--fc-muted);
-	}
-
-	.days {
-		display: flex;
-		flex-direction: column;
-		align-items: flex-end;
-		font-size: 0.74rem;
-		color: var(--fc-muted);
-		line-height: 1.15;
-	}
-
-	.days strong {
-		font-size: 1.15rem;
-		color: var(--fc-text);
-	}
-
-	.more {
+	.idle {
 		display: inline-flex;
 		align-items: center;
-		min-height: 44px;
-		margin-top: 0.5rem;
+		gap: 0.35rem;
+		color: var(--fc-accent-text);
+		white-space: nowrap;
+		font-variant-numeric: tabular-nums;
+	}
+
+	/* Handy: Button über die ganze Breite, Link mittig darunter.
+	   Ab Tablet: beide nebeneinander. */
+	.after-list {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		gap: 0.25rem;
+		margin-top: 1.25rem;
+		text-align: center;
+	}
+
+	.after-list .fc-action {
+		justify-content: center;
+	}
+
+	@media (min-width: 768px) {
+		.after-list {
+			flex-direction: row;
+			align-items: center;
+			gap: 1.5rem;
+		}
 	}
 </style>

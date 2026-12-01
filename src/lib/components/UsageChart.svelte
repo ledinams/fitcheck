@@ -190,14 +190,14 @@
 
 	/* vector-effect: Die Linien bleiben gleich dick, obwohl das SVG gestreckt wird */
 	.grid {
-		stroke: rgba(255, 255, 255, 0.09);
+		stroke: rgba(0, 0, 0, 0.08);
 		stroke-width: 1;
 		vector-effect: non-scaling-stroke;
 	}
 
 	.line {
 		fill: none;
-		stroke: var(--fc-accent);
+		stroke: var(--fc-ink);
 		stroke-width: 2;
 		stroke-linejoin: round;
 		stroke-linecap: round;
@@ -205,7 +205,7 @@
 	}
 
 	.area {
-		fill: rgba(var(--fc-accent-rgb), 0.1);
+		fill: rgba(var(--fc-ink-rgb), 0.05);
 	}
 
 	.crosshair {
@@ -213,11 +213,11 @@
 		top: 0;
 		bottom: 0;
 		width: 1px;
-		background: rgba(255, 255, 255, 0.35);
+		background: rgba(0, 0, 0, 0.25);
 		pointer-events: none;
 	}
 
-	/* Klickfläche 28 px (grösser als der sichtbare Punkt), Punkt 10 px mit Ring in Kartenfarbe */
+	/* Klickfläche 28 px (grösser als der sichtbare Punkt), Punkt 10 px mit weissem Ring */
 	.hit {
 		position: absolute;
 		z-index: 2;
@@ -236,8 +236,8 @@
 		width: 10px;
 		height: 10px;
 		border-radius: 50%;
-		background: var(--fc-accent);
-		box-shadow: 0 0 0 2px var(--fc-card);
+		background: var(--fc-ink);
+		box-shadow: 0 0 0 2px var(--fc-surface);
 		transition: transform 0.12s ease;
 	}
 
@@ -249,8 +249,8 @@
 		position: absolute;
 		left: calc(100% + 0.55rem);
 		transform: translateY(-50%);
-		font-size: 0.85rem;
-		font-weight: 700;
+		font-size: 0.875rem;
+		font-weight: 600;
 		white-space: nowrap;
 	}
 
@@ -260,10 +260,11 @@
 		display: flex;
 		flex-direction: column;
 		padding: 0.4rem 0.65rem;
-		border: 1px solid var(--fc-border-strong);
-		border-radius: 10px;
-		background: #23232e;
-		box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+		border-radius: 12px;
+		background: var(--fc-surface);
+		box-shadow:
+			var(--fc-shadow),
+			0 0 0 1px var(--fc-border);
 		transform: translate(12px, -120%);
 		pointer-events: none;
 		white-space: nowrap;
@@ -298,7 +299,7 @@
 
 	.table-view table {
 		--bs-table-bg: transparent;
-		--bs-table-color: var(--fc-text);
+		--bs-table-color: var(--fc-ink);
 		--bs-table-border-color: var(--fc-border);
 		max-width: 320px;
 		font-variant-numeric: tabular-nums;

@@ -1,16 +1,17 @@
 <script>
 	// Karussell für EINEN Slot (z. B. «Oberteil»): horizontal scrollbare Reihe mit allen
-	// Teilen dieser Kategorie zur manuellen Auswahl – plus Schloss für den Shuffle.
+	// Teilen dieser Kategorie zur manuellen Auswahl – plus Schloss für den Würfel.
 	import { untrack } from 'svelte';
 	import { isForgotten, matchesFilter } from '#lib/outfitLogic.js';
+	import GhostIcon from '#lib/components/GhostIcon.svelte';
 
 	let {
-		category, // { id, label, emoji }
+		category, // { id, label }
 		items, // alle Teile dieses Slots
 		selectedId = $bindable(null), // gewähltes Teil (ID) oder null = leer
-		locked = $bindable(false), // Schloss: bleibt beim Shuffle gleich
-		filter = {}, // { occasion, season } – Teile, die nicht passen, werden abgedunkelt
-		spinning = false // läuft gerade die Shuffle-Animation?
+		locked = $bindable(false), // Schloss: bleibt beim Würfeln gleich
+		filter = {}, // { occasion, season } – Teile, die nicht passen, werden blasser
+		spinning = false // läuft gerade die Würfel-Animation?
 	} = $props();
 
 	let track = $state(); // das scrollende Element (bind:this)
@@ -36,10 +37,9 @@
 	}
 </script>
 
-<section class="slot fc-card" class:locked id="slot-{category.id}" aria-labelledby="slot-title-{category.id}">
+<section class="slot" id="slot-{category.id}" aria-labelledby="slot-title-{category.id}">
 	<div class="head">
 		<h2 id="slot-title-{category.id}" class="title">
-			<span aria-hidden="true">{category.emoji}</span>
 			{category.label}
 			<span class="count">{items.length}</span>
 		</h2>
@@ -53,10 +53,10 @@
 				aria-label={locked
 					? `${category.label} entsperren`
 					: `${category.label} sperren – bleibt beim Würfeln gleich`}
+				title={locked ? 'Gesperrt – bleibt beim Würfeln gleich' : 'Sperren'}
 				onclick={() => (locked = !locked)}
 			>
 				<i class="bi {locked ? 'bi-lock-fill' : 'bi-unlock'}" aria-hidden="true"></i>
-				<span>{locked ? 'Gesperrt' : 'Sperren'}</span>
 			</button>
 		{/if}
 	</div>
@@ -100,7 +100,7 @@
 							draggable="false"
 						/>
 						{#if isForgotten(item)}
-							<span class="ghost" title="Vergessen: lange nicht getragen">👻</span>
+							<span class="ghost" title="Vergessen: lange nicht getragen"><GhostIcon /></span>
 						{/if}
 					</span>
 					<span class="name">{item.name}</span>
@@ -111,14 +111,11 @@
 </section>
 
 <style>
+	/* Die Slots stehen untereinander und sind nur durch eine Haarlinie getrennt (keine Karten) */
 	.slot {
-		padding: 0.9rem 0 0.9rem 1rem;
+		padding: 0.75rem 0 0.25rem;
+		border-top: 1px solid var(--fc-border);
 		scroll-margin-top: 90px; /* Abstand zur Kopfzeile beim Hinspringen */
-		transition: border-color 0.2s ease;
-	}
-
-	.slot.locked {
-		border-color: rgba(var(--fc-accent-rgb), 0.55);
 	}
 
 	.head {
@@ -126,54 +123,54 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: 0.75rem;
-		padding-right: 1rem;
-		margin-bottom: 0.5rem;
 	}
 
 	.title {
 		display: flex;
-		align-items: center;
+		align-items: baseline;
 		gap: 0.5rem;
 		margin: 0;
-		font-size: 0.95rem;
+		font-size: 1.0625rem;
+		font-weight: 600;
+		letter-spacing: -0.012em;
 	}
 
 	.count {
-		font-family: var(--fc-font-body);
-		font-size: 0.75rem;
-		font-weight: 700;
+		font-size: 0.8125rem;
+		font-weight: 500;
 		color: var(--fc-muted);
 	}
 
+	/* Schloss: runder Knopf. Gesperrt = schwarz mit weissem Schloss. */
 	.lock {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.4rem;
-		min-height: 44px;
-		padding: 0 0.9rem;
-		border: 1px solid var(--fc-border-strong);
-		border-radius: 999px;
-		background: transparent;
-		color: var(--fc-muted);
-		font-size: 0.82rem;
-		font-weight: 700;
+		display: grid;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+		border: 0;
+		border-radius: 50%;
+		background: var(--fc-card);
+		color: var(--fc-ink);
+		font-size: 1rem;
+		transition:
+			background 0.15s ease,
+			color 0.15s ease;
 	}
 
 	.lock:hover {
-		color: var(--fc-text);
+		background: var(--fc-card-2);
 	}
 
 	.lock[aria-pressed='true'] {
-		background: var(--fc-accent);
-		border-color: var(--fc-accent);
-		color: #0b0b0f;
+		background: var(--fc-ink);
+		color: #ffffff;
 	}
 
 	.none {
 		margin: 0;
-		padding: 0.5rem 1rem 0.25rem 0;
+		padding: 0.25rem 0 0.75rem;
 		color: var(--fc-muted);
-		font-size: 0.92rem;
+		font-size: 0.9375rem;
 	}
 
 	.track {
@@ -181,19 +178,19 @@
 		display: flex;
 		gap: 0.6rem;
 		overflow-x: auto;
-		padding: 0.35rem 1rem 0.5rem 0.2rem;
+		padding: 0.4rem 0.25rem 0.75rem;
 		scroll-snap-type: x proximity;
 		scrollbar-width: thin;
-		scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+		scrollbar-color: var(--fc-faint) transparent;
 	}
 
 	.pick {
 		flex: 0 0 auto;
-		width: 92px;
+		width: 88px;
 		padding: 0;
 		border: 0;
 		background: transparent;
-		color: var(--fc-text);
+		color: var(--fc-ink);
 		text-align: center;
 		scroll-snap-align: center;
 		transition: opacity 0.15s ease;
@@ -202,29 +199,27 @@
 	.thumb {
 		position: relative;
 		display: block;
-		width: 92px;
-		height: 92px;
-		border-radius: 16px;
+		width: 88px;
+		height: 88px;
+		border-radius: 18px;
 		border: 2px solid transparent;
 		overflow: hidden;
-		transition:
-			border-color 0.15s ease,
-			transform 0.15s ease;
+		transition: border-color 0.15s ease;
 	}
 
 	.empty .thumb {
 		display: grid;
 		place-items: center;
-		border: 2px dashed var(--fc-border-strong);
+		border: 1.5px dashed var(--fc-border-strong);
 		color: var(--fc-muted);
-		font-size: 1.5rem;
+		font-size: 1.3rem;
 	}
 
 	.thumb img {
 		width: 100%;
 		height: 100%;
 		object-fit: contain;
-		padding: 9%;
+		padding: 10%;
 	}
 
 	.thumb img.photo {
@@ -236,35 +231,42 @@
 		border-color: var(--fc-border-strong);
 	}
 
-	/* gewähltes Teil: Lime-Rahmen + leicht grösser */
+	/* gewähltes Teil: schwarzer Rahmen, Name schwarz und fetter */
 	.pick.selected .thumb {
-		border-color: var(--fc-accent);
-		border-style: solid;
-		transform: scale(1.04);
-		box-shadow: 0 0 0 4px rgba(var(--fc-accent-rgb), 0.16);
+		border: 2px solid var(--fc-ink);
 	}
 
 	.pick.selected .name {
-		color: var(--fc-accent);
+		color: var(--fc-ink);
+		font-weight: 600;
 	}
 
-	/* passt nicht zum Filter (Anlass/Saison): abgedunkelt, aber weiterhin wählbar */
+	/* passt nicht zum Filter (Anlass/Saison): blasser, aber weiterhin wählbar */
 	.pick.dimmed:not(.selected) {
 		opacity: 0.35;
 	}
 
+	/* kleines Gespenst oben rechts: dieses Teil wurde lange nicht getragen */
 	.ghost {
 		position: absolute;
-		top: 4px;
+		top: 5px;
 		right: 5px;
-		font-size: 0.85rem;
+		display: grid;
+		place-items: center;
+		width: 22px;
+		height: 22px;
+		border-radius: 50%;
+		background: var(--fc-surface);
+		color: var(--fc-accent);
+		font-size: 0.8rem;
+		box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
 	}
 
 	.name {
 		display: block;
 		margin-top: 0.4rem;
-		font-size: 0.74rem;
-		font-weight: 600;
+		font-size: 0.75rem;
+		font-weight: 500;
 		color: var(--fc-muted);
 		overflow: hidden;
 		text-overflow: ellipsis;

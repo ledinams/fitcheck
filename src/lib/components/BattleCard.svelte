@@ -1,6 +1,6 @@
 <script>
-	// Kompakte Karte für ein Battle in der Übersicht: zwei Mini-Puppen, «VS» und der Stand.
-	// Die ganze Karte ist ein Link zum VS-Screen.
+	// Kompakte Karte für ein Battle in der Übersicht: links zwei Mini-Puppen mit «VS»,
+	// rechts Status, Namen und Stand. Die ganze Karte ist ein Link zum VS-Screen.
 	import { timeLeftLabel } from '#lib/dates.js';
 	import Mannequin from '#lib/components/Mannequin.svelte';
 
@@ -9,158 +9,165 @@
 	let isClosed = $derived(battle.status === 'closed');
 </script>
 
-<a class="fc-card fc-card-link battle-card" href="/battles/{battle._id}">
+<a class="fc-card-outline battle-card" href="/battles/{battle._id}">
 	<div class="duel">
-		<div class="fighter" class:won={battle.winner === 'A'} class:lost={battle.winner === 'B'}>
-			{#if battle.winner === 'A'}<span class="crown" aria-hidden="true">👑</span>{/if}
+		<!-- Die Seite, die verloren hat, wird blasser dargestellt -->
+		<div class="tile fc-image-bg" class:lost={battle.winner === 'B'}>
 			<div class="doll"><Mannequin items={battle.outfitA.items} pose={battle.outfitA.pose} lazy /></div>
-			<span class="name">{battle.outfitA.name}</span>
-			<span class="owner">von {battle.outfitA.ownerName}</span>
 		</div>
 
 		<span class="vs" aria-hidden="true">VS</span>
 
-		<div class="fighter" class:won={battle.winner === 'B'} class:lost={battle.winner === 'A'}>
-			{#if battle.winner === 'B'}<span class="crown" aria-hidden="true">👑</span>{/if}
+		<div class="tile fc-image-bg" class:lost={battle.winner === 'A'}>
 			<div class="doll"><Mannequin items={battle.outfitB.items} pose={battle.outfitB.pose} lazy /></div>
-			<span class="name">{battle.outfitB.name}</span>
-			<span class="owner">von {battle.outfitB.ownerName}</span>
 		</div>
 	</div>
 
-	<div class="foot">
-		{#if battle.showResult}
-			<!-- Stand als Mini-Balken (Lime = links, Pink = rechts) -->
-			<span class="mini-bar" aria-hidden="true"><span style="width:{battle.percentA}%"></span></span>
-			<span class="stand">{battle.percentA} % : {battle.percentB} %</span>
+	<div class="text">
+		<!-- Status als Badge: «Live» in der Akzentfarbe, «Beendet» in Grau -->
+		{#if isClosed}
+			<span class="fc-badge">Beendet</span>
+		{:else}
+			<span class="fc-badge fc-badge-accent">
+				<span class="live-dot" aria-hidden="true"></span>
+				Live
+			</span>
 		{/if}
 
-		<span class="info">
-			{battle.total}
-			{battle.total === 1 ? 'Stimme' : 'Stimmen'} ·
-			{isClosed ? 'beendet' : timeLeftLabel(battle.endsAt)}
-		</span>
+		<p class="names">
+			<strong class:won={battle.winner === 'A'}>{battle.outfitA.name}</strong>
+			<span class="versus">vs</span>
+			<strong class:won={battle.winner === 'B'}>{battle.outfitB.name}</strong>
+		</p>
 
+		<p class="info">
+			{#if battle.showResult}
+				{battle.percentA} : {battle.percentB} ·
+			{/if}
+			{battle.total}
+			{battle.total === 1 ? 'Stimme' : 'Stimmen'}
+			{#if !isClosed}
+				· {timeLeftLabel(battle.endsAt)}
+			{/if}
+		</p>
+
+		<!-- Was kann ICH hier tun? -->
 		{#if battle.canVote}
-			<span class="fc-badge fc-badge-pink">Jetzt abstimmen</span>
+			<p class="mine todo">Jetzt abstimmen</p>
 		{:else if battle.myVote}
-			<span class="fc-badge">Abgestimmt ✓</span>
+			<p class="mine">Du hast abgestimmt</p>
 		{:else if battle.isParticipant}
-			<span class="fc-badge fc-badge-accent">Dein Battle</span>
+			<p class="mine">Dein Battle</p>
 		{/if}
 	</div>
 </a>
 
 <style>
 	.battle-card {
-		padding: 1rem;
+		display: grid;
+		grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+		align-items: center;
+		gap: 0.9rem;
+		padding: 0.75rem;
+		color: var(--fc-ink);
+		text-decoration: none;
+		transition: border-color 0.2s ease;
 	}
 
-	.battle-card:hover {
-		border-color: rgba(var(--fc-pink-rgb), 0.6);
+	.battle-card:hover,
+	.battle-card:focus-visible {
+		border-color: var(--fc-border-strong);
 	}
 
 	.duel {
 		position: relative;
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 0.5rem;
+		gap: 0.4rem;
 	}
 
-	.fighter {
-		position: relative;
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		text-align: center;
-		min-width: 0;
+	.tile {
+		padding: 0.6rem 0.5rem 0.4rem;
+		border-radius: 16px;
 	}
 
-	.fighter.lost {
-		opacity: 0.5;
+	.tile.lost {
+		opacity: 0.45;
 	}
 
 	.doll {
-		width: 100%;
-		max-width: 110px;
+		max-width: 62px;
+		margin: 0 auto;
 	}
 
-	.crown {
+	/* «VS» als weisser Kreis genau zwischen den beiden Kacheln */
+	.vs {
 		position: absolute;
-		top: -0.5rem;
-		font-size: 1.4rem;
-		z-index: 7;
+		top: 50%;
+		left: 50%;
+		z-index: 8;
+		transform: translate(-50%, -50%);
+		display: grid;
+		place-items: center;
+		width: 30px;
+		height: 30px;
+		border-radius: 50%;
+		background: var(--fc-surface);
+		box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
+		font-size: 0.6875rem;
+		font-weight: 700;
 	}
 
-	.name {
-		max-width: 100%;
-		margin-top: 0.4rem;
-		font-weight: 700;
-		font-size: 0.9rem;
+	.text {
+		min-width: 0;
+	}
+
+	.live-dot {
+		width: 6px;
+		height: 6px;
+		border-radius: 50%;
+		background: var(--fc-accent);
+	}
+
+	.names {
+		display: flex;
+		flex-direction: column;
+		margin: 0.5rem 0 0.25rem;
+		line-height: 1.25;
+	}
+
+	.names strong {
+		font-weight: 600;
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
 	}
 
-	.owner {
-		font-size: 0.76rem;
+	/* Verlierer-Name wird grau, sobald es einen Gewinner gibt */
+	.names:has(.won) strong:not(.won) {
+		color: var(--fc-muted);
+		font-weight: 500;
+	}
+
+	.versus {
+		font-size: 0.8125rem;
 		color: var(--fc-muted);
 	}
 
-	.vs {
-		position: absolute;
-		top: 36%;
-		left: 50%;
-		transform: translate(-50%, -50%) rotate(-6deg);
-		display: grid;
-		place-items: center;
-		width: 44px;
-		height: 44px;
-		border-radius: 50%;
-		background: var(--fc-pink);
-		border: 3px solid var(--fc-card);
-		color: #ffffff;
-		font-family: var(--fc-font-head);
-		font-size: 0.95rem;
-		z-index: 8;
-	}
-
-	.foot {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 0.5rem 0.75rem;
-		margin-top: 0.9rem;
-		padding-top: 0.8rem;
-		border-top: 1px solid var(--fc-border);
-	}
-
-	.mini-bar {
-		flex: 1 1 100%;
-		height: 8px;
-		border-radius: 999px;
-		background: var(--fc-pink);
-		overflow: hidden;
-	}
-
-	.mini-bar span {
-		display: block;
-		height: 100%;
-		background: var(--fc-accent);
-		border-right: 2px solid var(--fc-card);
-	}
-
-	.stand {
-		font-weight: 800;
-		font-size: 0.85rem;
-	}
-
-	.info {
-		font-size: 0.8rem;
+	.info,
+	.mine {
+		margin: 0;
+		font-size: 0.8125rem;
 		color: var(--fc-muted);
 	}
 
-	.foot .fc-badge {
-		margin-left: auto;
+	.mine {
+		margin-top: 0.2rem;
+	}
+
+	/* «Jetzt abstimmen» fällt als einziger Hinweis in der Akzentfarbe auf */
+	.mine.todo {
+		color: var(--fc-accent-text);
+		font-weight: 600;
 	}
 </style>

@@ -47,7 +47,7 @@ export const actions = {
 		setFlash(
 			cookies,
 			url,
-			isNew ? `Willkommen bei FitCheck, ${user.nickname}! 👋` : `Schön, dass du wieder da bist, ${user.nickname}!`
+			isNew ? `Willkommen bei FitCheck, ${user.nickname}!` : `Schön, dass du wieder da bist, ${user.nickname}!`
 		);
 		redirect(303, '/');
 	},

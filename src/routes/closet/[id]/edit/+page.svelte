@@ -9,10 +9,12 @@
 	<title>{data.item.name} bearbeiten – FitCheck</title>
 </svelte:head>
 
-<a class="fc-back" href="/closet/{data.item._id}">
-	<i class="bi bi-arrow-left" aria-hidden="true"></i>
-	Zurück zum Teil
-</a>
+<div class="fc-topbar">
+	<a class="fc-back" href="/closet/{data.item._id}" aria-label="Zurück zum Teil {data.item.name}">
+		<i class="bi bi-chevron-left" aria-hidden="true"></i>
+		{data.item.name}
+	</a>
+</div>
 
 <h1 class="mb-4">Teil bearbeiten</h1>
 

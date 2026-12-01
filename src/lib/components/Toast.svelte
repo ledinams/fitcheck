@@ -5,9 +5,9 @@
 	import { toasts, removeToast } from '#lib/toast.svelte.js';
 
 	const ICONS = {
-		success: 'bi-check-circle-fill',
-		error: 'bi-exclamation-triangle-fill',
-		info: 'bi-info-circle-fill'
+		success: 'bi-check-lg',
+		error: 'bi-exclamation-lg',
+		info: 'bi-info-lg'
 	};
 </script>
 
@@ -15,7 +15,10 @@
 <div class="toast-stack" aria-live="polite">
 	{#each toasts as toast (toast.id)}
 		<div class="fc-toast {toast.type}" role="status" transition:fly={{ y: 24, duration: 250 }}>
-			<i class="bi {ICONS[toast.type] ?? ICONS.info}" aria-hidden="true"></i>
+			<!-- farbiger Kreis mit Symbol: Orange = Erfolg, Rot = Fehler, Grau = Hinweis -->
+			<span class="badge-icon" aria-hidden="true">
+				<i class="bi {ICONS[toast.type] ?? ICONS.info}"></i>
+			</span>
 			<span class="text">{toast.text}</span>
 			<button
 				type="button"
@@ -34,13 +37,13 @@
 		position: fixed;
 		left: 50%;
 		/* auf dem Handy über der Bottom-Navigation */
-		bottom: calc(var(--fc-bottom-nav) + 1.25rem + env(safe-area-inset-bottom));
+		bottom: calc(var(--fc-bottom-nav) + 1rem + env(safe-area-inset-bottom));
 		transform: translateX(-50%);
 		z-index: 1080;
 		display: flex;
 		flex-direction: column;
 		gap: 0.5rem;
-		width: min(92vw, 440px);
+		width: min(calc(100vw - 2.5rem), 440px);
 		pointer-events: none; /* Klicks gehen durch die leere Fläche hindurch */
 	}
 
@@ -50,17 +53,19 @@
 		}
 	}
 
+	/* Dunkle Karte mit weisser Schrift: Sie fällt auf der hellen Seite sofort auf */
 	.fc-toast {
 		display: flex;
 		align-items: center;
-		gap: 0.7rem;
-		padding: 0.8rem 0.6rem 0.8rem 1rem;
-		border-radius: 16px;
-		border: 1px solid var(--fc-border-strong);
-		background: rgba(30, 30, 40, 0.94);
-		backdrop-filter: blur(12px);
-		box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
-		font-weight: 600;
+		gap: 0.8rem;
+		padding: 0.7rem 0.4rem 0.7rem 0.9rem;
+		border-radius: 18px;
+		background: #1c1c1e;
+		color: #ffffff;
+		box-shadow: var(--fc-shadow);
+		font-size: 0.9375rem;
+		font-weight: 500;
+		line-height: 1.35;
 		pointer-events: auto;
 	}
 
@@ -68,16 +73,24 @@
 		flex: 1;
 	}
 
-	.fc-toast.success > .bi {
-		color: var(--fc-accent);
+	.badge-icon {
+		display: grid;
+		place-items: center;
+		width: 30px;
+		height: 30px;
+		flex-shrink: 0;
+		border-radius: 50%;
+		background: #48484a;
+		color: #ffffff;
+		font-size: 1.05rem;
 	}
 
-	.fc-toast.error > .bi {
-		color: var(--fc-danger);
+	.fc-toast.success .badge-icon {
+		background: var(--fc-accent);
 	}
 
-	.fc-toast.error {
-		border-color: rgba(255, 90, 95, 0.5);
+	.fc-toast.error .badge-icon {
+		background: var(--fc-danger);
 	}
 
 	.close {
@@ -89,11 +102,15 @@
 		border: 0;
 		border-radius: 50%;
 		background: transparent;
-		color: var(--fc-muted);
+		color: #aeaeb2;
 	}
 
 	.close:hover {
-		color: var(--fc-text);
-		background: rgba(255, 255, 255, 0.08);
+		color: #ffffff;
+		background: rgba(255, 255, 255, 0.1);
+	}
+
+	.close:focus-visible {
+		outline-color: #ffffff;
 	}
 </style>

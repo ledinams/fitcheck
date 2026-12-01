@@ -9,16 +9,16 @@
 </svelte:head>
 
 <div class="error-page">
-	<p class="code" aria-hidden="true">{page.status}</p>
-	<h1>{page.status === 404 ? 'Hier hängt nichts' : 'Da ist was gerissen'}</h1>
-	<p class="text-secondary lead">
+	<p class="code fc-number" aria-hidden="true">{page.status}</p>
+	<h1>{page.status === 404 ? 'Hier hängt nichts.' : 'Da ist etwas gerissen.'}</h1>
+	<p class="lead">
 		{page.status === 404
 			? 'Diese Seite gibt es nicht (mehr). Vielleicht wurde das Teil oder Outfit gelöscht.'
 			: (page.error?.message ?? 'Etwas ist schiefgelaufen. Versuch es gleich nochmals.')}
 	</p>
 	<div class="d-flex flex-wrap justify-content-center gap-2 mt-4">
 		<a class="btn btn-primary" href="/">Zur Startseite</a>
-		<a class="btn btn-ghost" href="/closet">Zum Kleiderschrank</a>
+		<a class="btn btn-ghost" href="/closet">Zum Schrank</a>
 	</div>
 </div>
 
@@ -31,17 +31,16 @@
 		padding: 3rem 0;
 	}
 
+	/* Die Fehlernummer steht riesig und hellgrau im Hintergrund – der Titel darunter ist die Aussage */
 	.code {
-		margin: 0;
-		font-family: var(--fc-font-head);
-		font-size: clamp(5rem, 26vw, 11rem);
-		line-height: 1;
-		/* Zahl nur als Umriss – wirkt wie ein Magazin-Titel */
-		color: transparent;
-		-webkit-text-stroke: 2px var(--fc-accent);
+		margin: 0 0 0.5rem;
+		font-size: clamp(5rem, 26vw, 10rem);
+		color: var(--fc-faint);
 	}
 
 	.lead {
 		max-width: 44ch;
+		margin-top: 0.75rem;
+		color: var(--fc-muted);
 	}
 </style>

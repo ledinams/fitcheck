@@ -1,5 +1,5 @@
 <script>
-	// Karte für ein Outfit: Mini-Puppe + Name + kurze Infos.
+	// Karte für ein Outfit: Mini-Puppe auf einer grauen Kachel, darunter Name und kurze Infos.
 	//
 	// Props:
 	// - outfit:   Outfit inklusive "items" (Teile pro Slot, siehe resolveOutfits in db/outfits.js)
@@ -20,21 +20,23 @@
 		<Mannequin items={outfit.items} pose={outfit.pose} lazy />
 	</div>
 	{#if outfit.isPublic}
-		<span class="fc-badge fc-badge-ghost public">
+		<!-- Kleiner Kreis mit Weltkugel oben rechts: Dieses Outfit ist öffentlich im Feed.
+		     Für Screenreader steht der Text unsichtbar daneben (visually-hidden). -->
+		<span class="public" title="Öffentlich im Feed">
 			<i class="bi bi-globe2" aria-hidden="true"></i>
-			Öffentlich
+			<span class="visually-hidden">Öffentlich im Feed</span>
 		</span>
 	{/if}
 {/snippet}
 
-<article class="fc-card outfit-card">
+<article class="outfit-card">
 	{#if href}
-		<a class="stage fc-card-link" {href} aria-label="Outfit {outfit.name} öffnen">
+		<a class="stage fc-image-bg" {href} aria-label="Outfit {outfit.name} öffnen">
 			{@render stage()}
 		</a>
 	{:else}
 		<!-- ohne Link, z. B. fremde Outfits im Feed (deren Detailseite ist privat) -->
-		<div class="stage">
+		<div class="stage fc-image-bg">
 			{@render stage()}
 		</div>
 	{/if}
@@ -44,9 +46,7 @@
 		<p class="meta">
 			{pieceCount}
 			{pieceCount === 1 ? 'Teil' : 'Teile'}
-			{#if outfit.ownerName}
-				· von {outfit.ownerName}
-			{:else if outfit.wornDates?.length}
+			{#if outfit.wornDates?.length}
 				· {outfit.wornDates.length}× getragen
 			{/if}
 		</p>
@@ -60,25 +60,27 @@
 	.outfit-card {
 		display: flex;
 		flex-direction: column;
-		overflow: hidden;
 		height: 100%;
 	}
 
 	.stage {
 		position: relative;
 		display: block;
-		padding: 1rem 1rem 0.5rem;
-		border-radius: var(--fc-radius) var(--fc-radius) 0 0;
-		background:
-			radial-gradient(circle at 50% 35%, rgba(var(--fc-accent-rgb), 0.12), transparent 62%), #1a1a23;
+		padding: 1.25rem 1rem 0.75rem;
+		border-radius: var(--fc-radius);
+		transition:
+			background 0.2s ease,
+			transform 0.2s ease;
 	}
 
-	/* Beim Hover wird nur die Bühne etwas heller – die Karte selbst bleibt ruhig */
+	/* Rückmeldung nur bei verlinkten Karten: dunkler beim Hover, kleiner beim Tippen */
 	a.stage:hover,
 	a.stage:focus-visible {
-		transform: none;
-		box-shadow: none;
-		filter: brightness(1.12);
+		background: var(--fc-card-2);
+	}
+
+	a.stage:active {
+		transform: scale(0.97);
 	}
 
 	.doll {
@@ -89,16 +91,23 @@
 	.public {
 		position: absolute;
 		top: 0.6rem;
-		left: 0.6rem;
+		right: 0.6rem;
+		display: grid;
+		place-items: center;
+		width: 28px;
+		height: 28px;
+		border-radius: 50%;
+		background: var(--fc-surface);
+		box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+		font-size: 0.875rem;
 	}
 
 	.body {
-		padding: 0.8rem 0.9rem 0.95rem;
+		padding: 0.7rem 0.15rem 0;
 	}
 
 	.name {
-		margin: 0 0 0.25rem;
-		font-size: 1rem;
+		margin: 0 0 0.1rem;
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
@@ -106,7 +115,7 @@
 
 	.meta {
 		margin: 0;
-		font-size: 0.8rem;
+		font-size: 0.875rem;
 		color: var(--fc-muted);
 	}
 </style>

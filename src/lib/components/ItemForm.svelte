@@ -124,14 +124,14 @@
 								checked={values.category === category.id}
 								required
 							/>
-							<span aria-hidden="true">{category.emoji}</span>
 							{category.label}
 						</label>
 					{/each}
 				</div>
 			</fieldset>
 
-			<div class="optional">
+			<!-- Optionale Angaben stehen in einer grauen Karte – so sind sie klar von den Pflichtfeldern getrennt -->
+			<div class="optional fc-card">
 				<p class="fc-label mb-3">Optional – hilft dem Würfel beim Filtern</p>
 
 				<div class="mb-4">
@@ -204,7 +204,7 @@
 
 	{#if clientError || error}
 		<p class="fc-alert mt-4 mb-0" role="alert">
-			<i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>
+			<i class="bi bi-exclamation-circle-fill" aria-hidden="true"></i>
 			{clientError || error}
 		</p>
 	{/if}
@@ -228,8 +228,8 @@
 	.tip {
 		display: flex;
 		gap: 0.5rem;
-		margin: 0.75rem 0 0;
-		font-size: 0.88rem;
+		margin: 0.75rem 0.25rem 0;
+		font-size: 0.875rem;
 		color: var(--fc-muted);
 	}
 
@@ -239,14 +239,10 @@
 
 	fieldset legend {
 		float: none; /* Bootstrap lässt legend sonst schweben */
-		font-size: 1rem;
 	}
 
 	.optional {
 		padding: 1.25rem;
-		border: 1px solid var(--fc-border);
-		border-radius: var(--fc-radius);
-		background: rgba(255, 255, 255, 0.02);
 	}
 
 	.color-row {
@@ -257,7 +253,7 @@
 	.form-control-color {
 		width: 64px;
 		min-width: 64px;
-		height: 48px;
+		height: 50px;
 		padding: 0.3rem;
 	}
 
@@ -269,7 +265,7 @@
 		margin-top: 1.5rem;
 	}
 
-	/* Handy: Buttons untereinander und über die ganze Breite */
+	/* Handy: Buttons untereinander und über die ganze Breite (der wichtigste zuoberst) */
 	@media (max-width: 575.98px) {
 		.actions {
 			flex-direction: column-reverse;

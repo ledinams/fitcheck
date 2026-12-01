@@ -1,4 +1,4 @@
-import { usageRate } from '#lib/outfitLogic.js';
+import { recentlyWorn, usageRate } from '#lib/outfitLogic.js';
 import { countByCategory, shelfWarmers, topWorn, usageHistory } from '#lib/stats.js';
 import db from '#lib/server/db.js';
 
@@ -26,6 +26,7 @@ export async function load({ locals }) {
 		totalWears: items.reduce((sum, item) => sum + item.wearCount, 0),
 		neverWornCount: items.filter((item) => !item.lastWornAt).length,
 		usageRate: usageRate(items),
+		wornCount: recentlyWorn(items).length, // so viele Teile wurden in den letzten 30 Tagen getragen
 		// Veränderung gegenüber dem ersten Messpunkt (vor rund 8 Wochen), in Prozentpunkten
 		usageChange: history.length > 1 ? history.at(-1).rate - history[0].rate : null,
 		history,

@@ -30,14 +30,13 @@
 	<title>Feed – FitCheck</title>
 </svelte:head>
 
-<p class="fc-label mb-1">Community</p>
-<h1 class="mb-4">Feed</h1>
+<h1 class="mb-3">Community</h1>
 
 <CommunityTabs />
 
 {#if form?.error}
 	<p class="fc-alert mb-3" role="alert">
-		<i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>
+		<i class="bi bi-exclamation-circle-fill" aria-hidden="true"></i>
 		{form.error}
 	</p>
 {/if}
@@ -50,83 +49,104 @@
 		cta="Zu deinen Outfits"
 	/>
 {:else}
-	<div class="mb-4">
+	<div class="sort">
 		<FilterChips options={SORT_OPTIONS} bind:value={sort} label="Feed sortieren" />
 	</div>
 
 	<div class="feed">
 		{#each outfits as outfit (outfit._id)}
-			<!-- Eigene Outfits führen zur Detailseite; fremde haben keinen Link (href null) -->
-			<OutfitCard {outfit} href={outfit.isMine ? `/outfits/${outfit._id}` : null}>
-				<div class="rating">
-					<p class="average">
-						{#if outfit.rating.count > 0}
-							<span class="number">{outfit.rating.average.toFixed(1)}</span>
-							<span aria-hidden="true">🔥</span>
-							<span class="count">
-								{outfit.rating.count}
-								{outfit.rating.count === 1 ? 'Bewertung' : 'Bewertungen'}
-							</span>
-						{:else}
-							<span class="count">Noch keine Bewertung</span>
-						{/if}
-					</p>
+			<article class="post">
+				<!-- Kopf des Beitrags: wer hat das Outfit geteilt, und wann? -->
+				<header class="post-head">
+					<span class="fc-avatar" aria-hidden="true">{outfit.ownerName.charAt(0).toUpperCase()}</span>
+					<span class="who">
+						<strong>{outfit.isMine ? 'Du' : outfit.ownerName}</strong>
+						<span>{outfit.sharedLabel}</span>
+					</span>
+				</header>
 
-					{#if outfit.isMine}
-						<p class="mine">
-							<i class="bi bi-person-check" aria-hidden="true"></i>
-							Dein Outfit – bewerten können nur andere.
+				<!-- Eigene Outfits führen zur Detailseite; fremde haben keinen Link (href null) -->
+				<OutfitCard {outfit} href={outfit.isMine ? `/outfits/${outfit._id}` : null}>
+					<div class="rating">
+						<p class="average">
+							{#if outfit.rating.count > 0}
+								<strong>{outfit.rating.average.toFixed(1)}</strong>
+								<i class="bi bi-fire flame" aria-hidden="true"></i>
+								<span class="count">
+									· {outfit.rating.count}
+									{outfit.rating.count === 1 ? 'Bewertung' : 'Bewertungen'}
+								</span>
+							{:else}
+								<span class="count">Noch keine Bewertung</span>
+							{/if}
 						</p>
-					{:else}
-						<RatingFlames outfitId={outfit._id} mine={outfit.rating.mine} />
-					{/if}
-				</div>
-			</OutfitCard>
+
+						{#if outfit.isMine}
+							<p class="mine">Dein Outfit – bewerten können nur andere.</p>
+						{:else}
+							<RatingFlames outfitId={outfit._id} mine={outfit.rating.mine} />
+						{/if}
+					</div>
+				</OutfitCard>
+			</article>
 		{/each}
 	</div>
 {/if}
 
 <style>
-	/* Feed-Raster: Karten etwas breiter als im Schrank, damit die fünf Flammen Platz haben */
+	.sort {
+		margin-bottom: 1.5rem;
+	}
+
+	/* Feed-Raster: Auf dem Handy ein Beitrag pro Zeile, auf grossen Bildschirmen mehrere nebeneinander */
 	.feed {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-		gap: 1rem;
+		grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+		gap: 2.75rem 1.5rem;
+	}
+
+	.post-head {
+		display: flex;
+		align-items: center;
+		gap: 0.7rem;
+		margin-bottom: 0.75rem;
+	}
+
+	.who {
+		display: flex;
+		flex-direction: column;
+		line-height: 1.25;
+		min-width: 0;
+	}
+
+	.who span {
+		font-size: 0.875rem;
+		color: var(--fc-muted);
 	}
 
 	.rating {
-		margin-top: 0.75rem;
-		padding-top: 0.75rem;
-		border-top: 1px solid var(--fc-border);
+		margin-top: 0.4rem;
 	}
 
 	.average {
 		display: flex;
 		align-items: baseline;
-		justify-content: center;
-		gap: 0.35rem;
-		margin: 0 0 0.35rem;
+		gap: 0.3rem;
+		margin: 0 0 0.75rem;
 	}
 
-	.number {
-		font-family: var(--fc-font-head);
-		font-size: 1.5rem;
+	.flame {
+		color: var(--fc-accent);
 	}
 
 	.count {
-		font-size: 0.8rem;
+		font-size: 0.875rem;
 		color: var(--fc-muted);
 	}
 
 	.mine {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		gap: 0.4rem;
-		min-height: 44px;
 		margin: 0;
-		font-size: 0.82rem;
+		font-size: 0.875rem;
 		color: var(--fc-muted);
-		text-align: center;
 	}
 </style>

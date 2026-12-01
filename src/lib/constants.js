@@ -5,12 +5,12 @@
 // Kategorien = Slots der Puppe. Die Reihenfolge ist die Reihenfolge von oben nach unten.
 // "optional: true" heisst: Dieser Slot darf in einem Outfit leer bleiben.
 export const CATEGORIES = [
-	{ id: 'kopf', label: 'Kopf', emoji: '🧢', optional: true },
-	{ id: 'oberteil', label: 'Oberteil', emoji: '👕', optional: false },
-	{ id: 'jacke', label: 'Jacke', emoji: '🧥', optional: true },
-	{ id: 'hose', label: 'Hose', emoji: '👖', optional: false },
-	{ id: 'schuhe', label: 'Schuhe', emoji: '👟', optional: false },
-	{ id: 'accessoire', label: 'Accessoire', emoji: '🕶️', optional: true }
+	{ id: 'kopf', label: 'Kopf', optional: true },
+	{ id: 'oberteil', label: 'Oberteil', optional: false },
+	{ id: 'jacke', label: 'Jacke', optional: true },
+	{ id: 'hose', label: 'Hose', optional: false },
+	{ id: 'schuhe', label: 'Schuhe', optional: false },
+	{ id: 'accessoire', label: 'Accessoire', optional: true }
 ];
 
 // Nur die IDs, z. B. für Schleifen: ['kopf', 'oberteil', ...]
@@ -27,7 +27,7 @@ export const POSES = [
 	{ id: 'walk', label: 'Walk', short: 'Walk' }
 ];
 
-// Ab so vielen Tagen ohne Tragen gilt ein Teil als «vergessen» (👻-Badge).
+// Ab so vielen Tagen ohne Tragen gilt ein Teil als «vergessen» (Gespenst-Badge).
 export const FORGOTTEN_DAYS = 30;
 
 // Obergrenze für das Gewicht im Randomizer (siehe outfitLogic.js).
@@ -41,7 +41,7 @@ export const BATTLE_HOURS = 48;
 export const IMAGE_TYPES = ['image/jpeg', 'image/png'];
 export const MAX_IMAGE_BYTES = 1_000_000;
 
-/** Liefert die ganze Kategorie (Label, Emoji ...) zu einer ID. */
+/** Liefert die ganze Kategorie (ID, Label ...) zu einer ID. */
 export function getCategory(id) {
 	return CATEGORIES.find((category) => category.id === id);
 }

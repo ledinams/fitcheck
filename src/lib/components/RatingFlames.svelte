@@ -1,5 +1,5 @@
 <script>
-	// Bewertung mit 1–5 🔥.
+	// Bewertung mit 1–5 Flammen.
 	// Jede Flamme ist ein Absende-Button desselben Formulars: Der geklickte Button
 	// schickt seinen Wert (name="score" value="4") an die Form Action "?/rate".
 	import { enhance } from '$app/forms';
@@ -41,53 +41,50 @@
 			onmouseenter={() => (hover = score)}
 			onmouseleave={() => (hover = 0)}
 		>
-			🔥
+			<!-- Ob eine Flamme vergeben ist, zeigt die Farbe (Klasse "on", siehe CSS) -->
+			<i class="bi bi-fire" aria-hidden="true"></i>
 		</button>
 	{/each}
 </form>
 
 <p class="hint">
-	{mine > 0 ? `Deine Bewertung: ${mine} 🔥 – tippen zum Ändern` : 'Tippe auf eine Flamme zum Bewerten'}
+	{mine > 0
+		? `Deine Bewertung: ${mine} von 5 Flammen – tippen zum Ändern.`
+		: 'Tippe auf eine Flamme, um zu bewerten.'}
 </p>
 
 <style>
+	/* fünf gleich breite Felder nebeneinander */
 	.flames {
-		display: flex;
-		justify-content: center;
-		gap: 0;
+		display: grid;
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		gap: 0.4rem;
 	}
 
 	.flame {
-		width: 44px; /* Touch-Ziel mind. 44 px */
-		height: 44px;
+		min-height: 44px; /* Touch-Ziel mind. 44 px */
 		padding: 0;
 		border: 0;
 		border-radius: 12px;
-		background: transparent;
-		font-size: 1.45rem;
+		background: var(--fc-card);
+		/* nicht vergebene Flammen: grau (aber dunkel genug, dass man sie als Knopf erkennt) */
+		color: #86868b;
+		font-size: 1.15rem;
 		line-height: 1;
-		/* nicht vergebene Flammen: grau und blass */
-		filter: grayscale(1);
-		opacity: 0.32;
 		transition:
-			opacity 0.12s ease,
-			filter 0.12s ease,
-			transform 0.12s ease;
+			background 0.12s ease,
+			color 0.12s ease;
 	}
 
+	/* vergebene Flammen: orange auf hellem Orange */
 	.flame.on {
-		filter: none;
-		opacity: 1;
-	}
-
-	.flame:hover:not(:disabled) {
-		transform: scale(1.18);
+		background: var(--fc-accent-soft);
+		color: var(--fc-accent);
 	}
 
 	.hint {
-		margin: 0.1rem 0 0;
-		font-size: 0.74rem;
+		margin: 0.5rem 0 0;
+		font-size: 0.8125rem;
 		color: var(--fc-muted);
-		text-align: center;
 	}
 </style>

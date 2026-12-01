@@ -1,5 +1,5 @@
 <script>
-	// Battle-Übersicht mit drei Tabs: «Offen – stimm ab», «Meine Battles», «Beendet».
+	// Battle-Übersicht mit drei Filtern: «Offen – stimm ab», «Meine Battles», «Beendet».
 	import BattleCard from '#lib/components/BattleCard.svelte';
 	import CommunityTabs from '#lib/components/CommunityTabs.svelte';
 	import EmptyState from '#lib/components/EmptyState.svelte';
@@ -9,7 +9,7 @@
 
 	let tab = $state('open');
 
-	// Tabs mit Anzahl – $derived, damit die Zahlen nach einer Stimme sofort stimmen
+	// Filter mit Anzahl – $derived, damit die Zahlen nach einer Stimme sofort stimmen
 	let tabs = $derived([
 		{ value: 'open', label: 'Offen – stimm ab', count: data.open.length },
 		{ value: 'mine', label: 'Meine Battles', count: data.mine.length },
@@ -18,7 +18,7 @@
 
 	let battles = $derived(data[tab]);
 
-	// Passender Leerzustand pro Tab
+	// Passender Leerzustand pro Filter
 	const EMPTY = {
 		open: {
 			title: 'Gerade läuft kein Battle',
@@ -39,20 +39,16 @@
 	<title>Fit-Battles – FitCheck</title>
 </svelte:head>
 
-<div class="fc-section-head head">
-	<div>
-		<p class="fc-label mb-1">Community</p>
-		<h1 class="mb-0">Fit-Battles</h1>
-	</div>
-	<a class="btn btn-pink" href="/battles/new">
-		<i class="bi bi-lightning-charge-fill" aria-hidden="true"></i>
-		Battle starten
-	</a>
-</div>
+<h1 class="mb-3">Community</h1>
 
 <CommunityTabs />
 
-<div class="mb-4">
+<a class="btn btn-ghost btn-lg start" href="/battles/new">
+	<i class="bi bi-plus-lg" aria-hidden="true"></i>
+	Battle starten
+</a>
+
+<div class="filter">
 	<FilterChips options={tabs} bind:value={tab} label="Battles filtern" scroll />
 </div>
 
@@ -67,14 +63,20 @@
 {/if}
 
 <style>
-	.head {
-		align-items: flex-end;
-		margin-bottom: 1.5rem;
+	/* Handy: Button über die ganze Breite. Ab Tablet so breit wie die Tabs darüber. */
+	.start {
+		width: 100%;
+		max-width: 420px;
+		margin-bottom: 1rem;
+	}
+
+	.filter {
+		margin-bottom: 1rem;
 	}
 
 	.list {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-		gap: 1rem;
+		grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+		gap: 0.75rem;
 	}
 </style>

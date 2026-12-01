@@ -36,7 +36,8 @@
 	<TopNav user={data.user} />
 {/if}
 
-<main class="container fc-page">
+<!-- fc-wrap = Inhaltsbreite und Rand, fc-page = Abstand oben/unten (siehe app.css) -->
+<main class="fc-wrap fc-page">
 	{@render children()}
 </main>
 

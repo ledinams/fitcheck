@@ -21,13 +21,15 @@
 	<title>Battle starten – FitCheck</title>
 </svelte:head>
 
-<a class="fc-back" href="/battles">
-	<i class="bi bi-arrow-left" aria-hidden="true"></i>
-	Zurück zu den Battles
-</a>
+<div class="fc-topbar">
+	<a class="fc-back" href="/battles" aria-label="Zurück zu den Battles">
+		<i class="bi bi-chevron-left" aria-hidden="true"></i>
+		Battles
+	</a>
+</div>
 
-<p class="fc-label text-pink mb-1">Fit-Battle</p>
-<h1 class="mb-4">Battle starten</h1>
+<h1>Battle starten</h1>
+<p class="fc-sub mb-4">Zwei Outfits, die Community stimmt ab.</p>
 
 {#if data.mine.length === 0}
 	<!-- Leerzustand: ohne öffentliches Outfit kein Battle -->
@@ -69,7 +71,9 @@
 					<!-- Die ganze Karte ist ein <label> um einen Radio-Button: ein Tipp wählt das Outfit -->
 					<label class="choice">
 						<input type="radio" name="outfitA" value={outfit._id} checked={outfit._id === startA} required />
-						<span class="doll"><Mannequin items={outfit.items} pose={outfit.pose} lazy /></span>
+						<span class="tile fc-image-bg">
+							<span class="doll"><Mannequin items={outfit.items} pose={outfit.pose} lazy /></span>
+						</span>
 						<span class="name">{outfit.name}</span>
 					</label>
 				{/each}
@@ -79,14 +83,16 @@
 		<!-- Schritt 2 -->
 		<fieldset class="step">
 			<legend>
-				<span class="number pink" aria-hidden="true">2</span>
+				<span class="number" aria-hidden="true">2</span>
 				Dein Gegner
 			</legend>
 			<div class="choices">
 				{#each data.opponents as outfit (outfit._id)}
-					<label class="choice pink">
+					<label class="choice">
 						<input type="radio" name="outfitB" value={outfit._id} checked={outfit._id === startB} />
-						<span class="doll"><Mannequin items={outfit.items} pose={outfit.pose} lazy /></span>
+						<span class="tile fc-image-bg">
+							<span class="doll"><Mannequin items={outfit.items} pose={outfit.pose} lazy /></span>
+						</span>
 						<span class="name">{outfit.name}</span>
 						<span class="owner">von {outfit.ownerName}</span>
 					</label>
@@ -96,21 +102,18 @@
 
 		{#if form?.error}
 			<p class="fc-alert mb-3" role="alert">
-				<i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>
+				<i class="bi bi-exclamation-circle-fill" aria-hidden="true"></i>
 				{form.error}
 			</p>
 		{/if}
 
 		<div class="actions">
 			<!-- name="random": Der Server wählt den Gegner zufällig aus -->
-			<SubmitButton {loading} class="btn-ghost" name="random" value="1">
-				<span aria-hidden="true">🎲</span>
+			<SubmitButton {loading} class="btn-ghost btn-lg" name="random" value="1">
+				<i class="bi bi-dice-5" aria-hidden="true"></i>
 				Zufälliger Gegner
 			</SubmitButton>
-			<SubmitButton {loading} class="btn-pink btn-lg">
-				<i class="bi bi-lightning-charge-fill" aria-hidden="true"></i>
-				Battle starten
-			</SubmitButton>
+			<SubmitButton {loading} class="btn-primary btn-lg">Battle starten</SubmitButton>
 		</div>
 		<p class="form-text text-end mt-2">Das Battle endet nach 10 Stimmen oder 48 Stunden.</p>
 	</form>
@@ -118,40 +121,37 @@
 
 <style>
 	.step {
-		margin-bottom: 2rem;
+		margin-bottom: 2.25rem;
 	}
 
 	.step legend {
 		float: none;
 		display: flex;
 		align-items: center;
-		gap: 0.7rem;
+		gap: 0.6rem;
 		margin-bottom: 1rem;
-		font-family: var(--fc-font-head);
-		font-size: 1.2rem;
-		text-transform: uppercase;
+		font-size: 1.25rem;
+		font-weight: 700;
+		letter-spacing: -0.02em;
 	}
 
+	/* Nummer des Schritts im schwarzen Kreis */
 	.number {
 		display: grid;
 		place-items: center;
-		width: 36px;
-		height: 36px;
+		width: 30px;
+		height: 30px;
 		border-radius: 50%;
-		background: var(--fc-accent);
-		color: #0b0b0f;
-		font-size: 1rem;
-	}
-
-	.number.pink {
-		background: var(--fc-pink);
+		background: var(--fc-ink);
 		color: #ffffff;
+		font-size: 0.9375rem;
+		font-weight: 600;
 	}
 
 	.choices {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-		gap: 0.75rem;
+		grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+		gap: 1rem 0.75rem;
 	}
 
 	.choice {
@@ -159,34 +159,32 @@
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		padding: 0.9rem 0.6rem 0.8rem;
-		border: 2px solid var(--fc-border);
-		border-radius: var(--fc-radius);
-		background: var(--fc-card);
 		text-align: center;
 		cursor: pointer;
+	}
+
+	.tile {
+		display: block;
+		width: 100%;
+		padding: 1rem 0.75rem 0.6rem;
+		border: 2px solid transparent;
+		border-radius: 20px;
 		transition:
 			border-color 0.15s ease,
-			transform 0.15s ease;
+			background 0.15s ease;
 	}
 
-	.choice:hover {
-		transform: translateY(-3px);
+	.choice:hover .tile {
+		background: var(--fc-card-2);
 	}
 
-	/* gewählte Karte: farbiger Rahmen (Lime für mich, Pink für den Gegner) */
-	.choice:has(input:checked) {
-		border-color: var(--fc-accent);
-		box-shadow: 0 0 0 4px rgba(var(--fc-accent-rgb), 0.15);
+	/* gewählte Karte: schwarzer Rahmen */
+	.choice:has(input:checked) .tile {
+		border-color: var(--fc-ink);
 	}
 
-	.choice.pink:has(input:checked) {
-		border-color: var(--fc-pink);
-		box-shadow: 0 0 0 4px rgba(var(--fc-pink-rgb), 0.18);
-	}
-
-	.choice:has(input:focus-visible) {
-		outline: 2px solid var(--fc-accent);
+	.choice:has(input:focus-visible) .tile {
+		outline: 2px solid var(--fc-ink);
 		outline-offset: 2px;
 	}
 
@@ -200,21 +198,22 @@
 	.doll {
 		display: block;
 		width: 100%;
-		max-width: 100px;
+		max-width: 92px;
+		margin: 0 auto;
 	}
 
 	.name {
 		max-width: 100%;
-		margin-top: 0.4rem;
-		font-weight: 700;
-		font-size: 0.9rem;
+		margin-top: 0.5rem;
+		font-size: 0.9375rem;
+		font-weight: 600;
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
 	}
 
 	.owner {
-		font-size: 0.76rem;
+		font-size: 0.8125rem;
 		color: var(--fc-muted);
 	}
 
@@ -223,5 +222,12 @@
 		flex-wrap: wrap;
 		justify-content: flex-end;
 		gap: 0.6rem;
+	}
+
+	/* Handy: Buttons untereinander über die ganze Breite, «Battle starten» zuoberst */
+	@media (max-width: 575.98px) {
+		.actions {
+			flex-direction: column-reverse;
+		}
 	}
 </style>

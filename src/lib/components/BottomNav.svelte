@@ -2,19 +2,16 @@
 	// Bottom-Navigation für das Handy (mobile-first): fünf Punkte, «Würfeln» in der Mitte
 	// hervorgehoben, weil es die wichtigste Aktion der App ist. Ab 992 px ausgeblendet.
 	import { page } from '$app/state';
+	import HangerIcon from '#lib/components/HangerIcon.svelte';
 
+	// "match": Bei diesen Adressen gilt der Punkt als aktiv.
 	const ITEMS = [
-		{ href: '/', label: 'Home', icon: 'bi-house-door-fill', match: ['/'] },
-		{ href: '/closet', label: 'Schrank', icon: 'bi-grid-fill', match: ['/closet'] },
-		{ href: '/builder', label: 'Würfeln', center: true, match: ['/builder'] },
+		{ href: '/', label: 'Home', icon: 'bi-house-door', match: ['/'] },
+		{ href: '/closet', label: 'Schrank', icon: 'hanger', match: ['/closet'] },
+		{ href: '/builder', label: 'Würfeln', icon: 'bi-dice-5', center: true, match: ['/builder'] },
 		{ href: '/outfits', label: 'Outfits', icon: 'bi-person-standing', match: ['/outfits'] },
-		// «Battles» steht für den ganzen Community-Bereich (Feed, Battles, Rangliste)
-		{
-			href: '/battles',
-			label: 'Battles',
-			icon: 'bi-lightning-charge-fill',
-			match: ['/battles', '/feed', '/leaderboard']
-		}
+		// «Community» steht für Feed, Battles und Rangliste (Wechsel über die Tabs auf der Seite)
+		{ href: '/feed', label: 'Community', icon: 'bi-people', match: ['/feed', '/battles', '/leaderboard'] }
 	];
 
 	function isActive(item) {
@@ -32,11 +29,14 @@
 			class:active={isActive(item)}
 			aria-current={isActive(item) ? 'page' : undefined}
 		>
-			{#if item.center}
-				<span class="dice" aria-hidden="true">🎲</span>
-			{:else}
-				<i class="bi {item.icon}" aria-hidden="true"></i>
-			{/if}
+			<span class="icon" aria-hidden="true">
+				{#if item.icon === 'hanger'}
+					<!-- Den Kleiderbügel gibt es nicht bei Bootstrap Icons – er ist selbst gezeichnet -->
+					<HangerIcon />
+				{:else}
+					<i class="bi {item.icon}"></i>
+				{/if}
+			</span>
 			<span class="label">{item.label}</span>
 		</a>
 	{/each}
@@ -51,13 +51,12 @@
 		z-index: 1030;
 		display: grid;
 		grid-template-columns: repeat(5, 1fr);
-		align-items: end;
 		height: calc(var(--fc-bottom-nav) + env(safe-area-inset-bottom));
 		padding: 0 0.25rem env(safe-area-inset-bottom);
-		/* Glassmorphism */
-		background: rgba(14, 14, 19, 0.78);
-		backdrop-filter: blur(18px);
-		-webkit-backdrop-filter: blur(18px);
+		/* Milchglas-Effekt wie in der Kopfzeile */
+		background: rgba(255, 255, 255, 0.86);
+		backdrop-filter: saturate(180%) blur(20px);
+		-webkit-backdrop-filter: saturate(180%) blur(20px);
 		border-top: 1px solid var(--fc-border);
 	}
 
@@ -66,62 +65,40 @@
 		flex-direction: column;
 		align-items: center;
 		justify-content: center;
-		gap: 0.2rem;
+		gap: 0.15rem;
 		height: var(--fc-bottom-nav);
 		color: var(--fc-muted);
-		font-size: 0.7rem;
-		font-weight: 700;
+		font-size: 0.6875rem;
+		font-weight: 500;
 		text-decoration: none;
 	}
 
-	.item .bi {
-		font-size: 1.35rem;
-		line-height: 1;
-	}
-
-	/* aktiver Menüpunkt klar markiert: Lime + kleiner Punkt */
-	.item.active {
-		color: var(--fc-accent);
-	}
-
-	.item.active:not(.center) .label::after {
-		content: '';
-		display: block;
-		width: 5px;
-		height: 5px;
-		margin: 3px auto 0;
-		border-radius: 50%;
-		background: var(--fc-accent);
-	}
-
-	/* Mitte: grosser Lime-Kreis, der oben aus der Leiste herausragt */
-	.center {
-		justify-content: flex-start;
-		color: var(--fc-text);
-	}
-
-	.dice {
+	/* Alle Icons sitzen in einem gleich grossen Feld – so stehen die Beschriftungen auf einer Linie */
+	.icon {
 		display: grid;
 		place-items: center;
-		width: 58px;
-		height: 58px;
-		margin-top: -20px;
-		border-radius: 50%;
-		background: var(--fc-accent);
-		border: 4px solid var(--fc-bg);
-		font-size: 1.6rem;
+		width: 36px;
+		height: 32px;
+		font-size: 1.4rem;
 		line-height: 1;
-		box-shadow: 0 8px 24px rgba(var(--fc-accent-rgb), 0.35);
-		transition: transform 0.2s ease;
 	}
 
-	.center:active .dice {
-		transform: scale(0.94) rotate(-12deg);
+	/* aktiver Punkt: schwarz und fetter (statt einer zusätzlichen Farbe) */
+	.item.active {
+		color: var(--fc-ink);
+		font-weight: 700;
 	}
 
-	.center.active .dice {
-		box-shadow:
-			0 0 0 2px var(--fc-accent),
-			0 8px 24px rgba(var(--fc-accent-rgb), 0.45);
+	/* Mitte: schwarzes, abgerundetes Quadrat mit Würfel – die Hauptaktion der App */
+	.center .icon {
+		border-radius: 11px;
+		background: var(--fc-ink);
+		color: #ffffff;
+		font-size: 1.15rem;
+		transition: transform 0.15s ease;
+	}
+
+	.center:active .icon {
+		transform: scale(0.92);
 	}
 </style>

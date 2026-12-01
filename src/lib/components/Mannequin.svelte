@@ -188,9 +188,10 @@
 		height: 100%;
 	}
 
+	/* Die Puppe ist bewusst blass (helles Grau) – so stehen die Kleider im Vordergrund */
 	.body {
-		fill: #2c2c39;
-		stroke: #2c2c39;
+		fill: #d9d9d5;
+		stroke: #d9d9d5;
 	}
 
 	.torso {
@@ -204,8 +205,9 @@
 		stroke-linejoin: round;
 	}
 
+	/* weicher Schatten am Boden */
 	.floor {
-		fill: rgba(0, 0, 0, 0.45);
+		fill: rgba(0, 0, 0, 0.07);
 	}
 
 	/* --- Zonen --- */
@@ -228,9 +230,8 @@
 		width: 100%;
 		height: 100%;
 		object-fit: contain;
-		/* 1. feiner heller Rand: so heben sich auch schwarze Teile vom dunklen Hintergrund ab
-		   2. weicher Schatten nach unten: das Teil wirkt «angezogen» */
-		filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.4)) drop-shadow(0 6px 8px rgba(0, 0, 0, 0.35));
+		/* leichter Schatten nach unten: das Teil wirkt «angezogen» und hebt sich vom Hintergrund ab */
+		filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.14));
 		pointer-events: none;
 	}
 
@@ -257,7 +258,7 @@
 		object-fit: cover;
 		border: max(2px, 1.4cqw) solid #ffffff;
 		border-radius: max(6px, 4cqw);
-		box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
 		filter: none;
 	}
 
@@ -288,18 +289,18 @@
 		place-items: center;
 		width: 44px;
 		height: 44px;
-		border: 2px dashed rgba(255, 255, 255, 0.45);
+		border: 1.5px dashed rgba(0, 0, 0, 0.3);
 		border-radius: 50%;
-		background: rgba(11, 11, 15, 0.55);
-		color: var(--fc-text);
+		background: rgba(255, 255, 255, 0.85);
+		color: var(--fc-ink);
 		font-size: 1rem;
 		transition:
 			border-color 0.15s ease,
-			color 0.15s ease;
+			background 0.15s ease;
 	}
 
 	.plus:hover {
-		border-color: var(--fc-accent);
-		color: var(--fc-accent);
+		border-color: var(--fc-ink);
+		background: var(--fc-surface);
 	}
 </style>

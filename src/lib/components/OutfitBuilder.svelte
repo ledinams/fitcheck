@@ -1,5 +1,5 @@
 <script>
-	// Outfit-Builder: Puppe + Shuffle (Slot-Machine) + Karussells + Speichern.
+	// Outfit-Builder: Puppe + Würfel (Slot-Machine) + Karussells + Speichern.
 	// Die eigentliche Zufalls-Logik steckt in outfitLogic.js (reine Funktionen) –
 	// hier geht es nur um die Bedienung und die Animation.
 	import { onMount } from 'svelte';
@@ -16,17 +16,31 @@
 		outfit = null, // bestehendes Outfit (beim Bearbeiten) oder null
 		outfitCount = 0, // Anzahl gespeicherter Outfits (für den Namensvorschlag)
 		autoShuffle = false, // direkt beim Öffnen würfeln (CTA vom Dashboard)
+		startItemId = null, // mit diesem Teil starten (Button «Mit diesem Teil würfeln»)
 		error = '' // Fehlermeldung der Form Action
 	} = $props();
 
 	const SPIN_MS = 600; // Dauer der Slot-Machine-Animation
 	const TICK_MS = 75; // so oft wechseln die Teile während der Animation
 
-	// --- State (alles, was sich durch Bedienung ändert) ---
-	// Startwerte kommen einmalig aus den Props (beim Bearbeiten: das bestehende Outfit).
+	// --- Startwerte (kommen einmalig aus den Props) ---
+	// Beim Bearbeiten ist die Auswahl das bestehende Outfit, sonst ist jeder Slot leer.
 	// svelte-ignore state_referenced_locally
-	let selected = $state({ ...emptySlots(), ...(outfit?.slots ?? {}) }); // Auswahl pro Slot (Item-ID)
-	let locked = $state({ kopf: false, oberteil: false, jacke: false, hose: false, schuhe: false, accessoire: false });
+	const startSlots = { ...emptySlots(), ...(outfit?.slots ?? {}) };
+	const startLocked = { kopf: false, oberteil: false, jacke: false, hose: false, schuhe: false, accessoire: false };
+
+	// Start mit einem bestimmten Teil: Es wird gesetzt und sein Slot gesperrt –
+	// der Würfel ergänzt dann nur noch den Rest des Outfits.
+	// svelte-ignore state_referenced_locally
+	const startItem = items.find((item) => item._id === startItemId);
+	if (startItem) {
+		startSlots[startItem.category] = startItem._id;
+		startLocked[startItem.category] = true;
+	}
+
+	// --- State (alles, was sich durch Bedienung ändert) ---
+	let selected = $state(startSlots); // Auswahl pro Slot (Item-ID)
+	let locked = $state(startLocked); // Schloss pro Slot
 	// svelte-ignore state_referenced_locally
 	let pose = $state(outfit?.pose ?? 'standard');
 	let occasion = $state(''); // Filter Anlass ('' = alle)
@@ -53,6 +67,13 @@
 
 	let selectedCount = $derived(SLOTS.filter((slot) => selectedItems[slot]).length);
 	let lockedCount = $derived(SLOTS.filter((slot) => locked[slot]).length);
+
+	// Beschriftung des Würfel-Buttons
+	let rollLabel = $derived.by(() => {
+		if (spinning) return 'Würfelt …';
+		if (selectedCount === 0) return 'Würfeln';
+		return 'Nochmal würfeln';
+	});
 
 	// Namensvorschlag, z. B. «Party Fit #3»
 	let suggestion = $derived(`${occasion || 'Mein'} Fit #${outfitCount + 1}`);
@@ -115,31 +136,60 @@
 </script>
 
 <div class="builder">
-	<!-- Linke Spalte: Puppe, Filter, Shuffle, Speichern -->
+	<!-- Linke Spalte. Die Reihenfolge hier ist die Reihenfolge auf dem Handy: Puppe, Würfel-Button,
+	     Einstellungen, Speichern. Auf dem Desktop legt das CSS (grid-template-areas) die
+	     Einstellungen rechts neben die Puppe. -->
 	<div class="stage-col">
 		<div class="stage fc-card">
 			<div class="doll" class:spinning>
 				<Mannequin items={selectedItems} {pose} interactive onslotclick={jumpToSlot} />
 			</div>
+		</div>
 
-			<div class="controls">
-				<fieldset>
-					<legend class="fc-label">Pose</legend>
-					<div class="poses">
-						{#each POSES as option (option.id)}
-							<button
-								type="button"
-								class="pose"
-								class:active={pose === option.id}
-								aria-pressed={pose === option.id}
-								onclick={() => (pose = option.id)}
-							>
-								{option.short}
-							</button>
-						{/each}
-					</div>
-				</fieldset>
+		<!-- Würfel-Button: schwarz, solange noch nichts gewählt ist. Danach wird «Outfit speichern»
+		     zur Hauptaktion und der Würfel-Button tritt in Grau zurück. -->
+		<button
+			type="button"
+			class="btn btn-lg roll"
+			class:btn-primary={selectedCount === 0}
+			class:btn-ghost={selectedCount > 0}
+			onclick={shuffle}
+			disabled={spinning}
+		>
+			<i class="bi bi-dice-5 dice" class:rolling={spinning} aria-hidden="true"></i>
+			{rollLabel}
+		</button>
+		<p class="hint" aria-live="polite">
+			{#if lockedCount > 0}
+				<i class="bi bi-lock-fill" aria-hidden="true"></i>
+				{lockedCount}
+				{lockedCount === 1 ? 'Slot bleibt' : 'Slots bleiben'} beim Würfeln gleich.
+			{:else}
+				Tipp: Sperre ein Teil mit dem Schloss, dann bleibt es beim Würfeln.
+			{/if}
+		</p>
 
+		<!-- Einstellungen für den Würfel -->
+		<div class="controls fc-card">
+			<div>
+				<p id="pose-label" class="fc-label">Pose</p>
+				<!-- Segmentierte Auswahl (siehe .fc-segments in app.css) -->
+				<div class="fc-segments" role="group" aria-labelledby="pose-label">
+					{#each POSES as option (option.id)}
+						<button
+							type="button"
+							class="fc-segment"
+							class:active={pose === option.id}
+							aria-pressed={pose === option.id}
+							onclick={() => (pose = option.id)}
+						>
+							{option.short}
+						</button>
+					{/each}
+				</div>
+			</div>
+
+			<div class="filters">
 				<div>
 					<label for="filter-occasion" class="fc-label">Anlass</label>
 					<select id="filter-occasion" class="form-select" bind:value={occasion}>
@@ -159,8 +209,17 @@
 						{/each}
 					</select>
 				</div>
+			</div>
 
-				<div class="form-check form-switch weighted">
+			<!-- Zeile wie in den iOS-Einstellungen: links der Text, rechts der Schalter -->
+			<div class="weighted">
+				<label for="weighted">
+					Vergessene Teile zurückholen
+					<span id="weighted-help" class="help">
+						{weighted ? 'Lange nicht Getragenes kommt öfter.' : 'Alle Teile gleich wahrscheinlich.'}
+					</span>
+				</label>
+				<span class="form-switch">
 					<input
 						id="weighted"
 						type="checkbox"
@@ -169,33 +228,15 @@
 						bind:checked={weighted}
 						aria-describedby="weighted-help"
 					/>
-					<label for="weighted" class="form-check-label">Vergessene Teile zurückholen</label>
-					<p id="weighted-help" class="help">
-						{weighted ? 'Lange nicht Getragenes kommt öfter.' : 'Alle Teile gleich wahrscheinlich.'}
-					</p>
-				</div>
+				</span>
 			</div>
 		</div>
-
-		<button type="button" class="btn btn-primary btn-lg shuffle" onclick={shuffle} disabled={spinning}>
-			<span class="dice" class:rolling={spinning} aria-hidden="true">🎲</span>
-			{spinning ? 'Würfelt …' : 'Shuffle'}
-		</button>
-		<p class="hint" aria-live="polite">
-			{#if lockedCount > 0}
-				<i class="bi bi-lock-fill" aria-hidden="true"></i>
-				{lockedCount}
-				{lockedCount === 1 ? 'Slot bleibt' : 'Slots bleiben'} beim Würfeln gleich.
-			{:else}
-				Tipp: Sperre ein Teil mit dem Schloss, dann bleibt es beim Würfeln.
-			{/if}
-		</p>
 
 		<!-- Speichern -->
 		<form
 			method="POST"
 			action={saveAction}
-			class="save fc-card"
+			class="save"
 			use:enhance={() => {
 				saving = true;
 				return async ({ update }) => {
@@ -224,22 +265,25 @@
 
 			{#if error}
 				<p class="fc-alert mt-3 mb-0" role="alert">
-					<i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>
+					<i class="bi bi-exclamation-circle-fill" aria-hidden="true"></i>
 					{error}
 				</p>
 			{/if}
 
 			<div class="save-actions">
 				{#if outfit}
-					<a class="btn btn-ghost" href="/outfits/{outfit._id}">Abbrechen</a>
+					<a class="btn btn-ghost btn-lg" href="/outfits/{outfit._id}">Abbrechen</a>
 				{/if}
-				<SubmitButton loading={saving} class="btn-primary flex-grow-1" disabled={saving || selectedCount === 0 || spinning}>
-					<i class="bi bi-bookmark-check" aria-hidden="true"></i>
+				<SubmitButton
+					loading={saving}
+					class="btn-primary btn-lg flex-grow-1"
+					disabled={saving || selectedCount === 0 || spinning}
+				>
 					{outfit ? 'Änderungen speichern' : 'Outfit speichern'}
 				</SubmitButton>
 			</div>
 			{#if selectedCount === 0}
-				<p class="form-text mb-0 mt-2">Wähle mindestens ein Teil aus – oder drück auf Shuffle.</p>
+				<p class="form-text mb-0 mt-2">Wähle mindestens ein Teil aus – oder tippe auf «Würfeln».</p>
 			{/if}
 		</form>
 	</div>
@@ -262,41 +306,66 @@
 <style>
 	.builder {
 		display: grid;
-		gap: 1.25rem;
+		gap: 1.75rem;
 	}
 
-	/* Desktop: zwei Spalten, die linke bleibt beim Scrollen stehen */
+	/* Desktop: zwei Spalten */
 	@media (min-width: 992px) {
 		.builder {
-			grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+			grid-template-columns: minmax(0, 430px) minmax(0, 1fr);
 			align-items: start;
-			gap: 2rem;
+			gap: 3rem;
 		}
+	}
 
+	/* Die linke Spalte bleibt beim Scrollen stehen – aber nur, wenn der Bildschirm hoch genug
+	   ist. Auf niedrigen Bildschirmen wäre der Speichern-Button sonst nicht erreichbar. */
+	@media (min-width: 992px) and (min-height: 800px) {
 		.stage-col {
 			position: sticky;
-			top: 84px;
+			top: calc(var(--fc-top-nav) + 1.5rem);
+		}
+	}
+
+	/* Die linke Spalte ist ein Raster mit benannten Bereichen.
+	   Handy: alles untereinander, der Würfel-Button direkt unter der Puppe. */
+	.stage-col {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas:
+			'stage'
+			'roll'
+			'hint'
+			'controls'
+			'save';
+	}
+
+	/* Desktop: Einstellungen rechts neben der Puppe, der Rest über die ganze Breite */
+	@media (min-width: 992px) {
+		.stage-col {
+			grid-template-columns: minmax(0, 44%) minmax(0, 1fr);
+			column-gap: 0.75rem;
+			grid-template-areas:
+				'stage controls'
+				'roll roll'
+				'hint hint'
+				'save save';
 		}
 	}
 
 	.stage {
+		grid-area: stage;
 		display: grid;
-		grid-template-columns: minmax(0, 46%) minmax(0, 1fr);
-		gap: 1rem;
-		padding: 1rem;
-		background:
-			radial-gradient(circle at 25% 30%, rgba(var(--fc-accent-rgb), 0.13), transparent 60%),
-			var(--fc-card);
+		place-items: center;
+		padding: 1.5rem 1rem;
 	}
 
 	.doll {
-		max-width: 200px;
 		width: 100%;
-		margin: 0 auto;
-		align-self: center; /* Puppe vertikal mittig neben den Einstellungen */
+		max-width: 168px;
 	}
 
-	/* kleines «Wackeln» der Puppe während des Shuffles */
+	/* kleines «Wackeln» der Puppe während des Würfelns */
 	.doll.spinning {
 		animation: wobble 0.2s ease-in-out infinite;
 	}
@@ -312,84 +381,87 @@
 	}
 
 	.controls {
+		grid-area: controls;
 		display: flex;
 		flex-direction: column;
-		gap: 0.85rem;
+		justify-content: center;
+		gap: 0.9rem;
 		min-width: 0;
+		padding: 1rem;
 	}
 
 	.controls .fc-label {
 		display: block;
-		margin-bottom: 0.35rem;
-	}
-
-	fieldset legend {
-		float: none;
+		margin: 0 0 0.3rem 0.15rem;
 	}
 
 	.controls .form-select {
 		min-height: 44px;
-		font-size: 0.92rem;
+		font-size: 0.9375rem;
 	}
 
-	.poses {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.35rem;
+	/* Die Posen-Knöpfe sind hier etwas kleiner beschriftet, damit «Standard» in die schmale Spalte passt */
+	.controls .fc-segment {
+		padding: 0 0.25rem;
+		font-size: 0.875rem;
 	}
 
-	.pose {
-		min-height: 44px;
-		padding: 0 0.7rem;
-		border: 1px solid var(--fc-border-strong);
-		border-radius: 999px;
-		background: transparent;
-		color: var(--fc-text);
-		font-size: 0.82rem;
-		font-weight: 700;
+	/* Handy: Anlass und Saison nebeneinander. Desktop: untereinander (die Spalte ist schmal). */
+	.filters {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0.6rem;
 	}
 
-	.pose.active {
-		background: var(--fc-accent);
-		border-color: var(--fc-accent);
-		color: #0b0b0f;
+	@media (min-width: 992px) {
+		.filters {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 0.9rem;
+		}
 	}
 
 	.weighted {
-		padding-left: 3.4em;
-	}
-
-	.weighted .form-check-input {
-		margin-left: -3.4em;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem;
 	}
 
 	.weighted label {
-		font-weight: 700;
-		font-size: 0.9rem;
+		font-size: 0.9375rem;
+		font-weight: 600;
 		line-height: 1.25;
 		cursor: pointer;
 	}
 
 	.help {
-		margin: 0.2rem 0 0;
-		font-size: 0.78rem;
+		display: block;
+		margin-top: 0.15rem;
+		font-size: 0.8125rem;
+		font-weight: 400;
 		color: var(--fc-muted);
 	}
 
-	.shuffle {
+	/* Bootstrap rückt den Schalter normalerweise nach links ein – hier steht er frei rechts */
+	.weighted .form-switch {
+		padding: 0;
+		flex-shrink: 0;
+	}
+
+	.weighted .form-check-input {
+		float: none;
+		margin: 0;
+		display: block;
+	}
+
+	.roll {
+		grid-area: roll;
 		width: 100%;
-		margin-top: 1rem;
-		font-family: var(--fc-font-head);
-		font-size: 1.25rem;
-		text-transform: uppercase;
-		letter-spacing: 0.04em;
-		min-height: 60px;
-		box-shadow: 0 10px 30px rgba(var(--fc-accent-rgb), 0.25);
+		margin-top: 0.75rem;
 	}
 
 	.dice {
 		display: inline-block;
-		font-size: 1.5rem;
 	}
 
 	.dice.rolling {
@@ -403,14 +475,24 @@
 	}
 
 	.hint {
-		margin: 0.6rem 0 1rem;
-		font-size: 0.82rem;
+		grid-area: hint;
+		margin: 0.6rem 0 1.25rem;
+		font-size: 0.8125rem;
 		color: var(--fc-muted);
 		text-align: center;
 	}
 
 	.save {
-		padding: 1rem;
+		grid-area: save;
+		margin-top: 1.5rem;
+	}
+
+	/* Auf dem Desktop stehen die Einstellungen schon oben neben der Puppe –
+	   darum braucht das Speichern-Formular dort keinen Abstand nach oben. */
+	@media (min-width: 992px) {
+		.save {
+			margin-top: 0;
+		}
 	}
 
 	.save-actions {
@@ -424,7 +506,6 @@
 		/* minmax(0, 1fr): Die Spalte darf nicht breiter werden als der Bildschirm –
 		   die Karussells scrollen dann in sich selbst. */
 		grid-template-columns: minmax(0, 1fr);
-		gap: 0.75rem;
 		min-width: 0;
 	}
 </style>

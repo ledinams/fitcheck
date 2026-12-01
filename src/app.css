@@ -1,6 +1,6 @@
 /* ==========================================================================
-   FitCheck – globale Styles
-   1. Design-Tokens (Farben, Radien, Schriften) als CSS-Variablen
+   FitCheck – globale Styles («Apple-Stil»: hell, ruhig, viel Weissraum)
+   1. Design-Tokens (Farben, Radien, Schrift) als CSS-Variablen
    2. Bootstrap-Variablen auf unsere Tokens mappen
    3. Basis (Typografie, Fokus, Bewegung)
    4. Wiederverwendbare Bausteine (Buttons, Karten, Chips, Formulare ...)
@@ -9,105 +9,132 @@
 
 /* ---------- 1. Design-Tokens ---------- */
 :root,
-[data-bs-theme='dark'] {
-	--fc-bg: #0b0b0f; /* Fast-Schwarz: Seitenhintergrund */
-	--fc-card: #16161d; /* Karten */
-	--fc-card-2: #1e1e28; /* etwas heller: Inputs, Hover */
-	--fc-text: #f5f5f7;
-	--fc-muted: #9a9aa5; /* gedämpfter Text */
-	--fc-accent: #c6ff3d; /* Electric Lime: der EINE knallige Akzent */
-	--fc-accent-rgb: 198, 255, 61;
-	--fc-accent-hover: #d7ff75;
-	--fc-pink: #ff3d8b; /* Hot Pink: nur für Battles / «VS» */
-	--fc-pink-rgb: 255, 61, 139;
-	--fc-danger: #ff5a5f;
-	--fc-border: rgba(255, 255, 255, 0.08);
-	--fc-border-strong: rgba(255, 255, 255, 0.18);
-	--fc-radius: 20px;
-	--fc-radius-sm: 14px;
-	--fc-font-head: 'Archivo Black', 'Arial Black', system-ui, sans-serif;
-	--fc-font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-	--fc-bottom-nav: 76px; /* Höhe der Bottom-Navigation (Handy) */
+[data-bs-theme='light'] {
+	--fc-bg: #ffffff; /* Seitenhintergrund: reines Weiss */
+	--fc-card: #f4f4f2; /* Flächen und Karten: warmes Hellgrau (wie im Mockup) */
+	--fc-card-2: #e9e9e6; /* etwas dunkler: Hover und gedrückte Flächen */
+	--fc-surface: #ffffff; /* weisse Fläche AUF einer grauen Karte (Inputs, Buttons, Bilder) */
+	--fc-ink: #111111; /* Fast-Schwarz: Text, Primärbuttons, aktive Zustände */
+	--fc-ink-rgb: 17, 17, 17;
+	--fc-text: var(--fc-ink);
+	--fc-muted: #6e6e73; /* gedämpfter Text */
+	--fc-faint: #c7c7cc; /* sehr helles Grau: leere Balken, Platzhalter */
+	--fc-accent: #ff5b2e; /* Orange: der EINE Akzent (vergessene Teile, Flammen, Schalter) */
+	--fc-accent-rgb: 255, 91, 46;
+	--fc-accent-text: #c93a12; /* dunkleres Orange für kleinen Text (genug Kontrast auf Weiss) */
+	--fc-accent-soft: #ffeee7; /* ganz helles Orange als Fläche */
+	--fc-danger: #d92d32; /* Rot: nur für Löschen und Fehler */
+	--fc-danger-rgb: 217, 45, 50;
+	--fc-border: rgba(0, 0, 0, 0.09); /* Haarlinie */
+	--fc-border-strong: rgba(0, 0, 0, 0.18);
+	--fc-radius: 24px; /* grosse Rundung für Karten */
+	--fc-radius-sm: 14px; /* Buttons, Inputs, kleine Kacheln */
+	--fc-shadow: 0 10px 34px rgba(0, 0, 0, 0.14); /* weicher Schatten für schwebende Elemente */
+	/* Systemschrift: auf Apple-Geräten «San Francisco», überall sonst «Inter» (Google Fonts) */
+	--fc-font: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+	--fc-gutter: 1.25rem; /* Abstand des Inhalts zum Bildschirmrand */
+	--fc-top-nav: 52px; /* Höhe der Kopfzeile */
+	--fc-bottom-nav: 64px; /* Höhe der Bottom-Navigation (Handy) */
 
 	/* ---------- 2. Bootstrap-Variablen auf unsere Tokens mappen ---------- */
 	--bs-body-bg: var(--fc-bg);
-	--bs-body-bg-rgb: 11, 11, 15;
-	--bs-body-color: var(--fc-text);
-	--bs-body-color-rgb: 245, 245, 247;
-	--bs-body-font-family: var(--fc-font-body);
-	--bs-emphasis-color: #ffffff;
-	--bs-heading-color: var(--fc-text);
+	--bs-body-bg-rgb: 255, 255, 255;
+	--bs-body-color: var(--fc-ink);
+	--bs-body-color-rgb: var(--fc-ink-rgb);
+	--bs-body-font-family: var(--fc-font);
+	--bs-emphasis-color: #000000;
+	--bs-heading-color: var(--fc-ink);
 	--bs-secondary-color: var(--fc-muted);
+	--bs-secondary-rgb: 110, 110, 115; /* .text-secondary = unser gedämpfter Text */
 	--bs-secondary-bg: var(--fc-card-2);
 	--bs-tertiary-bg: var(--fc-card);
-	--bs-primary: var(--fc-accent);
-	--bs-primary-rgb: var(--fc-accent-rgb);
+	--bs-primary: var(--fc-ink);
+	--bs-primary-rgb: var(--fc-ink-rgb);
 	--bs-danger: var(--fc-danger);
-	--bs-danger-rgb: 255, 90, 95;
-	--bs-link-color: var(--fc-accent);
-	--bs-link-color-rgb: var(--fc-accent-rgb);
-	--bs-link-hover-color: var(--fc-accent-hover);
-	--bs-link-hover-color-rgb: 215, 255, 117;
+	--bs-danger-rgb: var(--fc-danger-rgb);
+	--bs-link-color: var(--fc-ink);
+	--bs-link-color-rgb: var(--fc-ink-rgb);
+	--bs-link-hover-color: var(--fc-ink);
+	--bs-link-hover-color-rgb: var(--fc-ink-rgb);
 	--bs-border-color: var(--fc-border);
 	--bs-border-radius: var(--fc-radius-sm);
 }
 
-/* ---------- 3. Basis ---------- */
-body {
-	min-height: 100dvh;
-	font-family: var(--fc-font-body);
-	-webkit-font-smoothing: antialiased;
-	/* dezenter Farbschimmer oben – gibt dem dunklen Hintergrund Tiefe */
-	background:
-		radial-gradient(55% 38% at 85% -8%, rgba(var(--fc-accent-rgb), 0.09), transparent 62%),
-		radial-gradient(45% 32% at 0% 0%, rgba(var(--fc-pink-rgb), 0.06), transparent 60%), var(--fc-bg);
-	background-attachment: fixed;
+/* Ab Tablet etwas mehr Rand links und rechts */
+@media (min-width: 768px) {
+	:root {
+		--fc-gutter: 2rem;
+	}
 }
 
+/* ---------- 3. Basis ---------- */
+html {
+	/* Sprungziele (z. B. ein Karussell im Builder) verschwinden nicht unter der Kopfzeile */
+	scroll-padding-top: calc(var(--fc-top-nav) + 1rem);
+}
+
+body {
+	min-height: 100dvh;
+	font-family: var(--fc-font);
+	font-size: 1.0625rem; /* 17 px – die Standard-Textgrösse von iOS */
+	line-height: 1.47;
+	letter-spacing: -0.011em;
+	-webkit-font-smoothing: antialiased;
+	background: var(--fc-bg);
+}
+
+/* Titel: fett, eng gesetzt, normale Gross-/Kleinschreibung */
 h1,
 h2,
-.fc-head {
-	font-family: var(--fc-font-head);
-	font-weight: 400; /* Archivo Black ist von sich aus fett */
-	line-height: 1.05;
-	letter-spacing: -0.01em;
-	text-transform: uppercase;
+h3 {
+	font-weight: 700;
+	line-height: 1.1;
+	letter-spacing: -0.022em;
 	overflow-wrap: anywhere; /* lange Namen brechen um, statt das Layout zu sprengen */
 }
 
 h1 {
-	font-size: clamp(1.9rem, 6vw, 3rem);
+	font-size: clamp(2.125rem, 5.2vw, 3rem); /* 34 px auf dem Handy (iOS «Large Title») */
 }
 
 h2 {
-	font-size: clamp(1.15rem, 3.4vw, 1.5rem);
+	font-size: clamp(1.375rem, 3vw, 1.625rem);
 }
 
 h3 {
-	font-size: 1.05rem;
-	font-weight: 700;
+	font-size: 1.0625rem;
+	font-weight: 600;
+	letter-spacing: -0.012em;
 }
 
-/* Kleine Uppercase-Labels mit Letter-Spacing (Magazin-Look) */
+/* Kleine, ruhige Zeile über oder unter einem Wert (z. B. «Teile», «Getragen») */
 .fc-label {
-	font-size: 0.72rem;
-	font-weight: 700;
-	letter-spacing: 0.14em;
-	text-transform: uppercase;
+	font-size: 0.8125rem;
+	font-weight: 500;
 	color: var(--fc-muted);
 }
 
-.text-accent {
-	color: var(--fc-accent) !important;
+/* Graue Zeile direkt unter einem Seitentitel (z. B. «15 Teile») */
+.fc-sub {
+	margin: 0.3rem 0 0;
+	color: var(--fc-muted);
 }
 
-.text-pink {
-	color: var(--fc-pink) !important;
+/* Grosse Zahlen: fett, eng, alle Ziffern gleich breit */
+.fc-number {
+	font-weight: 700;
+	letter-spacing: -0.03em;
+	line-height: 1;
+	font-variant-numeric: tabular-nums;
+}
+
+.text-accent {
+	color: var(--fc-accent-text) !important;
 }
 
 /* Sichtbarer Fokus für Tastatur-Bedienung (Barrierefreiheit) */
 :focus-visible {
-	outline: 2px solid var(--fc-accent);
+	outline: 2px solid var(--fc-ink);
 	outline-offset: 2px;
 }
 
@@ -125,6 +152,14 @@ h3 {
 
 /* ---------- 4. Bausteine ---------- */
 
+/* Inhaltsbreite: höchstens 1080 px, in der Mitte, mit Rand zum Bildschirm */
+.fc-wrap {
+	width: 100%;
+	max-width: 1080px;
+	margin-inline: auto;
+	padding-inline: var(--fc-gutter);
+}
+
 /* Seitenrahmen: unten Platz für die Bottom-Navigation lassen (nur Handy) */
 .fc-page {
 	padding-top: 1.25rem;
@@ -133,143 +168,221 @@ h3 {
 
 @media (min-width: 992px) {
 	.fc-page {
-		padding-top: 2rem;
-		padding-bottom: 4rem;
+		padding-top: 2.75rem;
+		padding-bottom: 5rem;
 	}
 }
 
-/* «Zurück»-Link auf Detailseiten */
+/* Zeile über dem Titel einer Detailseite: links «‹ Zurück», rechts eine Aktion */
+.fc-topbar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-bottom: 0.5rem;
+}
+
+/* «Zurück»-Link wie bei iOS: Pfeil + Name der übergeordneten Seite */
 .fc-back {
 	display: inline-flex;
 	align-items: center;
-	gap: 0.4rem;
+	gap: 0.25rem;
 	min-height: 44px;
-	color: var(--fc-muted);
-	font-weight: 600;
+	margin-left: -0.2rem; /* der Pfeil steht optisch bündig mit dem Text darunter */
+	color: var(--fc-ink);
 	text-decoration: none;
 }
 
 .fc-back:hover {
-	color: var(--fc-text);
+	color: var(--fc-muted);
 }
 
-/* Karten */
+/* Text-Link als Aktion (z. B. «Bearbeiten» oben rechts) */
+.fc-action {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	color: var(--fc-ink);
+	font-weight: 500;
+	text-decoration: none;
+}
+
+.fc-action:hover {
+	color: var(--fc-muted);
+}
+
+/* Karten: graue Fläche ohne Rahmen */
 .fc-card {
 	background: var(--fc-card);
+	border-radius: var(--fc-radius);
+}
+
+/* Variante: weisse Karte mit Haarlinie (für Zahlenreihen und Listen) */
+.fc-card-outline {
+	background: var(--fc-bg);
 	border: 1px solid var(--fc-border);
 	border-radius: var(--fc-radius);
 }
 
-/* Klickbare Karte: leichter «Lift» beim Hover */
+/* Klickbare Karte: wird beim Hover etwas dunkler und beim Tippen kurz «eingedrückt» */
 .fc-card-link {
 	display: block;
 	color: inherit;
 	text-decoration: none;
 	transition:
-		transform 0.2s ease,
-		border-color 0.2s ease,
-		box-shadow 0.2s ease;
+		background 0.2s ease,
+		transform 0.2s ease;
 }
 
 .fc-card-link:hover,
 .fc-card-link:focus-visible {
 	color: inherit;
-	transform: translateY(-4px);
-	border-color: rgba(var(--fc-accent-rgb), 0.45);
-	box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+	background: var(--fc-card-2);
 }
 
-/* Hintergrund hinter Kleider-Bildern (freigestellte Bilder brauchen eine ruhige Fläche) */
+.fc-card-link:active {
+	transform: scale(0.98);
+}
+
+/* Fläche hinter Kleider-Bildern (freigestellte Bilder brauchen einen ruhigen Hintergrund) */
 .fc-image-bg {
-	background: radial-gradient(circle at 50% 35%, #2b2b38, #1a1a23);
+	background: var(--fc-card);
 }
 
-/* Buttons: Pillenform, mind. 44 px hoch (Touch-Ziel) */
+/* Liegt die Bildfläche selbst auf einer grauen Karte, ist sie weiss */
+.fc-card .fc-image-bg {
+	background: var(--fc-surface);
+}
+
+/* Runder Kreis mit Anfangsbuchstabe (Profil) */
+.fc-avatar {
+	display: grid;
+	place-items: center;
+	width: 36px;
+	height: 36px;
+	flex-shrink: 0;
+	border-radius: 50%;
+	background: var(--fc-card);
+	color: var(--fc-ink);
+	font-size: 0.9375rem;
+	font-weight: 600;
+}
+
+/* Buttons: abgerundetes Rechteck, mind. 44 px hoch (Touch-Ziel) */
 .btn {
-	--bs-btn-border-radius: 999px;
-	--bs-btn-font-weight: 700;
+	--bs-btn-border-radius: var(--fc-radius-sm);
+	--bs-btn-font-weight: 600;
 	--bs-btn-padding-x: 1.25rem;
+	--bs-btn-focus-shadow-rgb: var(--fc-ink-rgb);
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	gap: 0.5rem;
 	min-height: 44px;
+	letter-spacing: -0.011em;
 }
 
 .btn-lg {
-	--bs-btn-padding-x: 1.75rem;
-	--bs-btn-font-size: 1.05rem;
+	--bs-btn-padding-x: 1.5rem;
+	--bs-btn-font-size: 1.0625rem;
+	--bs-btn-border-radius: 16px;
 	min-height: 54px;
 }
 
+/* Primärbutton: schwarz mit weisser Schrift – pro Ansicht möglichst nur einer */
 .btn-primary {
-	--bs-btn-color: #0b0b0f;
-	--bs-btn-bg: var(--fc-accent);
-	--bs-btn-border-color: var(--fc-accent);
-	--bs-btn-hover-color: #0b0b0f;
-	--bs-btn-hover-bg: var(--fc-accent-hover);
-	--bs-btn-hover-border-color: var(--fc-accent-hover);
-	--bs-btn-active-color: #0b0b0f;
-	--bs-btn-active-bg: #b2ea2c;
-	--bs-btn-active-border-color: #b2ea2c;
-	--bs-btn-disabled-color: #0b0b0f;
-	--bs-btn-disabled-bg: var(--fc-accent);
-	--bs-btn-disabled-border-color: var(--fc-accent);
-	--bs-btn-focus-shadow-rgb: var(--fc-accent-rgb);
-}
-
-/* Zurückhaltender Button für Nebenaktionen */
-.btn-ghost {
-	--bs-btn-color: var(--fc-text);
-	--bs-btn-bg: rgba(255, 255, 255, 0.05);
-	--bs-btn-border-color: var(--fc-border-strong);
-	--bs-btn-hover-color: var(--fc-text);
-	--bs-btn-hover-bg: rgba(255, 255, 255, 0.11);
-	--bs-btn-hover-border-color: rgba(255, 255, 255, 0.3);
-	--bs-btn-active-color: var(--fc-text);
-	--bs-btn-active-bg: rgba(255, 255, 255, 0.16);
-	--bs-btn-active-border-color: rgba(255, 255, 255, 0.3);
-	--bs-btn-disabled-color: var(--fc-muted);
-	--bs-btn-disabled-border-color: var(--fc-border);
-}
-
-/* Pinker Button: nur im Battle-Bereich */
-.btn-pink {
 	--bs-btn-color: #ffffff;
-	--bs-btn-bg: var(--fc-pink);
-	--bs-btn-border-color: var(--fc-pink);
+	--bs-btn-bg: var(--fc-ink);
+	--bs-btn-border-color: var(--fc-ink);
 	--bs-btn-hover-color: #ffffff;
-	--bs-btn-hover-bg: #ff5c9d;
-	--bs-btn-hover-border-color: #ff5c9d;
+	--bs-btn-hover-bg: #2c2c2e;
+	--bs-btn-hover-border-color: #2c2c2e;
 	--bs-btn-active-color: #ffffff;
-	--bs-btn-active-bg: #e62f79;
-	--bs-btn-active-border-color: #e62f79;
+	--bs-btn-active-bg: #000000;
+	--bs-btn-active-border-color: #000000;
 	--bs-btn-disabled-color: #ffffff;
-	--bs-btn-disabled-bg: var(--fc-pink);
-	--bs-btn-disabled-border-color: var(--fc-pink);
-	--bs-btn-focus-shadow-rgb: var(--fc-pink-rgb);
+	--bs-btn-disabled-bg: var(--fc-ink);
+	--bs-btn-disabled-border-color: var(--fc-ink);
+}
+
+/* Zurückhaltender Button für Nebenaktionen: hellgraue Fläche, kein Rahmen */
+.btn-ghost {
+	--bs-btn-color: var(--fc-ink);
+	--bs-btn-bg: var(--fc-card);
+	--bs-btn-border-color: transparent;
+	--bs-btn-hover-color: var(--fc-ink);
+	--bs-btn-hover-bg: var(--fc-card-2);
+	--bs-btn-hover-border-color: transparent;
+	--bs-btn-active-color: var(--fc-ink);
+	--bs-btn-active-bg: #dededa;
+	--bs-btn-active-border-color: transparent;
+	--bs-btn-disabled-color: var(--fc-muted);
+	--bs-btn-disabled-bg: var(--fc-card);
+	--bs-btn-disabled-border-color: transparent;
+}
+
+/* Auf einer grauen Karte wäre der graue Button unsichtbar – dort ist er weiss */
+.fc-card .btn-ghost {
+	--bs-btn-bg: var(--fc-surface);
+	--bs-btn-disabled-bg: var(--fc-surface);
 }
 
 .btn-danger {
 	--bs-btn-color: #ffffff;
-	--bs-btn-bg: #e5484d;
-	--bs-btn-border-color: #e5484d;
-	--bs-btn-hover-bg: #f0595e;
-	--bs-btn-hover-border-color: #f0595e;
-	--bs-btn-active-bg: #cc3a3f;
-	--bs-btn-active-border-color: #cc3a3f;
-	--bs-btn-disabled-bg: #e5484d;
-	--bs-btn-disabled-border-color: #e5484d;
+	--bs-btn-bg: var(--fc-danger);
+	--bs-btn-border-color: var(--fc-danger);
+	--bs-btn-hover-bg: #c2252a;
+	--bs-btn-hover-border-color: #c2252a;
+	--bs-btn-active-bg: #a81f24;
+	--bs-btn-active-border-color: #a81f24;
+	--bs-btn-disabled-bg: var(--fc-danger);
+	--bs-btn-disabled-border-color: var(--fc-danger);
 }
 
-.btn-outline-danger {
-	--bs-btn-color: #ff8a8e;
-	--bs-btn-border-color: rgba(255, 90, 95, 0.5);
-	--bs-btn-hover-color: #ffffff;
-	--bs-btn-hover-bg: #e5484d;
-	--bs-btn-hover-border-color: #e5484d;
-	--bs-btn-active-bg: #cc3a3f;
-	--bs-btn-active-border-color: #cc3a3f;
+/* Roter Text-Button für «Löschen»: bewusst unauffällig, damit man ihn nicht aus Versehen tippt */
+.btn-text-danger {
+	--bs-btn-font-weight: 500;
+	--bs-btn-color: var(--fc-danger);
+	--bs-btn-bg: transparent;
+	--bs-btn-border-color: transparent;
+	--bs-btn-hover-color: var(--fc-danger);
+	--bs-btn-hover-bg: rgba(var(--fc-danger-rgb), 0.08);
+	--bs-btn-hover-border-color: transparent;
+	--bs-btn-active-color: var(--fc-danger);
+	--bs-btn-active-bg: rgba(var(--fc-danger-rgb), 0.14);
+	--bs-btn-active-border-color: transparent;
+}
+
+/* Runder schwarzer Button nur mit Icon (z. B. das «+» neben dem Seitentitel) */
+.fc-round-btn {
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	flex-shrink: 0;
+	border: 0;
+	border-radius: 50%;
+	background: var(--fc-ink);
+	color: #ffffff;
+	font-size: 1.25rem;
+	text-decoration: none;
+	transition: background 0.15s ease;
+}
+
+.fc-round-btn:hover {
+	background: #2c2c2e;
+	color: #ffffff;
+}
+
+/* Variante in Hellgrau: für eine Nebenaktion (z. B. das «+» auf dem Dashboard) */
+.fc-round-btn-soft,
+.fc-round-btn-soft:hover {
+	background: var(--fc-card);
+	color: var(--fc-ink);
+}
+
+.fc-round-btn-soft:hover {
+	background: var(--fc-card-2);
 }
 
 /* Chips: runde Auswahl-Knöpfe (Filter, Kategorien, Anlässe) */
@@ -279,11 +392,13 @@ h3 {
 	gap: 0.5rem;
 }
 
-/* Variante: eine Zeile zum seitlichen Wischen (Handy) */
+/* Variante: eine Zeile zum seitlichen Wischen. Die Zeile reicht bis an den Bildschirmrand,
+   damit man sieht, dass rechts noch mehr kommt. */
 .fc-chips-scroll {
 	flex-wrap: nowrap;
 	overflow-x: auto;
-	padding-bottom: 0.25rem;
+	margin-inline: calc(-1 * var(--fc-gutter));
+	padding: 4px var(--fc-gutter);
 	scrollbar-width: none;
 }
 
@@ -292,40 +407,51 @@ h3 {
 }
 
 .fc-chip {
+	position: relative;
 	display: inline-flex;
 	align-items: center;
 	gap: 0.4rem;
-	min-height: 44px;
-	padding: 0 1rem;
-	border: 1px solid var(--fc-border-strong);
+	min-height: 36px;
+	padding: 0 0.95rem;
+	border: 0;
 	border-radius: 999px;
-	background: rgba(255, 255, 255, 0.04);
-	color: var(--fc-text);
-	font-weight: 600;
-	font-size: 0.92rem;
+	background: var(--fc-card);
+	color: var(--fc-ink);
+	font-size: 0.9375rem;
+	font-weight: 500;
 	white-space: nowrap;
 	cursor: pointer;
 	user-select: none;
 	transition:
 		background 0.15s ease,
-		border-color 0.15s ease,
 		color 0.15s ease;
 }
 
+/* Touch-Ziel: Der Chip sieht 36 px hoch aus, die unsichtbare Fläche darum macht ihn 44 px gross */
+.fc-chip::after {
+	content: '';
+	position: absolute;
+	inset: -4px 0;
+}
+
 .fc-chip:hover {
-	border-color: rgba(var(--fc-accent-rgb), 0.6);
+	background: var(--fc-card-2);
+}
+
+/* auf einer grauen Karte sind die Chips weiss */
+.fc-card .fc-chip {
+	background: var(--fc-surface);
 }
 
 /* aktiver Chip: als Button (aria-pressed) oder als Label um eine Checkbox / einen Radio-Button */
 .fc-chip.active,
 .fc-chip:has(input:checked) {
-	background: var(--fc-accent);
-	border-color: var(--fc-accent);
-	color: #0b0b0f;
+	background: var(--fc-ink);
+	color: #ffffff;
 }
 
 .fc-chip:has(input:focus-visible) {
-	outline: 2px solid var(--fc-accent);
+	outline: 2px solid var(--fc-ink);
 	outline-offset: 2px;
 }
 
@@ -337,69 +463,127 @@ h3 {
 }
 
 .fc-chip .count {
-	font-size: 0.78rem;
-	opacity: 0.7;
+	font-size: 0.8125rem;
+	color: var(--fc-muted);
+}
+
+.fc-chip.active .count {
+	color: rgba(255, 255, 255, 0.72);
+}
+
+/* Segmentierte Auswahl wie bei iOS: graue Schiene, die aktive Option liegt als weisse Fläche darauf */
+.fc-segments {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: minmax(0, 1fr);
+	gap: 2px;
+	padding: 3px;
+	border-radius: 12px;
+	background: var(--fc-card);
+}
+
+.fc-segment {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 38px;
+	padding: 0 0.5rem;
+	border: 0;
+	border-radius: 9px;
+	background: transparent;
+	color: var(--fc-ink);
+	font-size: 0.9375rem;
+	font-weight: 500;
+	text-decoration: none;
+	white-space: nowrap;
+	cursor: pointer;
+	transition:
+		background 0.15s ease,
+		box-shadow 0.15s ease;
+}
+
+.fc-segment:hover {
+	color: var(--fc-ink);
+	background: rgba(0, 0, 0, 0.04);
+}
+
+.fc-segment.active {
+	background: var(--fc-surface);
+	font-weight: 600;
+	box-shadow:
+		0 1px 3px rgba(0, 0, 0, 0.1),
+		0 0 0 0.5px rgba(0, 0, 0, 0.04);
+}
+
+/* auf einer grauen Karte ist die Schiene etwas dunkler, sonst sähe man sie nicht */
+.fc-card .fc-segments {
+	background: var(--fc-card-2);
 }
 
 /* Kleine Badges */
 .fc-badge {
 	display: inline-flex;
 	align-items: center;
-	gap: 0.3rem;
-	padding: 0.25rem 0.6rem;
+	gap: 0.35rem;
+	padding: 0.3rem 0.7rem;
 	border-radius: 999px;
-	font-size: 0.72rem;
-	font-weight: 700;
-	letter-spacing: 0.02em;
-	background: rgba(255, 255, 255, 0.08);
-	color: var(--fc-text);
+	font-size: 0.8125rem;
+	font-weight: 500;
+	background: var(--fc-card);
+	color: var(--fc-ink);
 	white-space: nowrap;
 }
 
+/* Badge in der Akzentfarbe (z. B. «Vergessen», «Live») */
 .fc-badge-accent {
-	background: var(--fc-accent);
-	color: #0b0b0f;
+	background: var(--fc-accent-soft);
+	color: var(--fc-accent-text);
 }
 
-.fc-badge-pink {
-	background: var(--fc-pink);
-	color: #ffffff;
-}
-
-.fc-badge-ghost {
-	background: rgba(11, 11, 15, 0.78);
-	border: 1px solid var(--fc-border-strong);
-	backdrop-filter: blur(6px);
+/* Weisses Badge, das auf einem Bild liegt */
+.fc-badge-white {
+	background: var(--fc-surface);
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 }
 
 /* Formulare */
 .form-label {
+	font-size: 0.9375rem;
 	font-weight: 600;
 	margin-bottom: 0.4rem;
 }
 
+/* Eingabefelder: graue Fläche ohne Rahmen. Der Rahmen erscheint erst beim Fokus. */
 .form-control,
 .form-select {
-	min-height: 48px;
-	background-color: var(--fc-card-2);
-	border-color: var(--fc-border-strong);
+	min-height: 50px;
+	background-color: var(--fc-card);
+	border: 1px solid transparent;
 	border-radius: var(--fc-radius-sm);
-	color: var(--fc-text);
+	color: var(--fc-ink);
+	font-size: 1.0625rem;
+}
+
+/* auf einer grauen Karte sind die Felder weiss */
+.fc-card .form-control,
+.fc-card .form-select {
+	background-color: var(--fc-surface);
 }
 
 .form-control::placeholder {
-	color: #7c7c88;
+	color: var(--fc-muted);
 }
 
 .form-control:focus,
 .form-select:focus {
-	background-color: var(--fc-card-2);
-	border-color: var(--fc-accent);
-	color: var(--fc-text);
-	box-shadow: 0 0 0 0.2rem rgba(var(--fc-accent-rgb), 0.22);
+	background-color: var(--fc-surface);
+	border-color: var(--fc-ink);
+	color: var(--fc-ink);
+	box-shadow: 0 0 0 3px rgba(var(--fc-ink-rgb), 0.12);
 }
 
 .form-text {
+	font-size: 0.875rem;
 	color: var(--fc-muted);
 }
 
@@ -408,24 +592,32 @@ h3 {
 }
 
 .form-check-input:checked {
-	background-color: var(--fc-accent);
-	border-color: var(--fc-accent);
+	background-color: var(--fc-ink);
+	border-color: var(--fc-ink);
 }
 
 .form-check-input:focus {
-	border-color: var(--fc-accent);
-	box-shadow: 0 0 0 0.2rem rgba(var(--fc-accent-rgb), 0.22);
+	border-color: var(--fc-ink);
+	box-shadow: 0 0 0 3px rgba(var(--fc-ink-rgb), 0.12);
 }
 
-/* Schalter (Toggle): dunkler Knopf auf Lime, wenn eingeschaltet */
+/* Schalter wie bei iOS: grau = aus, orange = an, der Knopf ist immer weiss */
+.form-switch .form-check-input,
+.form-switch .form-check-input:focus,
+.form-switch .form-check-input:checked {
+	--bs-form-switch-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3.3' fill='%23ffffff'/%3e%3c/svg%3e");
+}
+
 .form-switch .form-check-input {
-	width: 2.75em;
-	height: 1.5em;
+	width: 3.2em;
+	height: 1.9em;
+	border: 0;
+	background-color: #d4d4d1;
 	cursor: pointer;
 }
 
 .form-switch .form-check-input:checked {
-	--bs-form-switch-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%230b0b0f'/%3e%3c/svg%3e");
+	background-color: var(--fc-accent);
 }
 
 /* Fehlermeldung in Formularen */
@@ -435,52 +627,42 @@ h3 {
 	gap: 0.6rem;
 	padding: 0.85rem 1rem;
 	border-radius: var(--fc-radius-sm);
-	border: 1px solid rgba(255, 90, 95, 0.45);
-	background: rgba(255, 90, 95, 0.12);
-	color: #ffd4d5;
+	background: #fdecec;
+	color: #a11c21;
+	font-size: 0.9375rem;
 }
 
-.fc-alert-info {
-	border-color: rgba(var(--fc-accent-rgb), 0.35);
-	background: rgba(var(--fc-accent-rgb), 0.08);
-	color: var(--fc-text);
-}
-
-/* Raster für Karten (Teile, Outfits) */
+/* Raster für Karten (Teile, Outfits). Zwischen den Zeilen ist mehr Platz, weil der Name unter dem Bild steht. */
 .fc-grid {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 0.75rem;
+	gap: 1.5rem 0.75rem;
 }
 
 @media (min-width: 576px) {
 	.fc-grid {
 		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 1rem;
+		gap: 1.75rem 1rem;
 	}
 }
 
 @media (min-width: 992px) {
 	.fc-grid {
 		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 2rem 1.25rem;
 	}
 }
 
-@media (min-width: 1200px) {
-	.fc-grid {
-		grid-template-columns: repeat(5, minmax(0, 1fr));
-	}
-}
-
-/* Abschnitts-Kopf: Titel links, Link/Aktion rechts */
+/* Kopf einer Seite oder eines Abschnitts: Titel links, Link/Aktion rechts */
 .fc-section-head {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 	gap: 1rem;
-	margin-bottom: 0.9rem;
+	margin-bottom: 1rem;
 }
 
+.fc-section-head h1,
 .fc-section-head h2 {
 	margin: 0;
 }

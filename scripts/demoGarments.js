@@ -27,7 +27,7 @@ function brightness(hex) {
 
 /**
  * Farben für ein Teil: Grundfarbe, Schattenfarbe und Umrissfarbe.
- * Dunkle Teile bekommen einen HELLEN Umriss, damit man sie auf dem dunklen Hintergrund sieht.
+ * Dunkle Teile bekommen einen HELLEREN Umriss, damit Kanten und Nähte sichtbar bleiben.
  */
 function palette(color) {
 	const dark = brightness(color) < 0.25;

@@ -1,4 +1,5 @@
 import { fail } from '@sveltejs/kit';
+import { timeAgoLabel } from '#lib/dates.js';
 import db from '#lib/server/db.js';
 
 // Feed: alle öffentlichen Outfits aller User – jeweils mit Durchschnittsbewertung
@@ -19,7 +20,7 @@ export async function load({ locals }) {
 			pose: outfit.pose,
 			items: outfit.items,
 			ownerName: outfit.ownerName,
-			createdAt: outfit.createdAt,
+			sharedLabel: timeAgoLabel(outfit.createdAt), // z. B. «vor 2 Std.»
 			isMine: outfit.ownerId === userId, // eigene Outfits darf man nicht bewerten
 			rating: ratings[outfit._id] // { average, count, mine }
 		}))
@@ -27,7 +28,7 @@ export async function load({ locals }) {
 }
 
 export const actions = {
-	// Form Action: Outfit mit 1–5 🔥 bewerten (oder die eigene Bewertung ändern)
+	// Form Action: Outfit mit 1–5 Flammen bewerten (oder die eigene Bewertung ändern)
 	rate: async ({ request, locals }) => {
 		const data = await request.formData();
 		const outfitId = data.get('outfitId')?.toString() ?? '';
@@ -52,6 +53,6 @@ export const actions = {
 			return fail(500, { error: 'Deine Bewertung konnte nicht gespeichert werden. Bitte versuch es nochmals.' });
 		}
 
-		return { success: true, message: `Bewertung gespeichert: ${score} 🔥 für «${outfit.name}»` };
+		return { success: true, message: `Bewertung gespeichert: ${score} von 5 Flammen für «${outfit.name}».` };
 	}
 };

@@ -1,16 +1,24 @@
 <script>
-	// Karte für ein Teil im Kleiderschrank: Bild, Name, Kategorie, Farbe,
-	// «zuletzt getragen» und Tragezähler. Die ganze Karte ist ein Link zur Detailseite.
+	// Karte für ein Teil im Kleiderschrank: Bild auf einer grauen Kachel, darunter Name
+	// und eine Zeile mit Kategorie und Tragen. Die ganze Karte ist ein Link zur Detailseite.
 	import { getCategory } from '#lib/constants.js';
 	import { wornLabel } from '#lib/dates.js';
 	import { isForgotten } from '#lib/outfitLogic.js';
+	import GhostIcon from '#lib/components/GhostIcon.svelte';
 
 	let { item } = $props();
 
 	let category = $derived(getCategory(item.category));
+	let forgotten = $derived(isForgotten(item));
+
+	// Zweite Zeile: Bei vergessenen oder nie getragenen Teilen steht, WIE LANGE das Teil
+	// nicht getragen wurde – sonst, WIE OFT.
+	let wornText = $derived(
+		forgotten || item.wearCount === 0 ? wornLabel(item.lastWornAt) : `${item.wearCount}× getragen`
+	);
 </script>
 
-<a class="fc-card fc-card-link item-card" href="/closet/{item._id}">
+<a class="item-card" href="/closet/{item._id}">
 	<div class="image fc-image-bg">
 		<!-- freigestellte Bilder ganz zeigen (contain), normale Fotos füllen die Fläche (cover) -->
 		<img
@@ -19,39 +27,50 @@
 			alt={item.name}
 			loading="lazy"
 		/>
-		{#if isForgotten(item)}
-			<span class="fc-badge fc-badge-ghost forgotten">👻 Vergessen</span>
+		{#if forgotten}
+			<span class="fc-badge fc-badge-white forgotten">
+				<span class="ghost"><GhostIcon /></span>
+				Vergessen
+			</span>
 		{/if}
 	</div>
 
-	<div class="body">
-		<h3 class="name">{item.name}</h3>
-		<p class="meta">
-			<span class="dot" style="background:{item.color}" aria-hidden="true"></span>
-			{category?.label}{#if item.colorName}&nbsp;· {item.colorName}{/if}
-		</p>
-		<p class="meta">
-			{wornLabel(item.lastWornAt)} · {item.wearCount}× getragen
-		</p>
-	</div>
+	<h3 class="name">{item.name}</h3>
+	<p class="meta">{category?.label} · {wornText}</p>
 </a>
 
 <style>
 	.item-card {
-		overflow: hidden;
-		height: 100%;
+		display: block;
+		color: inherit;
+		text-decoration: none;
 	}
 
 	.image {
 		position: relative;
 		aspect-ratio: 1 / 1;
+		border-radius: var(--fc-radius);
+		overflow: hidden;
+		transition:
+			background 0.2s ease,
+			transform 0.2s ease;
+	}
+
+	/* Rückmeldung: Kachel wird beim Hover dunkler und beim Tippen kurz kleiner */
+	.item-card:hover .image,
+	.item-card:focus-visible .image {
+		background: var(--fc-card-2);
+	}
+
+	.item-card:active .image {
+		transform: scale(0.97);
 	}
 
 	.image img {
 		width: 100%;
 		height: 100%;
 		object-fit: contain;
-		padding: 10%;
+		padding: 16%;
 	}
 
 	.image img.photo {
@@ -61,17 +80,18 @@
 
 	.forgotten {
 		position: absolute;
-		top: 0.5rem;
-		left: 0.5rem;
+		top: 0.6rem;
+		left: 0.6rem;
 	}
 
-	.body {
-		padding: 0.75rem 0.85rem 0.9rem;
+	.ghost {
+		display: inline-flex;
+		color: var(--fc-accent);
+		font-size: 0.95rem;
 	}
 
 	.name {
-		margin: 0 0 0.3rem;
-		font-size: 0.98rem;
+		margin: 0.7rem 0.15rem 0.1rem;
 		/* lange Namen auf eine Zeile kürzen */
 		overflow: hidden;
 		text-overflow: ellipsis;
@@ -79,19 +99,8 @@
 	}
 
 	.meta {
-		display: flex;
-		align-items: center;
-		gap: 0.4rem;
-		margin: 0;
-		font-size: 0.8rem;
+		margin: 0 0.15rem;
+		font-size: 0.875rem;
 		color: var(--fc-muted);
-	}
-
-	.dot {
-		width: 11px;
-		height: 11px;
-		flex-shrink: 0;
-		border-radius: 50%;
-		border: 1px solid rgba(255, 255, 255, 0.35);
 	}
 </style>
