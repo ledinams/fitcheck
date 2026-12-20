@@ -8,7 +8,7 @@
 | Verfasser/in | Amsal Ledinic, _TODO (Amsal): Klasse_ |
 | GitHub-Repository | https://github.com/ledinams/fitcheck |
 | Aktuelle App | https://fitcheck-ledinams.netlify.app |
-| Getestete Version | _TODO (Amsal): Link zur separat deployten Test-Version; Commit/Tag_ |
+| Getestete Version | https://fitcheck-ledinams.netlify.app (Stand 16.12.2026) · Commit [`beef790`](https://github.com/ledinams/fitcheck/commit/beef790f8b7aa82a779aa0c7f204f62625278696) · Tag [`usability-test-v1`](https://github.com/ledinams/fitcheck/tree/usability-test-v1) |
 | Testzugänge | Kein Passwort nötig («Profil light»). Auf der Start-Seite den Nickname **`Dozent`** eingeben: Demo-Profil mit 15 Teilen, 4 Outfits, Bewertungen und laufenden Battles. Für ein leeres Profil einen beliebigen neuen Nickname eingeben. Die Demo-Daten stammen aus dem Seed-Script (`npm run seed`) und enthalten nur unkritische, selbst erstellte Inhalte. |
 | Figma / Referenz-Mockup | [Klickbarer Figma-Prototyp (Übung 10)](https://www.figma.com/proto/2NMju5L3o2Z7cleWAoSgks/FitCheck-%E2%80%93-Mockup-%C3%9Cbung-10--Amsal-Ledinic-?node-id=10-1302&starting-point-node-id=10%3A1302) · [Abgabe Übung 10 als PDF](docs/mockup/Uebung_10_UI_Prototyping_Amsal_Ledinic.pdf) |
 | Weitere Artefakte [Optional] | [KI-Log](docs/ki-log.md) · [Master-Prompt](docs/prompts/00_master-prompt.md) · [Agenten-Konfiguration](AGENTS.md) · _TODO (Amsal): User Journey Map, Projektboard_ |
@@ -26,11 +26,11 @@
 1. [Ausgangslage](#1-ausgangslage)
 2. [Lösungsidee](#2-lösungsidee)
 3. [Vorgehen & Artefakte](#3-vorgehen--artefakte)
-    1. [Understand & Define](#31-understand--define)
-    2. [Sketch](#32-sketch)
-    3. [Decide](#33-decide)
-    4. [Prototype](#34-prototype)
-    5. [Validate](#35-validate)
+  1. [Understand & Define](#31-understand--define)
+  2. [Sketch](#32-sketch)
+  3. [Decide](#33-decide)
+  4. [Prototype](#34-prototype)
+  5. [Validate](#35-validate)
 4. [Erweiterungen [Optional]](#4-erweiterungen-optional)
 5. [Projektorganisation [Optional]](#5-projektorganisation-optional)
 6. [KI-Deklaration](#6-ki-deklaration)
@@ -185,10 +185,10 @@ Die Durchführung erfolgt phasenbasiert; dokumentiert die wichtigsten Ergebnisse
     | `ratings` | `_id, outfitId, userId, score (1–5), createdAt, updatedAt` |
     | `battles` | `_id, outfitAId, outfitBId, userAId, userBId, votes[{ userId, choice }], status, winner, endsAt, closedAt, createdAt` |
 
-  - **Datenfluss:** Lesen in `load()`, Schreiben über Form Actions mit `method="POST"` und `use:enhance`. Validierung in jeder Action mit `fail(400, { error, values })`, damit das Formular die Eingaben behält.
-  - **Bild-Endpoint:** `GET /api/images/[id]` ([+server.js](src/routes/api/images/%5Bid%5D/+server.js)) liefert ein Bild mit passendem `Content-Type` und `Cache-Control: public, max-age=31536000, immutable`.
-  - **Identität:** [src/hooks.server.js](src/hooks.server.js) liest das httpOnly-Cookie `fitcheck_user` und setzt `event.locals.user`. Ohne Profil wird auf `/start` umgeleitet.
-  - **Sicherheit:** Jede Action prüft auf dem Server, ob das Objekt dem eingeloggten User gehört. `DB_URI` steht nur in `.env` bzw. in Netlify ([.env.example](.env.example) zeigt das Format).
+- **Datenfluss:** Lesen in `load()`, Schreiben über Form Actions mit `method="POST"` und `use:enhance`. Validierung in jeder Action mit `fail(400, { error, values })`, damit das Formular die Eingaben behält.
+- **Bild-Endpoint:** `GET /api/images/[id]` ([+server.js](src/routes/api/images/%5Bid%5D/+server.js)) liefert ein Bild mit passendem `Content-Type` und `Cache-Control: public, max-age=31536000, immutable`.
+- **Identität:** [src/hooks.server.js](src/hooks.server.js) liest das httpOnly-Cookie `fitcheck_user` und setzt `event.locals.user`. Ohne Profil wird auf `/start` umgeleitet.
+- **Sicherheit:** Jede Action prüft auf dem Server, ob das Objekt dem eingeloggten User gehört. `DB_URI` steht nur in `.env` bzw. in Netlify ([.env.example](.env.example) zeigt das Format).
 - **Deployment:** Link siehe «Aktuelle App» in der [Projektübersicht](#projektübersicht--zugänge). Netlify baut bei jedem Push auf `main` automatisch (Build command `npm run build`, Publish directory `build`). `DB_URI` ist als Umgebungsvariable in Netlify gesetzt. Die Build-Einstellungen stehen in [netlify.toml](netlify.toml) (inkl. Node-Version 22).
   - **Wichtig:** `DB_URI` muss gesetzt sein, **bevor** gebaut wird – lokal in `.env`, auf Netlify als Umgebungsvariable. Ohne die Variable bricht `npm run build` mit `env_invalid` ab. Eine Verbindung zur Datenbank braucht der Build nicht (kein `client.connect()` auf oberster Ebene).
   - **Lokal starten:** `npm install` → `.env.example` nach `.env` kopieren und die Atlas-Adresse eintragen → `npm run seed` (Demo-Daten) → `npm run dev`.
@@ -207,22 +207,65 @@ Die Durchführung erfolgt phasenbasiert; dokumentiert die wichtigsten Ergebnisse
 
 > **Hinweis:** Die Evaluation muss nachvollziehbar dokumentiert sein. Belegt die beschriebenen Beobachtungen und Resultate durch geeignete Nachweise und verlinkt diese im Feld «Nachweise». Die Materialien können im Repository abgelegt oder im Anhang aufgeführt werden. Personenbezogene Angaben sind zu anonymisieren.
 
-> **TODO (Amsal):** Usability-Test in Woche 14 durchführen und dieses Kapitel ausfüllen.
+- **Getestete Version:** Separat festgehalten; Link und Commit/Tag siehe «Getestete Version» in der [Projektübersicht](#projektübersicht--zugänge).
+- **Ziele der Prüfung:** Ich wollte herausfinden:
+  1. Schaffen es neue Nutzer ohne Hilfe, ein Kleidungsstück zu erfassen?
+  2. Verstehen sie, wie man sich ein Outfit vorschlagen lässt und wie das Schloss funktioniert?
+  3. Verstehen sie, wofür «Heute getragen» da ist?
+  4. Finden sie heraus, welches Teil lange nicht getragen wurde?
+  5. Sind die Bewertung mit Flammen und die Battles ohne Erklärung verständlich?
+  6. Finden sie die App nützlich und würden sie sie benutzen (Proof of Value)?
+- **Vorgehen:** Moderierter Usability-Test vor Ort in der Kleinklasse am 16.12.2026, mit lautem Denken (Thinking Aloud), etwa 10 Minuten pro Person. Die Testperson bediente die Live-Version auf dem Smartphone, die Aufgaben standen schriftlich auf dem Laptop. Für Aufgabe 1 startete sie mit einem neuen, leeren Profil, ab Aufgabe 2 mit dem Demo-Profil «Dozent». Pro Aufgabe habe ich Erfolg, Zeit und Beobachtungen protokolliert (Feedback Grid), nach jeder Aufgabe kurz nachgefragt und am Schluss ein Kurzinterview geführt. Ausgewertet wurde mit einer Issue Map, einer Issue-Liste und dem Schweregrad 0 bis 4 nach Nielsen. Details im [Testskript](docs/usability/testskript.md).
+- **Stichprobe:** 2 Mitstudierende aus der Kleinklasse Prototyping (ZHAW), die FitCheck vorher nicht kannten. Beide gehören zur primären Zielgruppe (Studierende, 18 bis 30 Jahre).
+  - TP1: Wirtschaftsinformatik, 3. Semester, 20 bis 25 Jahre, nutzt Pinterest für Outfit-Ideen, iPhone.
+  - TP2: Wirtschaftsinformatik, 3. Semester, 20 bis 25 Jahre, kennt keine vergleichbare App, Android.
+- **Aufgaben/Szenarien:** Ausgangslage: «Sie haben viele Kleider, ziehen aber fast immer dieselben paar Teile an. Ein Kollege hat Ihnen FitCheck empfohlen.»
+  1. «Sie möchten die App ausprobieren und ein Kleidungsstück, das Sie gerade tragen, darin festhalten.»
+  2. «Morgen haben Sie Uni und wissen nicht, was Sie anziehen sollen. Sie möchten, dass die App Ihnen einen Vorschlag macht.»
+  3. «Die Hose im Vorschlag gefällt Ihnen, der Rest nicht. Sie möchten einen anderen Vorschlag, bei dem die Hose bleibt.»
+  4. «Sie ziehen dieses Outfit heute an. Sie möchten es später wiederfinden, und die App soll wissen, dass Sie es heute tragen.»
+  5. «Sie haben das Gefühl, dass manche Kleider schon ewig unberührt im Schrank liegen. Sie möchten wissen, welches Teil das ist.»
+  6. «Sie möchten sehen, was andere zusammengestellt haben, und Ihre Meinung dazu abgeben. Zwei andere Personen können sich nicht einigen, wessen Outfit besser ist. Sie möchten bei der Entscheidung helfen.»
+- **Kennzahlen & Beobachtungen:**
 
-- **Getestete Version:** Separat deployt; Link und Commit/Tag siehe «Getestete Version» in der [Projektübersicht](#projektübersicht--zugänge).
-- **Ziele der Prüfung:** _TODO (Amsal)_
-- **Vorgehen:** _TODO (Amsal)_
-- **Stichprobe:** _TODO (Amsal)_
-- **Aufgaben/Szenarien:** _TODO (Amsal). Vorschlag für Aufgaben, die alle Kern-Workflows abdecken:_
-  1. _«Lege dir ein Profil an und erfasse zwei Kleidungsstücke.»_
-  2. _«Lass dir ein Outfit für die Uni würfeln. Die Hose gefällt dir – behalte sie und würfle den Rest neu.»_
-  3. _«Speichere das Outfit und markiere, dass du es heute trägst.»_
-  4. _«Finde heraus, welches Teil du am längsten nicht getragen hast.»_
-  5. _«Bewerte ein Outfit im Feed und stimme in einem Battle ab.»_
-- **Kennzahlen & Beobachtungen:** _TODO (Amsal)_
-- **Nachweise:** _TODO (Amsal)_
-- **Zusammenfassung der Resultate:** _TODO (Amsal)_
-- **Abgeleitete Verbesserungen:** _TODO (Amsal)_
+  | Aufgabe | TP1 | TP2 | Ohne Hilfe geschafft | Ø Zeit |
+  |---|---|---|---|---|
+  | 1. Teil erfassen | geschafft, 1:35 | geschafft, 2:20 | 2/2 | 1:58 |
+  | 2. Outfit vorschlagen lassen | geschafft, 0:25 | geschafft, 0:40 | 2/2 | 0:33 |
+  | 3. Ein Teil behalten | mit Hilfe, 1:50 | geschafft, 1:05 | 1/2 | 1:28 |
+  | 4. Speichern und tragen | geschafft, 1:10 | geschafft, 0:55 | 2/2 | 1:03 |
+  | 5. Vergessenes Teil finden | geschafft, 0:50 | mit Hilfe, 2:10 | 1/2 | 1:30 |
+  | 6. Community | geschafft, 1:15 | geschafft, 1:50 | 2/2 | 1:33 |
+
+- **Erfolgsquote:** 10 von 12 Aufgaben ohne Hilfe gelöst (83 %), 2 mit Hilfe, keine abgebrochen. Gesamtdauer 7:05 (TP1) und 9:00 Minuten (TP2).
+- **Positiv:** Beide fanden den Würfel sofort und lobten Würfel-Animation, Puppe und Battles. Ein Teil zu erfassen klappte bei beiden ohne Hilfe.
+- **Gefundene Issues** (Auszug, vollständig in der [Issue-Liste](docs/usability/issues.md)):
+
+  | Nr. | Ort | Problem | Schweregrad | Testperson(en) | Entscheid |
+  |---|---|---|---|---|---|
+  | 1 | Builder | Schloss wird nicht als Knopf erkannt, TP1 tippte auf die Hose auf der Puppe. | 3 gross | TP1 | Ändern, hohe Priorität |
+  | 2 | Navigation Handy | Statistik nicht gefunden, sie ist nur im Profil-Menü. | 3 gross | TP2 | Ändern, hohe Priorität |
+  | 3 | Builder, Outfit-Seite | «Heute getragen» im Builder gesucht, unklar ob Speichern schon zählt. | 2 klein | TP1, TP2 | Ändern, hohe Priorität |
+  | 4 | Home, Statistik | Gespenst-Symbol und «Schrankhüter» unklar. | 2 klein | TP1, TP2 | Ändern, tiefe Priorität |
+  | 5 | Teil erfassen | Fotos mit Hintergrund wirken auf der Puppe unruhig. | 2 klein | TP1, TP2 | Ändern, tiefe Priorität |
+  | 6 | Allgemein | Erfassen des ganzen Schranks ist viel Aufwand. | 2 klein | TP2 | Ändern, hohe Priorität |
+  | 7 | Community | Tab «Battles» zuerst übersehen. | 1 kosmetisch | TP2 | Ändern, tiefe Priorität |
+  | 8 | Feed | Kurz unklar, ob 5 Flammen gut ist. | 1 kosmetisch | TP2 | Nichts ändern |
+  | 9 | Outfits | Vorschlag zuerst unter «Outfits» gesucht. | 1 kosmetisch | TP2 | Nichts ändern |
+
+- **Interview:** TP1 würde FitCheck nutzen (morgens unter Zeitdruck, Battles mit Freunden). TP2 nur, wenn das Erfassen schneller geht.
+- **Nachweise:** Anonymisierte Testprotokolle [TP1](docs/usability/protokoll-tp1.md) und [TP2](docs/usability/protokoll-tp2.md) (je mit Feedback Grid und Kurzinterview), [Issue-Liste und Issue Map](docs/usability/issues.md) (nach Arbeitsschritt, mit Screenshots), [Testskript](docs/usability/testskript.md).
+- **Zusammenfassung der Resultate:** Die Kern-Workflows funktionieren: 10 von 12 Aufgaben wurden ohne Hilfe gelöst, und beide Testpersonen fanden den Würfel sofort. Die grössten Probleme sind das schwer erkennbare Schloss im Builder und die auf dem Handy versteckte Statistik. Ausserdem liegt «Heute getragen» zu weit weg vom Würfeln, und der Aufwand beim Erfassen vieler Teile kann Nutzer abschrecken. Das Konzept stimmt und muss nicht grundsätzlich geändert werden, es braucht aber Feinschliff an Builder, Navigation und Erfassen.
+- **Abgeleitete Verbesserungen:** Noch nicht umgesetzt, in dieser Reihenfolge geplant:
+  1. **Hohe Priorität:** Schloss grösser und mit Text «Behalten», zusätzlich Sperren durch Antippen des Teils auf der Puppe (Issue 1, Schweregrad 3). Grund: Kernfunktion des Würfels, eine Testperson brauchte Hilfe.
+  2. **Hohe Priorität:** «Statistik» in die untere Navigation auf dem Handy oder Link «Alle ansehen» bei «Lange nicht getragen» (Issue 2, Schweregrad 3). Grund: Die Idee «vergessene Teile» ist sonst schwer zu erreichen.
+  3. **Hohe Priorität:** Im Builder ein Knopf «Speichern und heute tragen» (Issue 3, Schweregrad 2). Grund: Beide Testpersonen suchten die Aktion dort, und die Trage-Daten sind die Grundlage der App.
+  4. **Hohe Priorität:** Mehrere Fotos auf einmal hochladen und «Speichern & nächstes Teil» prominenter zeigen (Issue 6, Schweregrad 2). Grund: Der Aufwand beim Erfassen entscheidet, ob die App überhaupt genutzt wird (Proof of Value).
+  5. **Tiefe Priorität:** Legende zum Gespenst-Symbol und Untertitel bei «Schrankhüter» (Issue 4).
+  6. **Tiefe Priorität:** Hinweis zum Freistellen für alle Geräte beim Foto (Issue 5).
+  7. **Tiefe Priorität:** Community-Tabs grösser und mit mehr Kontrast (Issue 7).
+
+  Bewusst nicht geändert: Issues 8 und 9, weil die Testperson selbst weiterkam.
 
 ## 4. Erweiterungen [Optional]
 
@@ -237,49 +280,49 @@ Dokumentiert hier Erweiterungen über den Mindestumfang hinaus.
 - **Abgrenzung zum Mindestumfang:** Der Mindestumfang verlangt Daten anzeigen, erstellen und bearbeiten. Ein Algorithmus, der aus den Trage-Daten Vorschläge berechnet, geht darüber hinaus.
 - **Umsetzung:** Gewicht pro Teil = `1 + Tage seit zuletzt getragen`, höchstens 60 (nie getragen = 60). Reine Funktionen in [src/lib/outfitLogic.js](src/lib/outfitLogic.js): `itemWeight`, `pickWeighted` (Glücksrad-Prinzip), `matchesFilter`, `shuffleOutfit`. Die Slot-Machine-Animation (ca. 600 ms) und das Schloss stecken in [OutfitBuilder.svelte](src/lib/components/OutfitBuilder.svelte) (Funktion `shuffle`) und [SlotCarousel.svelte](src/lib/components/SlotCarousel.svelte). Der Schalter «Vergessene Teile zurückholen» ist standardmässig an. Von der Detailseite eines Teils aus startet «Mit diesem Teil würfeln» den Builder mit genau diesem Teil (gesperrt) und würfelt den Rest dazu (`/builder?item=[id]`, siehe [builder/+page.server.js](src/routes/builder/+page.server.js)).
 - **Nachweise:** ![Builder nach dem Würfeln](docs/screenshots/06-builder.jpg) Der Wurf enthält Teile mit dem Gespenst-Symbol (lange nicht getragen). Geprüft am 14.11.2026 und erneut am 01.12.2026 im Browser: Würfeln, Schloss, Filter, «Mit diesem Teil würfeln» und Speichern.
-- **Bezug zur Evaluation:** _TODO (Amsal): nach dem Usability-Test ergänzen. Andernfalls: «Nein»._
+- **Bezug zur Evaluation:** Ja, getestet in Aufgabe 2 und 3: Den Würfel fanden beide sofort, das Schloss war schwer zu erkennen (Issue 1 in der [Issue-Liste](docs/usability/issues.md)).
 
 #### 4.1.2 Mannequin-Darstellung mit Posen
 - **Beschreibung & Nutzen:** Outfits werden nicht als Liste, sondern auf einer Puppe gezeigt. Freigestellte Bilder sehen aus wie angezogen, normale Fotos erscheinen als «Sticker» mit weissem Rand. Drei Posen (Standard, Hand an der Hüfte, Walk) lockern die Darstellung auf. Nutzen: Man sieht auf einen Blick, wie die Teile zusammen wirken.
 - **Abgrenzung zum Mindestumfang:** Eine eigene visuelle Darstellungsform mit selbst gezeichneter Grafik statt einer einfachen Daten-Anzeige.
 - **Umsetzung:** [Mannequin.svelte](src/lib/components/Mannequin.svelte): SVG-Silhouette aus wenigen Formen (`SHAPES` pro Pose), darüber absolut positionierte Zonen in Prozent (`BASE_ZONES`, `POSE_ZONES`), Ebenen-Reihenfolge über `z-index`. Leere Slots zeigen im Builder ein «+», das zum passenden Karussell springt.
 - **Nachweise:** ![Outfit auf der Puppe](docs/screenshots/07-outfit-detail.jpg) ![Mini-Puppen in der Outfit-Liste (Handy)](docs/screenshots/16-handy-outfits.jpg) ![Normale Fotos als Sticker (zwei Testbilder)](docs/screenshots/17-sticker-fotos.jpg)
-- **Bezug zur Evaluation:** _TODO (Amsal). Andernfalls: «Nein»._
+- **Bezug zur Evaluation:** Ja: Beide Testpersonen lobten die Vorschau auf der Puppe. Fotos mit Hintergrund wirken darauf unruhig (Issue 5 in der [Issue-Liste](docs/usability/issues.md)).
 
 #### 4.1.3 Bild-Upload mit Client-Komprimierung und Bild-Endpoint
 - **Beschreibung & Nutzen:** Fotos werden im Browser verkleinert, bevor sie hochgeladen werden. Freigestellte Bilder werden erkannt, auf das Motiv zugeschnitten und bleiben transparent. Die Farbe des Teils wird aus dem Foto vorgeschlagen. Nutzen: schnelles Erfassen auch mit grossen Handy-Fotos und mobilem Netz.
 - **Abgrenzung zum Mindestumfang:** Der Mindestumfang verlangt keine Datei-Uploads. Hier kommen Bildverarbeitung im Browser, binäre Speicherung und ein eigener Endpoint dazu.
 - **Umsetzung:** [imageTools.js](src/lib/imageTools.js) (`compressImage`, `analyseImage`: max. 800 px, JPEG oder PNG, Ziel unter 250 KB), [ImageUpload.svelte](src/lib/components/ImageUpload.svelte) (Kamera, Mediathek, Drag & Drop, Vorschau), Speicherung als `Binary` in der Collection `images` ([db/images.js](src/lib/server/db/images.js)), Auslieferung über [/api/images/[id]](src/routes/api/images/%5Bid%5D/+server.js) mit langem Cache.
 - **Nachweise:** ![Upload mit Vorschau](docs/screenshots/04-teil-hinzufuegen.jpg) Test am 14.11.2026: ein 1600 × 2000 px grosses, transparentes Testbild wurde auf das Motiv zugeschnitten (800 × 728 px), als PNG mit 26 KB gespeichert und die Farbe als «Rot» vorgeschlagen.
-- **Bezug zur Evaluation:** _TODO (Amsal). Andernfalls: «Nein»._
+- **Bezug zur Evaluation:** Ja, getestet in Aufgabe 1 (2 von 2 ohne Hilfe). Der Aufwand für viele Teile ist hoch (Issue 6 in der [Issue-Liste](docs/usability/issues.md)).
 
 #### 4.1.4 Community-Feed mit Bewertungen
 - **Beschreibung & Nutzen:** Outfits können öffentlich gestellt werden und erscheinen im Feed. Andere bewerten mit 1–5 Flammen. Angezeigt werden Durchschnitt und Anzahl, sortierbar nach «Neu» und «Top bewertet». Nutzen: ehrliches, schnelles Feedback.
 - **Abgrenzung zum Mindestumfang:** Mehrbenutzer-Funktion mit Regeln (eigene Outfits nicht bewertbar, eine Bewertung pro User und Outfit, nachträglich änderbar).
 - **Umsetzung:** [feed/+page.server.js](src/routes/feed/+page.server.js) (Action `rate`), [db/ratings.js](src/lib/server/db/ratings.js) (`rateOutfit` mit Upsert, `getRatingSummary`), [RatingFlames.svelte](src/lib/components/RatingFlames.svelte).
 - **Nachweise:** ![Feed](docs/screenshots/08-feed.jpg) Die Regeln wurden am 14.11.2026 serverseitig geprüft: Bewertung des eigenen Outfits und Werte ausserhalb 1–5 werden mit Status 400 abgelehnt.
-- **Bezug zur Evaluation:** _TODO (Amsal). Andernfalls: «Nein»._
+- **Bezug zur Evaluation:** Ja, getestet in Aufgabe 6. Die Bedeutung der Flammen war kurz unklar, bewusst nicht geändert (Issue 8 in der [Issue-Liste](docs/usability/issues.md)).
 
 #### 4.1.5 Fit-Battles mit Abstimmung und Rangliste
 - **Beschreibung & Nutzen:** Zwei öffentliche Outfits treten gegeneinander an. Nur Dritte dürfen abstimmen, pro Person eine Stimme. Nach der Stimme erscheinen animierte Prozent-Balken. Ein Battle endet nach 10 Stimmen oder 48 Stunden, der Gewinner bekommt ein Gewinner-Badge und Konfetti. Die Rangliste zeigt die «Top-Fits dieser Woche» als Podest. Nutzen: spielerischer Anreiz, Outfits zu teilen.
 - **Abgrenzung zum Mindestumfang:** Eigener Spielmodus mit Zuständen (offen/beendet), Zeitlimit, Berechtigungen und Auswertung.
 - **Umsetzung:** [db/battles.js](src/lib/server/db/battles.js) (`createBattle`, `voteBattle`, lazy Schliessen), [battleView.js](src/lib/server/battleView.js) (Aufbereitung für die Anzeige), [BattleVs.svelte](src/lib/components/BattleVs.svelte), Routen unter [src/routes/battles/](src/routes/battles/) und [leaderboard/+page.server.js](src/routes/leaderboard/+page.server.js).
 - **Nachweise:** ![VS-Screen](docs/screenshots/10-battle-vs.jpg) ![Beendetes Battle mit Gewinner](docs/screenshots/11-battle-gewinner.jpg) ![Rangliste](docs/screenshots/12-rangliste.jpg) Geprüft am 14.11.2026: Stimme abgeben, Stimme im eigenen Battle (wird abgelehnt), Battle mit zufälligem Gegner starten.
-- **Bezug zur Evaluation:** _TODO (Amsal). Andernfalls: «Nein»._
+- **Bezug zur Evaluation:** Ja, getestet in Aufgabe 6. Der Tab «Battles» wurde zuerst übersehen (Issue 7 in der [Issue-Liste](docs/usability/issues.md)).
 
 #### 4.1.6 Statistik und Schrankhüter
 - **Beschreibung & Nutzen:** Die Statistik zeigt Nutzungsquote (auch im Zeitverlauf), die fünf meistgetragenen Teile, die Verteilung nach Kategorie und die «Schrankhüter». Nutzen: Man sieht schwarz auf weiss, was man wirklich trägt.
 - **Abgrenzung zum Mindestumfang:** Auswertung und Visualisierung der Daten statt reiner Anzeige.
 - **Umsetzung:** Reine Funktionen in [stats.js](src/lib/stats.js) (`usageHistory`, `shelfWarmers`, `topWorn`, `countByCategory`). Diagramme ohne Chart-Library: [BarList.svelte](src/lib/components/BarList.svelte) (CSS) und [UsageChart.svelte](src/lib/components/UsageChart.svelte) (SVG, mit Tooltip und Tabellen-Ansicht als barrierefreie Alternative).
 - **Nachweise:** ![Statistik](docs/screenshots/13-statistik.jpg) ![Schrankhüter und Verlauf](docs/screenshots/14-statistik-diagramme.jpg)
-- **Bezug zur Evaluation:** _TODO (Amsal). Andernfalls: «Nein»._
+- **Bezug zur Evaluation:** Ja, getestet in Aufgabe 5. Die Statistik ist auf dem Handy schwer zu finden, «Schrankhüter» war unklar (Issues 2 und 4 in der [Issue-Liste](docs/usability/issues.md)).
 
 #### 4.1.7 Profil light: Mehrbenutzerbetrieb ohne Passwort
 - **Beschreibung & Nutzen:** Jede Person hat ein eigenes Profil mit eigenem Schrank. Die Anmeldung braucht nur einen Nickname. Nutzen: Testpersonen sind in Sekunden startklar, und Community-Funktionen werden überhaupt erst möglich.
 - **Abgrenzung zum Mindestumfang:** Der Mindestumfang verlangt keine Benutzer. Hier kommen Cookie-Identität, ein Server-Hook und eine Besitzer-Prüfung in jeder Action dazu.
 - **Umsetzung:** [hooks.server.js](src/hooks.server.js), [session.js](src/lib/server/session.js) (httpOnly-Cookie, Flash-Meldungen), [start/+page.server.js](src/routes/start/+page.server.js) (Actions `login`, `logout`).
 - **Nachweise:** ![Start-Seite](docs/screenshots/01-start.jpg) Geprüft am 14.11.2026: Zugriff auf ein fremdes Teil bzw. Outfit ergibt 404.
-- **Bezug zur Evaluation:** _TODO (Amsal). Andernfalls: «Nein»._
+- **Bezug zur Evaluation:** Ja, indirekt in Aufgabe 1: Beide Testpersonen legten ohne Probleme ein Profil per Nickname an.
 
 ### 4.2 Weitere Erweiterungen
 
