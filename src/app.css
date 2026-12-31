@@ -36,6 +36,7 @@
 	--fc-gutter: 1.25rem; /* Abstand des Inhalts zum Bildschirmrand */
 	--fc-top-nav: 52px; /* Höhe der Kopfzeile */
 	--fc-bottom-nav: 64px; /* Höhe der Bottom-Navigation (Handy) */
+	--fc-badge: 0px; /* Platz für das Netlify-Badge, siehe unten */
 
 	/* ---------- 2. Bootstrap-Variablen auf unsere Tokens mappen ---------- */
 	--bs-body-bg: var(--fc-bg);
@@ -59,6 +60,13 @@
 	--bs-link-hover-color-rgb: var(--fc-ink-rgb);
 	--bs-border-color: var(--fc-border);
 	--bs-border-radius: var(--fc-radius-sm);
+}
+
+/* Im Gratis-Angebot blendet Netlify unten rechts ein Badge ein (64 px hoch). Auf dem Handy liegt
+   dort die Navigation: «Outfits» und «Community» wären verdeckt, ein Tipp würde Werbung öffnen.
+   Solange das Badge da ist, rücken Navigation und Meldungen darum nach oben. */
+:root:has(#nl-badge-frame) {
+	--fc-badge: 64px;
 }
 
 /* Ab Tablet etwas mehr Rand links und rechts */
@@ -188,7 +196,7 @@ h3 {
 /* Seitenrahmen: unten Platz für die Bottom-Navigation lassen (nur Handy) */
 .fc-page {
 	padding-top: 1.25rem;
-	padding-bottom: calc(var(--fc-bottom-nav) + 2.5rem + env(safe-area-inset-bottom));
+	padding-bottom: calc(var(--fc-bottom-nav) + var(--fc-badge) + 2.5rem + env(safe-area-inset-bottom));
 }
 
 @media (min-width: 992px) {

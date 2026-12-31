@@ -51,8 +51,8 @@
 		z-index: 1030;
 		display: grid;
 		grid-template-columns: repeat(5, 1fr);
-		height: calc(var(--fc-bottom-nav) + env(safe-area-inset-bottom));
-		padding: 0 0.25rem env(safe-area-inset-bottom);
+		height: calc(var(--fc-bottom-nav) + var(--fc-badge) + env(safe-area-inset-bottom));
+		padding: 0 0.25rem calc(var(--fc-badge) + env(safe-area-inset-bottom));
 		/* Milchglas-Effekt wie in der Kopfzeile */
 		background: rgba(255, 255, 255, 0.86);
 		backdrop-filter: saturate(180%) blur(20px);

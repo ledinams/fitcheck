@@ -37,7 +37,7 @@
 		position: fixed;
 		left: 50%;
 		/* auf dem Handy über der Bottom-Navigation */
-		bottom: calc(var(--fc-bottom-nav) + 1rem + env(safe-area-inset-bottom));
+		bottom: calc(var(--fc-bottom-nav) + var(--fc-badge) + 1rem + env(safe-area-inset-bottom));
 		transform: translateX(-50%);
 		z-index: 1080;
 		display: flex;
