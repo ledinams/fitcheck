@@ -25,6 +25,7 @@
 	--fc-accent-soft: #ffeee7; /* ganz helles Orange als Fläche */
 	--fc-danger: #d92d32; /* Rot: nur für Löschen und Fehler */
 	--fc-danger-rgb: 217, 45, 50;
+	--fc-danger-text: #a11c21; /* dunkleres Rot für Fehlertexte (genug Kontrast auf Grau und Rosa) */
 	--fc-border: rgba(0, 0, 0, 0.09); /* Haarlinie */
 	--fc-border-strong: rgba(0, 0, 0, 0.18);
 	--fc-radius: 24px; /* grosse Rundung für Karten */
@@ -136,6 +137,30 @@ h3 {
 :focus-visible {
 	outline: 2px solid var(--fc-ink);
 	outline-offset: 2px;
+}
+
+/* «Zum Inhalt springen»: liegt über dem oberen Rand und rutscht ins Bild, sobald er den Fokus hat */
+.fc-skip-link {
+	position: fixed;
+	top: 0.5rem;
+	left: 0.5rem;
+	z-index: 2000;
+	padding: 0.75rem 1.1rem;
+	border-radius: var(--fc-radius-sm);
+	background: var(--fc-ink);
+	color: #ffffff;
+	font-weight: 600;
+	transform: translateY(-200%);
+}
+
+.fc-skip-link:focus {
+	color: #ffffff;
+	transform: none;
+}
+
+/* Der Hauptbereich bekommt den Fokus nur als Sprungziel, ein Rahmen um die ganze Seite wäre störend */
+#inhalt:focus {
+	outline: none;
 }
 
 /* Wer im System «Bewegung reduzieren» eingestellt hat, bekommt keine Animationen */
@@ -628,7 +653,7 @@ h3 {
 	padding: 0.85rem 1rem;
 	border-radius: var(--fc-radius-sm);
 	background: #fdecec;
-	color: #a11c21;
+	color: var(--fc-danger-text);
 	font-size: 0.9375rem;
 }
 

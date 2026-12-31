@@ -108,7 +108,7 @@
 						value={side.key}
 						class="btn btn-primary vote"
 						disabled={voting}
-						aria-label="Stimme für «{side.outfit.name}» geben"
+						aria-label="Stimme geben für «{side.outfit.name}»"
 					>
 						{#if voting}
 							<span class="spinner-border spinner-border-sm" aria-hidden="true"></span>

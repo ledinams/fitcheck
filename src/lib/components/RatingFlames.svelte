@@ -4,7 +4,8 @@
 	// schickt seinen Wert (name="score" value="4") an die Form Action "?/rate".
 	import { enhance } from '$app/forms';
 
-	let { outfitId, mine = 0 } = $props(); // mine = eigene bisherige Bewertung (0 = noch keine)
+	// name = Name des Outfits (für Screenreader), mine = eigene bisherige Bewertung (0 = noch keine)
+	let { outfitId, name, mine = 0 } = $props();
 
 	let hover = $state(0); // Flamme unter dem Mauszeiger (für die Vorschau)
 	let busy = $state(false);
@@ -17,7 +18,7 @@
 	method="POST"
 	action="?/rate"
 	class="flames"
-	aria-label="Outfit bewerten"
+	aria-label="«{name}» bewerten"
 	use:enhance={() => {
 		busy = true;
 		return async ({ update }) => {

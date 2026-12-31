@@ -53,6 +53,8 @@
 		<FilterChips options={SORT_OPTIONS} bind:value={sort} label="Feed sortieren" />
 	</div>
 
+	<!-- Unsichtbarer Zwischentitel für Screenreader (nach h1 muss h2 kommen) -->
+	<h2 class="visually-hidden">Geteilte Outfits</h2>
 	<div class="feed">
 		{#each outfits as outfit (outfit._id)}
 			<article class="post">
@@ -84,7 +86,7 @@
 						{#if outfit.isMine}
 							<p class="mine">Dein Outfit – bewerten können nur andere.</p>
 						{:else}
-							<RatingFlames outfitId={outfit._id} mine={outfit.rating.mine} />
+							<RatingFlames outfitId={outfit._id} name={outfit.name} mine={outfit.rating.mine} />
 						{/if}
 					</div>
 				</OutfitCard>

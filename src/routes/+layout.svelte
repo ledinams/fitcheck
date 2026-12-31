@@ -32,12 +32,16 @@
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
+<!-- Erster Tab-Stopp: Wer mit der Tastatur navigiert, überspringt damit das Menü.
+     Der Link ist unsichtbar, bis er den Fokus bekommt. -->
+<a class="fc-skip-link" href="#inhalt">Zum Inhalt springen</a>
+
 {#if data.user}
 	<TopNav user={data.user} />
 {/if}
 
 <!-- fc-wrap = Inhaltsbreite und Rand, fc-page = Abstand oben/unten (siehe app.css) -->
-<main class="fc-wrap fc-page">
+<main id="inhalt" tabindex="-1" class="fc-wrap fc-page">
 	{@render children()}
 </main>
 

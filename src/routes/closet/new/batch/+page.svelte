@@ -365,7 +365,7 @@
 		margin: 0.6rem 0 0;
 		font-size: 0.875rem;
 		font-weight: 500;
-		color: var(--fc-danger);
+		color: var(--fc-danger-text);
 	}
 
 	.progress-line {

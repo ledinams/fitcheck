@@ -34,6 +34,8 @@
 		cta="Outfit würfeln"
 	/>
 {:else}
+	<!-- Unsichtbarer Zwischentitel für Screenreader (nach h1 muss h2 kommen) -->
+	<h2 class="visually-hidden">Gespeicherte Outfits</h2>
 	<div class="fc-grid">
 		{#each data.outfits as outfit (outfit._id)}
 			<OutfitCard {outfit} />

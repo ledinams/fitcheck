@@ -135,6 +135,8 @@
 			<button type="button" class="btn btn-ghost" onclick={resetFilters}>Filter zurücksetzen</button>
 		</div>
 	{:else}
+		<!-- Unsichtbarer Zwischentitel: Screenreader springen über Titel, und nach h1 muss h2 kommen -->
+		<h2 class="visually-hidden">Deine Teile</h2>
 		<div class="fc-grid">
 			{#each visibleItems as item (item._id)}
 				<ItemCard {item} />
