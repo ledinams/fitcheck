@@ -219,16 +219,16 @@ Was der Verfasser selbst geprüft hat, steht im Abschnitt [Eigene Prüfung](#eig
 | **Was die KI gemacht hat** | Labels, Meilenstein und 13 Issues angelegt, Branch `usability-v2` mit einem Pull Request, Tag `usability-test-v1` für die getestete Version, zwei Abläufe in GitHub Actions (Tests und Build, wöchentliche Kontrolle der App). Wie in Schritt 11 lief das über den Browser des Verfassers, weil der Agent nicht direkt in das Konto `ledinams` pushen darf. |
 | **Bewusst nicht durch die KI** | Zugangsdaten eingeben, das Video, die Abgabe auf Moodle. |
 
-## Schritt 19: Kontrolle der Live-App und Korrekturen (Issues 15 und 16)
+## Schritt 19: Kontrolle der Live-App und Korrekturen (Issues 15, 16 und 18)
 
 | | |
 |---|---|
 | **Datum** | 31.12.2026 |
 | **Auftrag** | Teil von «alles fertigstellen»: nach der Veröffentlichung prüfen, ob die Live-App und die Dokumentation wirklich stimmen. |
-| **Was die KI gemacht hat** | Live-App auf Handy-Breite durchgespielt, dabei zwei Fehler gefunden und behoben (Tabelle unten). Offene Punkte zum Usability-Test und zum KI-Einsatz beim Verfasser nachgefragt und die Dokumentation nach seinen Antworten korrigiert. |
+| **Was die KI gemacht hat** | Live-App auf Handy- und Desktop-Breite durchgespielt, dabei drei Fehler gefunden und behoben (Tabelle unten). Danach Entwicklungsserver und fertigen Build auf 34 Ansichten Element für Element verglichen, sie sehen gleich aus. Die getestete Version unter einer eigenen Adresse veröffentlicht (Branch `getestete-version` bei Netlify). Offene Punkte zum Usability-Test und zum KI-Einsatz beim Verfasser nachgefragt und die Dokumentation nach seinen Antworten korrigiert. |
 | **Korrekturen nach den Antworten** | Getestet wurde ab Aufgabe 2 mit dem Profil «Amsal», nicht mit «Dozent». In Aufgabe 5 gab es darum noch kein vergessenes Teil. Eine Frage von TP1 zum Gespenst-Symbol ist gestrichen, weil sie nicht gestellt wurde. Der Master-Prompt steht unter eigener Leistung. In Testskript, Protokollen und Issue-Liste sind die Änderungen mit Datum vermerkt. |
-| **Konzepte** | CSS-Variable mit `:has()` als Schalter, `$setOnInsert` mit fester ID gegen doppelte Einträge. |
-| **Commits** | `fix:` mit `closes #15`, `fix:` mit `closes #16`, `docs:` für die Korrekturen |
+| **Konzepte** | CSS-Variable mit `:has()` als Schalter, `$setOnInsert` mit fester ID gegen doppelte Einträge, Unterschied zwischen `npm run dev` und dem verkleinerten CSS im Build. |
+| **Commits** | `fix:` mit `closes #15`, `closes #16` und `closes #18`, `docs:` für die Korrekturen |
 
 **In den Schritten 15 bis 19 gefundene Fehler:**
 
@@ -241,6 +241,7 @@ Was der Verfasser selbst geprüft hat, steht im Abschnitt [Eigene Prüfung](#eig
 | Battle-Karte ragte bei 320 px bis an den Bildschirmrand. Die erste automatische Prüfung meldete trotzdem «in Ordnung». | Screenshot | Karte und Prüfung korrigiert |
 | Das Zeichen «Powered by Netlify» lag auf dem Handy über «Outfits» und «Community» in der Navigation | Live-App auf Handy-Breite geöffnet | Die Navigation rückt hoch, sobald das Zeichen da ist |
 | Der Testzugang «Dozent» war auf der Live-App leer. Das Seed-Script war nie gegen die Live-Datenbank gelaufen, und die automatische Erneuerung setzte ein bestehendes Profil voraus. | Anmeldung als «Dozent» auf der Live-App | Die App legt den Testzugang selbst an |
+| Kopfzeile und Handy-Navigation liessen den Inhalt scharf durchscheinen. Im Code stand `backdrop-filter` doppelt (normal und mit `-webkit-`), der Build behielt nur die Zeile für Safari. | Live-App auf Handy-Breite angeschaut | Nur noch die normale Zeile im Code, die andere ergänzt der Build selbst |
 
 **Nicht getestet:** echte Handys, Screenreader, eine zweite Runde mit Testpersonen.
 
