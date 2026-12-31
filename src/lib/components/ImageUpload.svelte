@@ -6,6 +6,7 @@
 	// Datei geben wir über bind:file an das Formular zurück.
 	import { compressImage } from '#lib/imageTools.js';
 	import { rgbToHex } from '#lib/colors.js';
+	import PhotoTip from '#lib/components/PhotoTip.svelte';
 
 	let {
 		file = $bindable(null), // verkleinertes Bild (Blob) – wird vom Formular mitgeschickt
@@ -40,8 +41,8 @@
 
 			const kiloBytes = Math.max(1, Math.round(result.blob.size / 1024));
 			info = result.transparent
-				? `Freigestelltes Bild erkannt – bleibt transparent (${kiloBytes} KB).`
-				: `Foto verkleinert auf ${kiloBytes} KB.`;
+				? `Freigestellt erkannt: Auf der Puppe sieht es aus wie angezogen (${kiloBytes} KB).`
+				: `Foto mit Hintergrund: Auf der Puppe erscheint es als Sticker (${kiloBytes} KB).`;
 
 			oncolor?.(rgbToHex(...result.color));
 		} catch {
@@ -76,22 +77,24 @@
 	ondragleave={() => (dragging = false)}
 	ondrop={onDrop}
 >
-	<div class="preview fc-image-bg">
-		{#if processing}
+	{#if processing}
+		<div class="preview fc-image-bg">
 			<div class="state" role="status">
 				<span class="spinner-border" aria-hidden="true"></span>
 				<span>Bild wird verkleinert …</span>
 			</div>
-		{:else if previewUrl || currentUrl}
+		</div>
+	{:else if previewUrl || currentUrl}
+		<div class="preview fc-image-bg">
 			<img src={previewUrl || currentUrl} alt="Vorschau deines Fotos" />
-		{:else}
-			<div class="state">
-				<i class="bi bi-image" aria-hidden="true"></i>
-				<span class="d-none d-lg-inline">Foto hierher ziehen oder unten auswählen</span>
-				<span class="d-lg-none">Noch kein Foto</span>
-			</div>
-		{/if}
-	</div>
+		</div>
+	{:else}
+		<!-- Noch kein Foto: Statt einer leeren Fläche steht hier der Tipp zum Fotografieren -->
+		<div class="empty-preview fc-image-bg">
+			<PhotoTip />
+			<p class="drop-hint">Foto hierher ziehen oder unten auswählen</p>
+		</div>
+	{/if}
 
 	<div class="buttons">
 		<!-- capture="environment" öffnet auf dem Handy direkt die Rück-Kamera.
@@ -173,9 +176,32 @@
 		font-size: 0.9375rem;
 	}
 
-	.state .bi {
-		font-size: 2.2rem;
-		color: var(--fc-faint);
+	/* Fläche ohne Foto: so hoch wie ihr Text, damit die Knöpfe auf dem Handy sichtbar bleiben */
+	.empty-preview {
+		display: grid;
+		gap: 1.25rem;
+		place-content: center;
+		padding: 1rem;
+		border-radius: var(--fc-radius-sm);
+	}
+
+	/* Hineinziehen geht nur mit der Maus, darum steht der Satz nur auf Geräten mit Maus */
+	.drop-hint {
+		display: none;
+		margin: 0;
+		font-size: 0.875rem;
+		color: var(--fc-muted);
+		text-align: center;
+	}
+
+	@media (pointer: fine) {
+		.empty-preview {
+			min-height: 250px;
+		}
+
+		.drop-hint {
+			display: block;
+		}
 	}
 
 	.buttons {

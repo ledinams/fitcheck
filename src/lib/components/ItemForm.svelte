@@ -90,11 +90,6 @@
 		<div class="col-lg-5">
 			<p class="form-label">Foto <span class="text-accent">*</span></p>
 			<ImageUpload bind:file={imageFile} bind:transparent currentUrl={currentImageUrl} oncolor={onImageColor} />
-			<p class="tip">
-				<i class="bi bi-lightbulb" aria-hidden="true"></i>
-				Tipp: Auf dem iPhone kannst du das Kleidungsstück im Foto lange drücken und freistellen – dann
-				sieht es auf der Puppe aus wie angezogen.
-			</p>
 		</div>
 
 		<div class="col-lg-7">
@@ -225,18 +220,6 @@
 </form>
 
 <style>
-	.tip {
-		display: flex;
-		gap: 0.5rem;
-		margin: 0.75rem 0.25rem 0;
-		font-size: 0.875rem;
-		color: var(--fc-muted);
-	}
-
-	.tip .bi {
-		color: var(--fc-accent);
-	}
-
 	fieldset legend {
 		float: none; /* Bootstrap lässt legend sonst schweben */
 	}
