@@ -6,6 +6,7 @@
 	// Datei geben wir über bind:file an das Formular zurück.
 	import { compressImage } from '#lib/imageTools.js';
 	import { rgbToHex } from '#lib/colors.js';
+	import FileButton from '#lib/components/FileButton.svelte';
 	import PhotoTip from '#lib/components/PhotoTip.svelte';
 
 	let {
@@ -51,11 +52,6 @@
 		processing = false;
 	}
 
-	function onInputChange(event) {
-		handleFile(event.currentTarget.files[0]);
-		event.currentTarget.value = ''; // damit dasselbe Foto nochmals gewählt werden kann
-	}
-
 	function onDrop(event) {
 		event.preventDefault();
 		dragging = false;
@@ -97,19 +93,10 @@
 	{/if}
 
 	<div class="buttons">
-		<!-- capture="environment" öffnet auf dem Handy direkt die Rück-Kamera.
-		     Der Knopf ist nur auf Touch-Geräten sichtbar (siehe CSS). -->
-		<label class="btn btn-ghost camera">
-			<i class="bi bi-camera" aria-hidden="true"></i>
-			Foto aufnehmen
-			<input type="file" accept="image/*" capture="environment" onchange={onInputChange} />
-		</label>
-
-		<label class="btn btn-ghost">
-			<i class="bi bi-images" aria-hidden="true"></i>
+		<FileButton icon="bi-camera" camera onfiles={([file]) => handleFile(file)}>Foto aufnehmen</FileButton>
+		<FileButton icon="bi-images" onfiles={([file]) => handleFile(file)}>
 			{previewUrl || currentUrl ? 'Anderes Foto wählen' : 'Foto auswählen'}
-			<input type="file" accept="image/*" onchange={onInputChange} />
-		</label>
+		</FileButton>
 	</div>
 
 	{#if info && !error}
@@ -210,34 +197,9 @@
 		gap: 0.5rem;
 	}
 
-	.buttons .btn {
+	/* :global, weil die Knöpfe in der Komponente FileButton stecken */
+	.buttons :global(.btn) {
 		flex: 1 1 180px;
-		cursor: pointer;
-	}
-
-	/* Das echte Datei-Feld ist unsichtbar; geklickt wird das <label> darum herum. */
-	.buttons input {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		opacity: 0;
-		pointer-events: none;
-	}
-
-	.buttons .btn:has(input:focus-visible) {
-		outline: 2px solid var(--fc-ink);
-		outline-offset: 2px;
-	}
-
-	/* «Foto aufnehmen» nur auf Geräten mit Touch-Bedienung zeigen */
-	.camera {
-		display: none;
-	}
-
-	@media (pointer: coarse) {
-		.camera {
-			display: inline-flex;
-		}
 	}
 
 	.info {

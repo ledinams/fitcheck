@@ -13,7 +13,7 @@
 	const STEPS = [
 		{
 			title: 'Teile hochladen',
-			text: 'Fotografiere deine Kleider. Foto, Name, Kategorie – mehr braucht es nicht.'
+			text: 'Fotografiere deine Kleider. Foto, Name, Kategorie, mehr braucht es nicht. Bis zu 20 Fotos gehen auf einmal.'
 		},
 		{
 			title: 'Würfeln',
@@ -56,6 +56,7 @@
 				<i class="bi bi-plus-lg" aria-hidden="true"></i>
 				Erstes Teil hinzufügen
 			</a>
+			<a class="fc-action batch-link" href="/closet/new/batch">Mehrere Teile auf einmal</a>
 		{:else}
 			<h2 id="hero-title">Lass den Würfel entscheiden.</h2>
 			<p>Er bevorzugt Teile, die du lange nicht getragen hast.</p>
@@ -204,6 +205,10 @@
 
 	.hero .btn {
 		width: 100%;
+	}
+
+	.batch-link {
+		margin: 0.35rem 0.75rem 0;
 	}
 
 	/* Ab Tablet: Puppe links, Text rechts, Button nur so breit wie nötig */

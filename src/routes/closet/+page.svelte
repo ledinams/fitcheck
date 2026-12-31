@@ -94,10 +94,13 @@
 	<!-- Leerzustand: noch gar keine Teile -->
 	<EmptyState
 		title="Dein Schrank ist noch leer"
-		text="Fotografiere dein erstes Teil – das dauert keine Minute. Ab zwei, drei Teilen kannst du schon würfeln."
+		text="Fotografiere dein erstes Teil, das dauert keine Minute. Ab zwei, drei Teilen kannst du schon würfeln."
 		href="/closet/new"
 		cta="Erstes Teil hinzufügen"
 	/>
+	<p class="text-center mt-3">
+		<a class="fc-action" href="/closet/new/batch">Mehrere Teile auf einmal hinzufügen</a>
+	</p>
 {:else}
 	<div class="toolbar">
 		<div class="search">

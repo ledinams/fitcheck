@@ -194,28 +194,30 @@
 					</div>
 				</fieldset>
 			</div>
+
+			{#if clientError || error}
+				<p class="fc-alert mt-4 mb-0" role="alert">
+					<i class="bi bi-exclamation-circle-fill" aria-hidden="true"></i>
+					{clientError || error}
+				</p>
+			{/if}
+
+			<!-- Der wichtigste Button steht zuerst: Die Enter-Taste löst immer den ersten Submit-Button aus -->
+			<div class="actions">
+				<SubmitButton loading={saving} class="btn-primary">
+					<i class="bi bi-check-lg" aria-hidden="true"></i>
+					{submitLabel}
+				</SubmitButton>
+				{#if allowMore}
+					<!-- name/value landen in den Formulardaten: So weiss der Server, welcher Button gedrückt wurde -->
+					<SubmitButton loading={saving} class="btn-ghost" name="then" value="more">
+						<i class="bi bi-plus-lg" aria-hidden="true"></i>
+						Speichern & nächstes Teil
+					</SubmitButton>
+				{/if}
+				<a class="btn btn-ghost" href={cancelHref}>Abbrechen</a>
+			</div>
 		</div>
-	</div>
-
-	{#if clientError || error}
-		<p class="fc-alert mt-4 mb-0" role="alert">
-			<i class="bi bi-exclamation-circle-fill" aria-hidden="true"></i>
-			{clientError || error}
-		</p>
-	{/if}
-
-	<div class="actions">
-		<a class="btn btn-ghost" href={cancelHref}>Abbrechen</a>
-		{#if allowMore}
-			<!-- name/value landen in den Formulardaten: So weiss der Server, welcher Button gedrückt wurde -->
-			<SubmitButton loading={saving} class="btn-ghost" name="then" value="more">
-				Speichern & nächstes Teil
-			</SubmitButton>
-		{/if}
-		<SubmitButton loading={saving} class="btn-primary">
-			<i class="bi bi-check-lg" aria-hidden="true"></i>
-			{submitLabel}
-		</SubmitButton>
 	</div>
 </form>
 
@@ -240,18 +242,17 @@
 		padding: 0.3rem;
 	}
 
+	/* Handy: Buttons untereinander über die ganze Breite, sonst nebeneinander */
 	.actions {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: flex-end;
+		display: grid;
 		gap: 0.6rem;
 		margin-top: 1.5rem;
 	}
 
-	/* Handy: Buttons untereinander und über die ganze Breite (der wichtigste zuoberst) */
-	@media (max-width: 575.98px) {
+	@media (min-width: 576px) {
 		.actions {
-			flex-direction: column-reverse;
+			display: flex;
+			flex-wrap: wrap;
 		}
 	}
 </style>
