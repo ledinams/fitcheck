@@ -17,7 +17,7 @@ const DAY = 24 * HOUR;
  * Feste ID aus einem Text, z. B. 'item/Dozent/Schwarze Cap'. Weil die ID bei jedem Zurücksetzen
  * gleich bleibt, funktionieren Links und Bewertungen echter User danach immer noch.
  */
-function demoId(key) {
+export function demoId(key) {
 	return new ObjectId(createHash('sha256').update(key).digest('hex').slice(0, 24));
 }
 
