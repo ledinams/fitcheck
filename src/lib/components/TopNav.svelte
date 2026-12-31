@@ -104,14 +104,15 @@
 </header>
 
 <style>
-	/* Milchglas-Effekt wie bei Apple: halbtransparentes Weiss + Weichzeichner */
+	/* Milchglas-Effekt wie bei Apple: halbtransparentes Weiss + Weichzeichner.
+	   Die Schreibweise mit -webkit- (für ältere Safari) ergänzt der Build selbst. Steht sie von Hand
+	   daneben, lässt er die normale Zeile weg, und Chrome zeichnet nichts mehr weich. */
 	.fc-header {
 		position: sticky;
 		top: 0;
 		z-index: 1030;
 		background: rgba(255, 255, 255, 0.82);
 		backdrop-filter: saturate(180%) blur(20px);
-		-webkit-backdrop-filter: saturate(180%) blur(20px);
 		border-bottom: 1px solid var(--fc-border);
 	}
 

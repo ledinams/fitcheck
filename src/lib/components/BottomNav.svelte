@@ -56,7 +56,6 @@
 		/* Milchglas-Effekt wie in der Kopfzeile */
 		background: rgba(255, 255, 255, 0.86);
 		backdrop-filter: saturate(180%) blur(20px);
-		-webkit-backdrop-filter: saturate(180%) blur(20px);
 		border-top: 1px solid var(--fc-border);
 	}
 
