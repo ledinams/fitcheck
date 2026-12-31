@@ -1,6 +1,6 @@
 <script>
 	// Karussell für EINEN Slot (z. B. «Oberteil»): horizontal scrollbare Reihe mit allen
-	// Teilen dieser Kategorie zur manuellen Auswahl – plus Schloss für den Würfel.
+	// Teilen dieser Kategorie zur manuellen Auswahl, dazu der Knopf «Behalten» für den Würfel.
 	import { untrack } from 'svelte';
 	import { isForgotten, matchesFilter } from '#lib/outfitLogic.js';
 	import GhostIcon from '#lib/components/GhostIcon.svelte';
@@ -9,7 +9,7 @@
 		category, // { id, label }
 		items, // alle Teile dieses Slots
 		selectedId = $bindable(null), // gewähltes Teil (ID) oder null = leer
-		locked = $bindable(false), // Schloss: bleibt beim Würfeln gleich
+		locked = $bindable(false), // «Behalten»: bleibt beim Würfeln gleich
 		filter = {}, // { occasion, season } – Teile, die nicht passen, werden blasser
 		spinning = false // läuft gerade die Würfel-Animation?
 	} = $props();
@@ -45,18 +45,12 @@
 		</h2>
 
 		{#if items.length > 0}
-			<!-- Schloss: aria-pressed teilt Screenreadern den Zustand mit -->
-			<button
-				type="button"
-				class="lock"
-				aria-pressed={locked}
-				aria-label={locked
-					? `${category.label} entsperren`
-					: `${category.label} sperren – bleibt beim Würfeln gleich`}
-				title={locked ? 'Gesperrt – bleibt beim Würfeln gleich' : 'Sperren'}
-				onclick={() => (locked = !locked)}
-			>
+			<!-- «Behalten» als Symbol UND Text: Im Usability-Test wurde das Schloss allein nicht als
+			     Knopf erkannt (Issue #1). aria-pressed teilt Screenreadern den Zustand mit. -->
+			<button type="button" class="keep" aria-pressed={locked} onclick={() => (locked = !locked)}>
 				<i class="bi {locked ? 'bi-lock-fill' : 'bi-unlock'}" aria-hidden="true"></i>
+				<span class="visually-hidden">{category.label}</span>
+				Behalten
 			</button>
 		{/if}
 	</div>
@@ -141,27 +135,29 @@
 		color: var(--fc-muted);
 	}
 
-	/* Schloss: runder Knopf. Gesperrt = schwarz mit weissem Schloss. */
-	.lock {
-		display: grid;
-		place-items: center;
-		width: 44px;
-		height: 44px;
+	/* Knopf «Behalten»: sieht aus wie ein Chip. Aktiv = schwarz mit geschlossenem Schloss. */
+	.keep {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		min-height: 44px;
+		padding: 0 1rem;
 		border: 0;
-		border-radius: 50%;
+		border-radius: 999px;
 		background: var(--fc-card);
 		color: var(--fc-ink);
-		font-size: 1rem;
+		font-size: 0.9375rem;
+		font-weight: 500;
 		transition:
 			background 0.15s ease,
 			color 0.15s ease;
 	}
 
-	.lock:hover {
+	.keep:hover {
 		background: var(--fc-card-2);
 	}
 
-	.lock[aria-pressed='true'] {
+	.keep[aria-pressed='true'] {
 		background: var(--fc-ink);
 		color: #ffffff;
 	}

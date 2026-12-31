@@ -40,7 +40,7 @@
 
 	// --- State (alles, was sich durch Bedienung ändert) ---
 	let selected = $state(startSlots); // Auswahl pro Slot (Item-ID)
-	let locked = $state(startLocked); // Schloss pro Slot
+	let locked = $state(startLocked); // «Behalten» pro Slot
 	// svelte-ignore state_referenced_locally
 	let pose = $state(outfit?.pose ?? 'standard');
 	let occasion = $state(''); // Filter Anlass ('' = alle)
@@ -66,7 +66,14 @@
 	});
 
 	let selectedCount = $derived(SLOTS.filter((slot) => selectedItems[slot]).length);
-	let lockedCount = $derived(SLOTS.filter((slot) => locked[slot]).length);
+
+	// Namen der Teile, die beim Würfeln behalten werden (für den Hinweis unter dem Würfel-Button).
+	// Auch ein leerer Slot lässt sich festhalten, z. B. «Kopf (leer)» = nie eine Mütze würfeln.
+	let keptNames = $derived(
+		CATEGORIES.filter((category) => locked[category.id]).map(
+			(category) => selectedItems[category.id]?.name ?? `${category.label} (leer)`
+		)
+	);
 
 	// Beschriftung des Würfel-Buttons
 	let rollLabel = $derived.by(() => {
@@ -121,7 +128,17 @@
 		}, SPIN_MS);
 	}
 
-	// Klick auf einen Slot der Puppe: zum passenden Karussell springen.
+	// Antippen auf der Puppe: Ein Teil wird behalten oder wieder freigegeben (so haben es die
+	// Testpersonen erwartet, Issue #1). Bei einem leeren Slot geht es zum passenden Karussell.
+	function onSlotClick(slot) {
+		if (spinning) return;
+		if (selectedItems[slot]) {
+			locked[slot] = !locked[slot];
+		} else {
+			jumpToSlot(slot);
+		}
+	}
+
 	function jumpToSlot(slot) {
 		const section = document.getElementById('slot-' + slot);
 		section?.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -142,7 +159,7 @@
 	<div class="stage-col">
 		<div class="stage fc-card">
 			<div class="doll" class:spinning>
-				<Mannequin items={selectedItems} {pose} interactive onslotclick={jumpToSlot} />
+				<Mannequin items={selectedItems} {pose} {locked} interactive onslotclick={onSlotClick} />
 			</div>
 		</div>
 
@@ -159,13 +176,15 @@
 			<i class="bi bi-dice-5 dice" class:rolling={spinning} aria-hidden="true"></i>
 			{rollLabel}
 		</button>
+		<!-- aria-live: Screenreader lesen vor, sobald sich ändert, was behalten wird -->
 		<p class="hint" aria-live="polite">
-			{#if lockedCount > 0}
+			{#if keptNames.length > 0}
 				<i class="bi bi-lock-fill" aria-hidden="true"></i>
-				{lockedCount}
-				{lockedCount === 1 ? 'Slot bleibt' : 'Slots bleiben'} beim Würfeln gleich.
+				Du behältst: {keptNames.join(', ')}
+			{:else if selectedCount > 0}
+				Tippe ein Teil auf der Puppe an, um es beim nächsten Wurf zu behalten.
 			{:else}
-				Tipp: Sperre ein Teil mit dem Schloss, dann bleibt es beim Würfeln.
+				Der Würfel stellt dir ein Outfit aus deinen Teilen zusammen.
 			{/if}
 		</p>
 
@@ -406,6 +425,12 @@
 		font-size: 0.875rem;
 	}
 
+	@media (min-width: 992px) {
+		.controls .fc-segment {
+			font-size: 0.8125rem;
+		}
+	}
+
 	/* Handy: Anlass und Saison nebeneinander. Desktop: untereinander (die Spalte ist schmal). */
 	.filters {
 		display: grid;
@@ -477,7 +502,7 @@
 	.hint {
 		grid-area: hint;
 		margin: 0.6rem 0 1.25rem;
-		font-size: 0.8125rem;
+		font-size: 0.875rem;
 		color: var(--fc-muted);
 		text-align: center;
 	}
