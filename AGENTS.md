@@ -104,6 +104,7 @@ Master-Prompt (dunkles Streetwear-Design) ist damit überholt.
 - Motion dezent und schnell (max. 600 ms), `prefers-reduced-motion` respektieren.
 - Was unten am Bildschirmrand klebt (Navigation, Meldungen), rechnet `var(--fc-badge)` dazu: Platz für das Zeichen
   «Powered by Netlify», das die Live-App unten rechts einblendet.
+- CSS ohne `-webkit-` schreiben, der Build ergänzt es selbst. Steht beides da, kann die normale Zeile wegfallen.
 
 ## Usability-Regeln (wichtiger als Effekte)
 
@@ -133,7 +134,7 @@ Master-Prompt (dunkles Streetwear-Design) ist damit überholt.
    danach. Bewusste Abweichungen werden im README (Kap. 3.4.1) begründet.
 7. Deployment: Netlify baut bei jedem Push auf `main` automatisch (Einstellungen in `netlify.toml`). Vorher
    laufen Tests und Build in GitHub Actions ([.github/workflows/](.github/workflows/)). Danach die Live-App auf
-   Handy-Breite öffnen, denn dort gibt es Dinge, die lokal fehlen (Netlify-Zeichen, echte Datenbank).
+   Handy-Breite öffnen, denn dort ist einiges anders als mit `npm run dev` (Netlify-Zeichen, echte Datenbank, verkleinertes CSS).
    `DB_URI` ist nur in Netlify gesetzt (Site configuration → Environment variables), nie im Repository.
 8. Nichts erfinden: Beobachtungen, Zahlen und Zitate aus dem Usability-Test bleiben, wie sie protokolliert sind.
    Korrigiert wird nur, was der Verfasser bestätigt hat, und immer mit Datum und Vermerk.

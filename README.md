@@ -588,12 +588,12 @@ Die erste Version des Prototyps entstand schon vor dem Mockup. Ihr dunkles Desig
 - **Beschreibung & Nutzen:** Alle offenen Aufgaben bis zur Abgabe stehen als GitHub-Issues mit Labels und Meilenstein. Die Nummern 1 bis 9 sind dieselben wie in der Issue-Liste des Usability-Tests. Umgesetzt wurde auf einem Branch mit Pull Request. Nutzen: Von der Beobachtung im Test bis zum Commit lässt sich jeder Schritt verfolgen.
 - **Abgrenzung zum Mindestumfang:** Verlangt ist ein Repository mit Code. Issue-Management, Branch, Pull Request und Tags gehen darüber hinaus.
 - **Umsetzung:** Eigene Labels `usability`, `prio: hoch` und `prio: tief`, dazu die Standard-Labels von GitHub, Meilenstein «Abgabe 10.01.2027», Tag `usability-test-v1` für die getestete Version. Die Issues kamen am 31.12.2026 auf GitHub, als die Umsetzung lokal schon lief. Vorher stand die Planung in der Issue-Liste und im README. Beschreibung der Praxis in [Kap. 5](#5-projektorganisation-optional).
-- **Nachweise:** [Issues](https://github.com/ledinams/fitcheck/issues?q=is%3Aissue), [Pull Request 14](https://github.com/ledinams/fitcheck/pull/14), [Pull Request 17](https://github.com/ledinams/fitcheck/pull/17), [Tags](https://github.com/ledinams/fitcheck/tags). Oben die Issue-Liste (31.12.2026, nach dem ersten Merge), unten Pull Request 14 mit den verlinkten Issues und der bestandenen Prüfung (vor dem Merge).
+- **Nachweise:** [Issues](https://github.com/ledinams/fitcheck/issues?q=is%3Aissue), Pull Requests [14](https://github.com/ledinams/fitcheck/pull/14), [17](https://github.com/ledinams/fitcheck/pull/17) und [19](https://github.com/ledinams/fitcheck/pull/19), [Tags](https://github.com/ledinams/fitcheck/tags). Oben die Issue-Liste (Stand 31.12.2026), unten Pull Request 14 mit den verlinkten Issues und der bestandenen Prüfung (vor dem Merge).
 
   ![Liste der GitHub-Issues mit Labels](docs/screenshots/26-github-issues.jpg)
 
   ![Pull Request mit verlinkten Issues und bestandener Prüfung](docs/screenshots/27-github-pull-request.jpg)
-- **Bezug zur Evaluation:** Ja. Neun der 15 Issues sind die Probleme aus dem Usability-Test. Die letzten beiden (15 und 16) stammen aus der Kontrolle der Live-App nach dem ersten Merge.
+- **Bezug zur Evaluation:** Ja. Neun der 16 Issues sind die Probleme aus dem Usability-Test. Die letzten drei (15, 16 und 18) stammen aus der Kontrolle der Live-App nach dem ersten Merge.
 
 ## 5. Projektorganisation [Optional]
 
@@ -629,7 +629,7 @@ Die erste Version des Prototyps entstand schon vor dem Mockup. Ihr dunkles Desig
 
 - **Issue-Management:** Ein Issue pro Problem oder Aufgabe, mit Label für Art und Priorität und einem gemeinsamen Meilenstein. Jedes Issue aus dem Usability-Test enthält Beobachtung, Ursache, Schweregrad und Entscheid. Auch die zwei bewusst nicht geänderten Punkte (8 und 9) sind erfasst und mit Begründung geschlossen.
 - **Commit-Praxis:** Schema `typ: Beschreibung` (`feat`, `fix`, `style`, `test`, `perf`, `docs`, `ci`, `chore`). Der Text erklärt das Warum, `closes #Nummer` verbindet Commit und Issue. Commits mit KI-Beteiligung tragen den Zusatz `Co-Authored-By` (einzige Ausnahme ist `67ac811` vom 20.12.2026). [Commit-Historie](https://github.com/ledinams/fitcheck/commits/main)
-- **Branches und Deployment:** `main` ist immer die Live-Version. Grössere Änderungen laufen über einen Branch und einen Pull Request. Dort prüft GitHub Tests und Build, und Netlify baut eine Vorschau-Version.
+- **Branches und Deployment:** `main` ist immer die Live-Version. Grössere Änderungen laufen über einen Branch und einen Pull Request. Dort prüft GitHub Tests und Build, und Netlify baut eine Vorschau-Version. Der Branch `getestete-version` bleibt auf dem Stand des Usability-Tests und hat eine eigene Adresse (Projektübersicht, «Getestete Version»).
 
 ## 6. KI-Deklaration
 
@@ -686,7 +686,7 @@ SvelteKit 3 ist neu, und viele Beispiele im Netz zeigen noch die alte Version. I
 1. **Design am Bedarf vorbei.** Der Master-Prompt verlangte, dass die App «richtig krass» aussieht. Der Agent lieferte genau das: dunkel, laut, viele Effekte. Mir gefiel es nicht, und zum Mockup passte es auch nicht. Der Fehler lag im Auftrag, nicht in der Umsetzung. Ich habe das Redesign nach dem Mockup verlangt, und seither stehen Farben und Regeln in AGENTS.md, damit es nicht wieder passiert.
 2. **Der Agent testet, was er gebaut hat, nicht wie es sich anfühlt.** Er klickte alle Abläufe durch und fand technische Fehler und zu lange Wege beim Scrollen, aber nicht die zwei grössten Bedienprobleme. Im Usability-Test tippte TP1 auf die Hose statt auf das Schloss, und TP2 fand die Statistik nicht. Für Bedienbarkeit braucht es echte Menschen.
 3. **«Geprüft» heisst nicht «richtig».** Am 01.12.2026 meldete der Agent, alle Kontraste seien nachgerechnet. Die Prüfung mit axe-core fand vier Wochen später Text mit Kontrast 2 : 1. Seither prüfen Werkzeuge und Tests, was sich messen lässt, statt dass die KI es nur behauptet.
-4. **Lokal in Ordnung heisst nicht live in Ordnung.** Alle Tests waren grün, trotzdem hatte die veröffentlichte App zwei Fehler: Das Zeichen von Netlify verdeckte auf dem Handy einen Teil der Navigation, und der Testzugang «Dozent» war leer, weil die Demo-Daten nie in die Live-Datenbank gekommen waren. Beides fiel erst auf, als der Agent die Live-App auf Handy-Breite öffnete. Eine Kontrolle nach der Veröffentlichung gehört darum fest zum Ablauf.
+4. **Lokal in Ordnung heisst nicht live in Ordnung.** Alle Tests waren grün, trotzdem hatte die veröffentlichte App drei Fehler: Das Zeichen von Netlify verdeckte auf dem Handy einen Teil der Navigation. Der Testzugang «Dozent» war leer, weil die Demo-Daten nie in die Live-Datenbank gekommen waren. Und der Milchglas-Effekt der Navigation fehlte, weil beim Build eine CSS-Zeile verloren ging. Das alles fiel erst auf, als der Agent die Live-App auf Handy-Breite öffnete. Eine Kontrolle nach der Veröffentlichung gehört darum fest zum Ablauf.
 
 **Risiken:** Das grösste Risiko ist, Code abzugeben, den ich nicht erklären kann. Dagegen helfen einfache Strukturen, deutsche Kommentare zum Warum, das KI-Log und vor allem das eigene Lesen. Ein zweites Risiko sind Texte, die überzeugend klingen, aber nicht stimmen. Ein Beispiel: Im ausformulierten Protokoll von TP1 stand eine Frage, die im Test nicht gestellt wurde. Aufgefallen ist sie erst beim Abgleich mit der getesteten Version, jetzt ist sie gestrichen und die Korrektur vermerkt. Darum steht in diesem README auch, was nachträglich entstanden oder nicht getestet ist.
 
