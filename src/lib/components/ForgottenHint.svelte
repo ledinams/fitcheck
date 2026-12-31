@@ -1,5 +1,5 @@
 <script>
-	// Erklärt das Gespenst: «Was bedeutet das?» fragte TP1 im Usability-Test (Issue #4).
+	// Erklärt «vergessen» und das Gespenst. TP2 fragte im Usability-Test: «Was ist ein Schrankhüter?» (Issue #4).
 	// Der gleiche Satz steht auf Home, im Schrank und in der Statistik.
 	import { FORGOTTEN_DAYS } from '#lib/constants.js';
 	import GhostIcon from '#lib/components/GhostIcon.svelte';

@@ -64,8 +64,8 @@ npm run seed     # Demo-Daten zurücksetzen (braucht .env mit DB_URI)
   (`ownerId === locals.user.id`), bevor etwas geändert oder gelöscht wird.
 - Validierung in jeder Action mit `fail(400, { error, values })`, das Formular behält die Eingaben.
 - Keine Secrets im Repository: `DB_URI` steht nur in `.env` (lokal) bzw. in Netlify.
-- Demo-Daten stehen in `src/lib/server/demo/`. Die App setzt sie selbst zurück, sobald sie älter als 7 Tage sind
-  (`src/lib/server/db/demo.js`). Zeitangaben dort immer als «vor x Tagen», nie als festes Datum.
+- Demo-Daten stehen in `src/lib/server/demo/`. Die App legt sie in einer neuen Datenbank selbst an und setzt sie
+  zurück, sobald sie älter als 7 Tage sind (`src/lib/server/db/demo.js`). Zeitangaben dort immer als «vor x Tagen», nie als festes Datum.
 
 ## Design («Apple-Stil» nach dem Mockup aus Übung 10)
 
@@ -102,6 +102,8 @@ Master-Prompt (dunkles Streetwear-Design) ist damit überholt.
   `.fc-chip`, `.fc-segments`, `.fc-badge`, `.fc-round-btn`, `.fc-topbar` / `.fc-back`, `.fc-grid`.
 - Auf einer grauen Karte sind Inputs, Chips und `.btn-ghost` automatisch weiss (Regeln `.fc-card ...`).
 - Motion dezent und schnell (max. 600 ms), `prefers-reduced-motion` respektieren.
+- Was unten am Bildschirmrand klebt (Navigation, Meldungen), rechnet `var(--fc-badge)` dazu: Platz für das Zeichen
+  «Powered by Netlify», das die Live-App unten rechts einblendet.
 
 ## Usability-Regeln (wichtiger als Effekte)
 
@@ -130,6 +132,8 @@ Master-Prompt (dunkles Streetwear-Design) ist damit überholt.
 6. Das Referenz-Mockup aus Übung 10 liegt in `docs/mockup/`. Layout, Flows und Gestaltung richten sich
    danach. Bewusste Abweichungen werden im README (Kap. 3.4.1) begründet.
 7. Deployment: Netlify baut bei jedem Push auf `main` automatisch (Einstellungen in `netlify.toml`). Vorher
-   laufen Tests und Build in GitHub Actions ([.github/workflows/](.github/workflows/)).
+   laufen Tests und Build in GitHub Actions ([.github/workflows/](.github/workflows/)). Danach die Live-App auf
+   Handy-Breite öffnen, denn dort gibt es Dinge, die lokal fehlen (Netlify-Zeichen, echte Datenbank).
    `DB_URI` ist nur in Netlify gesetzt (Site configuration → Environment variables), nie im Repository.
 8. Nichts erfinden: Beobachtungen, Zahlen und Zitate aus dem Usability-Test bleiben, wie sie protokolliert sind.
+   Korrigiert wird nur, was der Verfasser bestätigt hat, und immer mit Datum und Vermerk.

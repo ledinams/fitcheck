@@ -14,7 +14,7 @@
 | 2 | Outfit vorschlagen lassen | geschafft | 0:25 | Tippt direkt auf «Würfeln» in der Navigation und dann auf den Würfel-Knopf. Sagt: «Ah, wie ein Spielautomat.» |
 | 3 | Ein Teil behalten | mit Hilfe | 1:50 | Tippt auf die Hose auf der Puppe und erwartet, dass sie so festgehalten wird. Würfelt neu, die Hose ist weg. Übersieht das kleine Schloss neben der Hosen-Reihe. Nach der Frage «Gibt es noch einen anderen Weg?» liest TP1 den Tipp-Text unter dem Würfel und findet das Schloss. |
 | 4 | Speichern und tragen | geschafft | 1:10 | Sucht «Heute getragen» zuerst im Würfel-Bildschirm. Speichert das Outfit und findet «Heute getragen» danach auf der Outfit-Seite. Sieht die Bestätigung «Heute schon getragen». |
-| 5 | Vergessenes Teil finden | geschafft | 0:50 | Findet auf Home den Bereich «Lange nicht getragen». Fragt: «Was bedeutet das Gespenst?» |
+| 5 | Vergessenes Teil finden | geschafft | 0:50 | Findet auf Home den Bereich «Lange nicht getragen». |
 | 6 | Community | geschafft | 1:15 | Öffnet «Community» und bewertet ein Outfit mit 4 Flammen. Wechselt in den Tab «Battles» und stimmt ab. Findet die Anzeige in Prozent gut. |
 
 ## Feedback Grid
@@ -34,7 +34,6 @@
 
 **Was war unklar? Welche Fragen sind aufgetaucht?**
 
-- Was bedeutet das Gespenst-Symbol?
 - Warum kommen manche Teile beim Würfeln öfter? (Gewichtung wird nicht erklärt)
 
 **Welche neuen Ideen oder Anforderungen sind aufgekommen?**
@@ -59,3 +58,9 @@ Ja, vor allem morgens, wenn es schnell gehen muss, und für Battles mit Freunden
 
 **Waren die Aufgaben realistisch?**  
 Ja. Aufgabe 6 war etwas lang, weil sie zwei Dinge auf einmal verlangt.
+
+## Nachtrag vom 31.12.2026 (Angaben des Testleiters)
+
+- **Profil:** Aufgabe 1 lief in einem neuen, leeren Profil. Ab Aufgabe 2 benutzte TP1 das Profil «Amsal» des Testleiters mit dessen Kleidern, nicht wie im Testskript geplant «Dozent».
+- **Aufgabe 5:** Alle Teile in diesem Profil sind erst am Testtag erfasst worden. Es gab also noch kein Teil, das über 30 Tage nicht getragen war. «Geschafft» heisst hier: TP1 fand den richtigen Bereich.
+- **Korrektur:** In Aufgabe 5 stand eine Frage von TP1 zum Gespenst-Symbol. Sie wurde im Test nicht gestellt und ist gestrichen.

@@ -22,6 +22,8 @@
 - Aufgabe 1 startet mit einem neuen Nickname (leerer Schrank). Ab Aufgabe 2 wechselt der Testleiter auf das Demo-Profil «Dozent» (15 Teile, Outfits, Bewertungen, Battles).
 - Für das Foto in Aufgabe 1 fotografiert die Testperson ein Kleidungsstück, das sie gerade trägt.
 
+**Abweichung am Testtag (Nachtrag vom 31.12.2026):** Ab Aufgabe 2 lief der Test mit dem Profil «Amsal» des Testleiters statt mit «Dozent». Dessen Kleider sind erst am selben Tag erfasst worden, darum gab es in Aufgabe 5 noch kein vergessenes Teil. Geprüft wurde dort, ob die Testpersonen den richtigen Bereich finden.
+
 ## Einführung (vorlesen)
 
 > Danke, dass du mitmachst. Wir testen die App, nicht dich. Du kannst nichts falsch machen. Bitte sag laut, was du denkst: was du suchst, was du erwartest, was dich überrascht. Ich helfe nur, wenn du gar nicht weiterkommst. Am Schluss reden wir kurz darüber.

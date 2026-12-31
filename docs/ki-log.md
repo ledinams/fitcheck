@@ -10,7 +10,7 @@ Protokoll der Arbeitsschritte mit dem KI-Agenten. Grundlage für die KI-Deklarat
 | 11 | 01.12.2026 | Claude (Anthropic), Cloud-Sitzung, Modell Claude Opus 5.5 |
 | 12 | 01.12.2026 | Claude Code, Desktop-App, Modell Claude Fable 5.2 |
 | 13 | 16. bis 20.12.2026 | Claude (Anthropic), Cloud-Sitzung, Modell nicht notiert |
-| 14 bis 18 | 31.12.2026 | Claude Code (Anthropic), Cloud-Sitzung, Modell Claude Opus 5.6 |
+| 14 bis 19 | 31.12.2026 | Claude Code (Anthropic), Cloud-Sitzung, Modell Claude Opus 5.6 |
 
 Was der Verfasser selbst geprüft hat, steht im Abschnitt [Eigene Prüfung](#eigene-prüfung-durch-den-verfasser) am Schluss.
 
@@ -178,7 +178,7 @@ Was der Verfasser selbst geprüft hat, steht im Abschnitt [Eigene Prüfung](#eig
 |---|---|
 | **Datum** | 31.12.2026 |
 | **Auftrag** | Alle Unterlagen des Moduls lesen und einfach erklären, was bis zur Abgabe noch zu tun ist. Danach: alles ausser dem Video fertigstellen. |
-| **Was die KI gemacht hat** | Anforderungen, Folien, Vorlage und alle Übungen gelesen und mit Repository und Live-App verglichen. Befund: Der Commit zum Usability-Test und der Tag fehlten auf GitHub, sieben Verbesserungen waren nur geplant, mehrere Kapitel im README waren leer, und die Demo-Daten wären bei der Bewertung veraltet gewesen. Daraus wurden 13 GitHub-Issues. |
+| **Was die KI gemacht hat** | Anforderungen, Folien, Vorlage und alle Übungen gelesen und mit Repository und Live-App verglichen. Befund: Der Commit zum Usability-Test und der Tag fehlten auf GitHub, sieben Verbesserungen waren nur geplant, mehrere Kapitel im README waren leer, und Demo-Daten mit festem Stand wären bei der Bewertung veraltet gewesen. Daraus wurden 13 GitHub-Issues. |
 | **Rückfragen an den Verfasser** | Wer hat die Tests durchgeführt und das Mockup gebaut? Was hast du selbst geprüft? Was würdest du nächstes Mal anders machen? Die Antworten stehen im README, Kap. 6. |
 
 ## Schritt 15: Verbesserungen aus dem Usability-Test (Issues 1 bis 7)
@@ -208,7 +208,7 @@ Was der Verfasser selbst geprüft hat, steht im Abschnitt [Eigene Prüfung](#eig
 | **Datum** | 31.12.2026 |
 | **Auftrag** | README vollständig nach Vorlage, alle offenen Stellen schliessen. |
 | **Was die KI gemacht hat** | Kap. 1 und 3.1 bis 3.3 aus den Übungen 8 bis 10 zusammengefasst, Zahlen von Greenpeace und Umweltbundesamt in den Original-Dokumenten nachgeschlagen, alle Kapitel nachgeführt, neue Screenshots und Vorher-Nachher-Bilder erstellt. Dazu drei zusätzliche Artefakte: [Anforderungen](methoden/anforderungen.md), [Risikoanalyse](methoden/risikoanalyse.md), [Barrierefreiheit](methoden/barrierefreiheit.md). |
-| **Regel dabei** | Nur aufschreiben, was belegt ist oder was der Verfasser bestätigt hat. Testskript und Protokolle blieben unverändert. In der Auswertung wurden zwei Sätze an die Protokolle angepasst (wer was gelobt hat). |
+| **Regel dabei** | Nur aufschreiben, was belegt ist oder was der Verfasser bestätigt hat. Testskript und Protokolle blieben in diesem Schritt unverändert (Nachträge: Schritt 19). In der Auswertung wurden zwei Sätze an die Protokolle angepasst (wer was gelobt hat). |
 
 ## Schritt 18: GitHub und Deployment
 
@@ -219,7 +219,18 @@ Was der Verfasser selbst geprüft hat, steht im Abschnitt [Eigene Prüfung](#eig
 | **Was die KI gemacht hat** | Labels, Meilenstein und 13 Issues angelegt, Branch `usability-v2` mit einem Pull Request, Tag `usability-test-v1` für die getestete Version, zwei Abläufe in GitHub Actions (Tests und Build, wöchentliche Kontrolle der App). Wie in Schritt 11 lief das über den Browser des Verfassers, weil der Agent nicht direkt in das Konto `ledinams` pushen darf. |
 | **Bewusst nicht durch die KI** | Zugangsdaten eingeben, das Video, die Abgabe auf Moodle. |
 
-**In den Schritten 15 bis 18 gefundene Fehler:**
+## Schritt 19: Kontrolle der Live-App und Korrekturen (Issues 15 und 16)
+
+| | |
+|---|---|
+| **Datum** | 31.12.2026 |
+| **Auftrag** | Teil von «alles fertigstellen»: nach der Veröffentlichung prüfen, ob die Live-App und die Dokumentation wirklich stimmen. |
+| **Was die KI gemacht hat** | Live-App auf Handy-Breite durchgespielt, dabei zwei Fehler gefunden und behoben (Tabelle unten). Offene Punkte zum Usability-Test und zum KI-Einsatz beim Verfasser nachgefragt und die Dokumentation nach seinen Antworten korrigiert. |
+| **Korrekturen nach den Antworten** | Getestet wurde ab Aufgabe 2 mit dem Profil «Amsal», nicht mit «Dozent». In Aufgabe 5 gab es darum noch kein vergessenes Teil. Eine Frage von TP1 zum Gespenst-Symbol ist gestrichen, weil sie nicht gestellt wurde. Der Master-Prompt steht unter eigener Leistung. In Testskript, Protokollen und Issue-Liste sind die Änderungen mit Datum vermerkt. |
+| **Konzepte** | CSS-Variable mit `:has()` als Schalter, `$setOnInsert` mit fester ID gegen doppelte Einträge. |
+| **Commits** | `fix:` mit `closes #15`, `fix:` mit `closes #16`, `docs:` für die Korrekturen |
+
+**In den Schritten 15 bis 19 gefundene Fehler:**
 
 | Fehler | Wie bemerkt? | Lösung |
 |---|---|---|
@@ -228,6 +239,8 @@ Was der Verfasser selbst geprüft hat, steht im Abschnitt [Eigene Prüfung](#eig
 | Demo-Daten waren in sich falsch: Ein Outfit war vor 41 Tagen getragen, aber erst vor 24 Tagen erstellt | beim Vorbereiten der Tests | Daten neu aufgebaut, ein Test prüft den Zusammenhang |
 | Text mit Kontrast 2 : 1 im beendeten Battle, obwohl die Kontraste am 01.12.2026 «nachgerechnet» wurden | axe-core | Text grau statt halb durchsichtig |
 | Battle-Karte ragte bei 320 px bis an den Bildschirmrand. Die erste automatische Prüfung meldete trotzdem «in Ordnung». | Screenshot | Karte und Prüfung korrigiert |
+| Das Zeichen «Powered by Netlify» lag auf dem Handy über «Outfits» und «Community» in der Navigation | Live-App auf Handy-Breite geöffnet | Die Navigation rückt hoch, sobald das Zeichen da ist |
+| Der Testzugang «Dozent» war auf der Live-App leer. Das Seed-Script war nie gegen die Live-Datenbank gelaufen, und die automatische Erneuerung setzte ein bestehendes Profil voraus. | Anmeldung als «Dozent» auf der Live-App | Die App legt den Testzugang selbst an |
 
 **Nicht getestet:** echte Handys, Screenreader, eine zweite Runde mit Testpersonen.
 
@@ -284,7 +297,7 @@ Getestet wurde im eingebauten Browser des Agenten gegen eine **lokale Test-Daten
 
 ## Eigene Prüfung durch den Verfasser
 
-Stand 31.12.2026, vor den Schritten 14 bis 18. Die Prüfung wurde nicht pro Schritt protokolliert, sondern gilt für die App als Ganzes:
+Stand 31.12.2026, vor den Schritten 14 bis 19. Die Prüfung wurde nicht pro Schritt protokolliert, sondern gilt für die App als Ganzes:
 
 - App selbst durchgeklickt
 - Code gelesen und verstanden

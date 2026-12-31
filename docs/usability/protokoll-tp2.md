@@ -59,3 +59,8 @@ Für den ganzen Schrank eher nicht, weil das Erfassen zu lange dauert. Mit einem
 
 **Waren die Aufgaben realistisch?**  
 Ja, vor allem Aufgabe 2 kenne ich aus dem Alltag.
+
+## Nachtrag vom 31.12.2026 (Angaben des Testleiters)
+
+- **Profil:** Aufgabe 1 lief in einem neuen, leeren Profil. Ab Aufgabe 2 benutzte TP2 das Profil «Amsal» des Testleiters mit dessen Kleidern, nicht wie im Testskript geplant «Dozent».
+- **Aufgabe 5:** Alle Teile in diesem Profil sind erst am Testtag erfasst worden. Es gab also noch kein Teil, das über 30 Tage nicht getragen war. TP2 fand mit Hilfe den richtigen Bereich.
