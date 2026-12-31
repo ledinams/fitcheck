@@ -6,10 +6,13 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 // Zeitzone wäre «heute» zwischen 00:00 und 02:00 Uhr auf dem Server noch «gestern».
 export const APP_TIMEZONE = 'Europe/Zurich';
 
+// Das Format 'sv-SE' (Schweden) liefert genau die Schreibweise JJJJ-MM-TT.
+// Es wird nur einmal erstellt: Das ist langsam, und die Statistik braucht es tausendfach.
+const dayFormat = new Intl.DateTimeFormat('sv-SE', { timeZone: APP_TIMEZONE });
+
 /** Kalendertag als Text 'JJJJ-MM-TT' in Schweizer Zeit (gut zum Vergleichen). */
 export function dayKey(date = new Date()) {
-	// Das Format 'sv-SE' (Schweden) liefert genau die Schreibweise JJJJ-MM-TT.
-	return new Intl.DateTimeFormat('sv-SE', { timeZone: APP_TIMEZONE }).format(new Date(date));
+	return dayFormat.format(new Date(date));
 }
 
 /** Fortlaufende Tagesnummer eines Kalendertags (damit man Tage einfach subtrahieren kann). */

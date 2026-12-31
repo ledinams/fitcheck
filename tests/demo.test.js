@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { SLOTS } from '../src/lib/constants.js';
-import { isForgotten, usageRate } from '../src/lib/outfitLogic.js';
+import { groupBySlot, isForgotten, shuffleOutfit, usageRate } from '../src/lib/outfitLogic.js';
 import { BATTLES, NICKNAMES, OUTFITS, RATINGS, WARDROBES } from '../src/lib/server/demo/data.js';
 import { buildDemoDocuments } from '../src/lib/server/demo/reset.js';
 import { usageHistory } from '../src/lib/stats.js';
@@ -96,6 +96,31 @@ describe('Demo-Daten: Testzugang «Dozent»', () => {
 		assert.equal(usageRate(dozentItems, NOW), 60);
 		const history = usageHistory(dozentItems, 8, NOW);
 		assert.ok(history.at(-1).rate > history[0].rate);
+	});
+
+	it('gewichtetes Würfeln bringt etwa doppelt so viele vergessene Teile wie reiner Zufall', () => {
+		const items = dozentItems.map((item) => ({ ...item, _id: item._id.toString() }));
+		const slots = groupBySlot(items);
+		const forgottenIds = items.filter((item) => isForgotten(item, NOW)).map((item) => item._id);
+
+		/** Würfelt 1000 Outfits und misst den Anteil vergessener Teile. */
+		function forgottenShare(weighted) {
+			// Einfacher Zufallsgenerator mit festem Startwert: Der Test liefert immer dasselbe Ergebnis
+			let seed = 42;
+			const random = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+
+			const picked = [];
+			for (let i = 0; i < 1000; i++) {
+				const outfit = shuffleOutfit(slots, {}, { weighted, random, now: NOW });
+				picked.push(...Object.values(outfit).filter(Boolean));
+			}
+			return picked.filter((id) => forgottenIds.includes(id)).length / picked.length;
+		}
+
+		const weighted = forgottenShare(true); // rund 72 %
+		const plain = forgottenShare(false); // rund 35 % (5 von 15 Teilen sind vergessen)
+		assert.ok(weighted > 0.68 && weighted < 0.76, `gewichtet: ${weighted}`);
+		assert.ok(plain > 0.31 && plain < 0.39, `reiner Zufall: ${plain}`);
 	});
 
 	it('die IDs bleiben bei jedem Zurücksetzen gleich', () => {
