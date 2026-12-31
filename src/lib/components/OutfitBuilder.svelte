@@ -47,7 +47,7 @@
 	let season = $state(''); // Filter Saison
 	let weighted = $state(true); // «Vergessene Teile zurückholen» – standardmässig AN
 	let spinning = $state(false);
-	let saving = $state(false);
+	let saving = $state(''); // welcher Speichern-Button läuft gerade? ('save' | 'wear' | '')
 	// Selbst getippter Name. null = es gilt der automatische Vorschlag.
 	// svelte-ignore state_referenced_locally
 	let customName = $state(outfit?.name ?? null);
@@ -74,6 +74,9 @@
 			(category) => selectedItems[category.id]?.name ?? `${category.label} (leer)`
 		)
 	);
+
+	// Speichern geht nur mit mindestens einem Teil und nicht während der Animation
+	let saveDisabled = $derived(saving !== '' || selectedCount === 0 || spinning);
 
 	// Beschriftung des Würfel-Buttons
 	let rollLabel = $derived.by(() => {
@@ -163,7 +166,7 @@
 			</div>
 		</div>
 
-		<!-- Würfel-Button: schwarz, solange noch nichts gewählt ist. Danach wird «Outfit speichern»
+		<!-- Würfel-Button: schwarz, solange noch nichts gewählt ist. Danach wird das Speichern
 		     zur Hauptaktion und der Würfel-Button tritt in Grau zurück. -->
 		<button
 			type="button"
@@ -256,11 +259,11 @@
 			method="POST"
 			action={saveAction}
 			class="save"
-			use:enhance={() => {
-				saving = true;
+			use:enhance={({ submitter }) => {
+				saving = submitter?.value === 'wear' ? 'wear' : 'save';
 				return async ({ update }) => {
 					await update({ reset: false });
-					saving = false;
+					saving = '';
 				};
 			}}
 		>
@@ -289,17 +292,29 @@
 				</p>
 			{/if}
 
+			<!-- Zwei klar benannte Wege (Issue #3): Im Test war unklar, ob «Speichern» schon als getragen
+			     zählt. name/value landen in den Formulardaten, so weiss der Server, was gewünscht ist.
+			     «Nur speichern» steht im HTML zuerst, damit die Enter-Taste nichts als getragen einträgt. -->
 			<div class="save-actions">
 				{#if outfit}
 					<a class="btn btn-ghost btn-lg" href="/outfits/{outfit._id}">Abbrechen</a>
+					<SubmitButton loading={saving === 'save'} class="btn-primary btn-lg grow" disabled={saveDisabled}>
+						Änderungen speichern
+					</SubmitButton>
+				{:else}
+					<SubmitButton loading={saving === 'save'} class="btn-ghost btn-lg" disabled={saveDisabled}>
+						Nur speichern
+					</SubmitButton>
+					<SubmitButton
+						loading={saving === 'wear'}
+						class="btn-primary btn-lg grow"
+						disabled={saveDisabled}
+						name="then"
+						value="wear"
+					>
+						Speichern und heute tragen
+					</SubmitButton>
 				{/if}
-				<SubmitButton
-					loading={saving}
-					class="btn-primary btn-lg flex-grow-1"
-					disabled={saving || selectedCount === 0 || spinning}
-				>
-					{outfit ? 'Änderungen speichern' : 'Outfit speichern'}
-				</SubmitButton>
 			</div>
 			{#if selectedCount === 0}
 				<p class="form-text mb-0 mt-2">Wähle mindestens ein Teil aus – oder tippe auf «Würfeln».</p>
@@ -520,10 +535,28 @@
 		}
 	}
 
+	/* Handy: untereinander, die Hauptaktion zuoberst (darum "reverse"). */
 	.save-actions {
 		display: flex;
+		flex-direction: column-reverse;
 		gap: 0.5rem;
 		margin-top: 0.75rem;
+	}
+
+	/* Ab Tablet: nebeneinander, die Hauptaktion rechts und breiter */
+	@media (min-width: 576px) {
+		.save-actions {
+			flex-direction: row;
+		}
+
+		.save-actions :global(.btn) {
+			--bs-btn-padding-x: 1rem;
+			white-space: nowrap;
+		}
+
+		.save-actions :global(.grow) {
+			flex-grow: 1;
+		}
 	}
 
 	.slots-col {

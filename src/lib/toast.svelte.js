@@ -8,13 +8,18 @@ let nextId = 1;
 // aktualisiert sich die Anzeige von selbst.
 export const toasts = $state([]);
 
+/** Lange Texte brauchen mehr Zeit zum Lesen: 1.5 Sekunden plus 60 ms pro Zeichen, mindestens 4.5 Sekunden. */
+function readingTime(text) {
+	return Math.max(4500, 1500 + text.length * 60);
+}
+
 /**
  * Zeigt eine Meldung an.
  * @param {string} text      Text der Meldung
  * @param {'success'|'error'|'info'} type  bestimmt Farbe und Icon
  * @param {number} duration  Anzeigedauer in Millisekunden
  */
-export function showToast(text, type = 'success', duration = 4500) {
+export function showToast(text, type = 'success', duration = readingTime(text)) {
 	const id = nextId++;
 	toasts.push({ id, text, type });
 	setTimeout(() => removeToast(id), duration);
