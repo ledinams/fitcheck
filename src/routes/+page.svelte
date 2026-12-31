@@ -84,23 +84,33 @@
 	<!-- Kennzahlen in einer Zeile (jede Zahl führt zur passenden Seite) -->
 	<section aria-labelledby="stats-title">
 		<h2 id="stats-title" class="visually-hidden">Dein Schrank in Zahlen</h2>
-		<div class="numbers fc-card-outline">
-			<a href="/closet">
-				<span class="fc-number">{stats.itemCount}</span>
-				<span class="fc-label">Teile</span>
-			</a>
-			<a href="/outfits">
-				<span class="fc-number">{stats.outfitCount}</span>
-				<span class="fc-label">Outfits</span>
-			</a>
-			<!-- Vergessene Teile sind der einzige Wert in der Akzentfarbe: Hier gibt es etwas zu tun -->
-			<a href="/closet?sort=forgotten">
-				<span class="fc-number" class:text-accent={stats.forgottenCount > 0}>{stats.forgottenCount}</span>
-				<span class="fc-label">Vergessen</span>
-			</a>
-			<a href="/stats">
-				<span class="fc-number">{stats.usageRate} %</span>
-				<span class="fc-label">Nutzung</span>
+		<div class="overview fc-card-outline">
+			<div class="numbers">
+				<a href="/closet">
+					<span class="fc-number">{stats.itemCount}</span>
+					<span class="fc-label">Teile</span>
+				</a>
+				<a href="/outfits">
+					<span class="fc-number">{stats.outfitCount}</span>
+					<span class="fc-label">Outfits</span>
+				</a>
+				<!-- Vergessene Teile sind der einzige Wert in der Akzentfarbe: Hier gibt es etwas zu tun -->
+				<a href="/closet?filter=vergessen">
+					<span class="fc-number" class:text-accent={stats.forgottenCount > 0}>{stats.forgottenCount}</span>
+					<span class="fc-label">Vergessen</span>
+				</a>
+				<a href="/stats">
+					<span class="fc-number">{stats.usageRate} %</span>
+					<span class="fc-label">Nutzung</span>
+				</a>
+			</div>
+
+			<!-- Sichtbarer Weg zur Statistik (Issue #2): Auf dem Handy war sie nur im Profil-Menü versteckt.
+			     Ein sechster Punkt in der Bottom-Navigation wäre zu viel, darum steht der Link hier. -->
+			<a class="stats-link" href="/stats">
+				<i class="bi bi-bar-chart" aria-hidden="true"></i>
+				Statistik ansehen
+				<i class="bi bi-chevron-right chevron" aria-hidden="true"></i>
 			</a>
 		</div>
 	</section>
@@ -110,7 +120,7 @@
 		<div class="fc-section-head">
 			<h2 id="forgotten-title">Lange nicht getragen</h2>
 			{#if data.forgotten.length > 0}
-				<a class="fc-action" href="/closet?sort=forgotten">Alle ansehen</a>
+				<a class="fc-action" href="/closet?filter=vergessen">Alle ansehen</a>
 			{/if}
 		</div>
 
@@ -222,11 +232,38 @@
 		}
 	}
 
+	/* Karte mit den Kennzahlen: oben die Zahlen, unten der Link zur Statistik */
+	.overview {
+		overflow: hidden; /* der Hover-Hintergrund des Links bleibt innerhalb der Rundung */
+	}
+
 	/* Zahlenreihe: vier gleich breite Felder, getrennt durch feine Linien */
 	.numbers {
 		display: grid;
 		grid-template-columns: repeat(4, minmax(0, 1fr));
 		padding: 0.9rem 0;
+	}
+
+	.stats-link {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5rem;
+		min-height: 48px;
+		border-top: 1px solid var(--fc-border);
+		color: var(--fc-ink);
+		font-size: 0.9375rem;
+		font-weight: 600;
+		text-decoration: none;
+	}
+
+	.stats-link:hover {
+		background: var(--fc-card);
+	}
+
+	.stats-link:focus-visible {
+		outline-offset: -3px; /* sonst schneidet overflow: hidden den Fokus-Rahmen ab */
+		border-radius: 0 0 var(--fc-radius) var(--fc-radius);
 	}
 
 	.numbers a {

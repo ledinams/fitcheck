@@ -5,7 +5,7 @@ import db from '#lib/server/db.js';
 export async function load({ locals, url }) {
 	return {
 		items: await db.getItems(locals.user.id),
-		// Start-Sortierung aus der URL, z. B. /closet?sort=forgotten (Link vom Dashboard)
-		sort: url.searchParams.get('sort') ?? 'new'
+		// /closet?filter=vergessen zeigt direkt die vergessenen Teile (Links von Home und Statistik)
+		onlyForgotten: url.searchParams.get('filter') === 'vergessen'
 	};
 }

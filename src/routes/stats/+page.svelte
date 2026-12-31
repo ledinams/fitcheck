@@ -139,7 +139,7 @@
 						Vergessene Teile zurückholen
 					</a>
 					{#if data.warmerCount > data.warmers.length}
-						<a class="fc-action" href="/closet?sort=forgotten">Alle {data.warmerCount} Schrankhüter ansehen</a>
+						<a class="fc-action" href="/closet?filter=vergessen">Alle {data.warmerCount} Schrankhüter ansehen</a>
 					{/if}
 				</div>
 			{/if}

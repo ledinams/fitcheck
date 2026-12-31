@@ -2,22 +2,44 @@
 	// Kleiderschrank: alle eigenen Teile als Raster – mit Filter, Suche und Sortierung.
 	// Gefiltert wird direkt im Browser ($derived), weil alle Teile schon geladen sind:
 	// Das fühlt sich sofort an und braucht keinen neuen Server-Request.
-	import { CATEGORIES } from '#lib/constants.js';
+	import { CATEGORIES, FORGOTTEN_DAYS } from '#lib/constants.js';
+	import { isForgotten } from '#lib/outfitLogic.js';
 	import EmptyState from '#lib/components/EmptyState.svelte';
 	import FilterChips from '#lib/components/FilterChips.svelte';
 	import ItemCard from '#lib/components/ItemCard.svelte';
 
 	let { data } = $props();
 
-	let category = $state('alle'); // gewählter Kategorie-Chip
-	let search = $state(''); // Suchtext
-	// Start-Sortierung kommt einmalig aus der URL (z. B. Link «Vergessen» vom Dashboard)
+	// Startwerte kommen einmalig aus der URL (Link «Vergessen» von Home oder Statistik)
 	// svelte-ignore state_referenced_locally
-	let sort = $state(['new', 'most', 'forgotten'].includes(data.sort) ? data.sort : 'new');
+	let chip = $state(data.onlyForgotten ? 'vergessen' : 'alle'); // gewählter Filter-Chip
+	let search = $state(''); // Suchtext
+	// svelte-ignore state_referenced_locally
+	let sort = $state(data.onlyForgotten ? 'forgotten' : 'new'); // Sortierung
 
-	// Chips: «Alle» + jede Kategorie, jeweils mit Anzahl Teile
+	// Wer «Vergessen» wählt, will zuerst das Teil sehen, das am längsten im Schrank hängt.
+	// Der Effekt hängt nur von "chip" ab, die Sortierung lässt sich danach frei ändern.
+	$effect(() => {
+		if (chip === 'vergessen') sort = 'forgotten';
+	});
+
+	// Passt ein Teil zum gewählten Chip?
+	function matchesChip(item) {
+		if (chip === 'alle') return true;
+		if (chip === 'vergessen') return isForgotten(item);
+		return item.category === chip;
+	}
+
+	// Chips: «Alle», «Vergessen» und jede Kategorie, jeweils mit Anzahl Teile.
+	// «Vergessen» steht weit vorne, weil im Usability-Test zuerst hier danach gesucht wurde (Issue #2).
 	let chipOptions = $derived([
 		{ value: 'alle', label: 'Alle', count: data.items.length },
+		{
+			value: 'vergessen',
+			label: 'Vergessen',
+			count: data.items.filter((item) => isForgotten(item)).length,
+			ghost: true
+		},
 		...CATEGORIES.map((c) => ({
 			value: c.id,
 			label: c.label,
@@ -36,9 +58,7 @@
 		const term = search.trim().toLowerCase();
 
 		const list = data.items.filter(
-			(item) =>
-				(category === 'alle' || item.category === category) &&
-				(!term || item.name.toLowerCase().includes(term))
+			(item) => matchesChip(item) && (!term || item.name.toLowerCase().includes(term))
 		);
 
 		// data.items kommt schon «neueste zuerst» aus der Datenbank.
@@ -48,7 +68,7 @@
 	});
 
 	function resetFilters() {
-		category = 'alle';
+		chip = 'alle';
 		search = '';
 	}
 </script>
@@ -96,8 +116,14 @@
 	</div>
 
 	<div class="chips">
-		<FilterChips options={chipOptions} bind:value={category} label="Nach Kategorie filtern" scroll />
+		<FilterChips options={chipOptions} bind:value={chip} label="Teile filtern" scroll />
 	</div>
+
+	{#if chip === 'vergessen'}
+		<p class="explain">
+			Seit über {FORGOTTEN_DAYS} Tagen nicht getragen. Der Würfel schlägt diese Teile öfter vor.
+		</p>
+	{/if}
 
 	{#if visibleItems.length === 0}
 		<!-- Leerzustand: Filter/Suche liefern nichts -->
@@ -149,6 +175,13 @@
 
 	.chips {
 		margin-bottom: 1.25rem;
+	}
+
+	/* Erklärung zum Filter «Vergessen» */
+	.explain {
+		margin: -0.5rem 0 1.25rem;
+		font-size: 0.9375rem;
+		color: var(--fc-muted);
 	}
 
 	.no-results {
