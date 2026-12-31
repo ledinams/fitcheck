@@ -15,8 +15,8 @@ export function topWorn(items, limit = 5) {
 }
 
 /**
- * «Schrankhüter»: Teile, die seit über 30 Tagen nicht getragen wurden (oder noch nie
- * und seit über 30 Tagen im Schrank hängen). Jedes Teil bekommt "idleDays" = Tage ohne Tragen.
+ * Vergessene Teile («Schrankhüter»): seit über 30 Tagen nicht getragen (oder noch nie und
+ * seit über 30 Tagen im Schrank). Jedes Teil bekommt "idleDays" = Tage ohne Tragen.
  * Sortiert nach der längsten Pause.
  */
 export function shelfWarmers(items, now = new Date()) {

@@ -1,6 +1,7 @@
 <script>
 	// Dashboard (Startseite): Begrüssung, grosse Karte mit «Outfit würfeln», Kennzahlen.
 	// Neue User ohne Teile sehen stattdessen ein Onboarding in 3 Schritten.
+	import ForgottenHint from '#lib/components/ForgottenHint.svelte';
 	import ItemCard from '#lib/components/ItemCard.svelte';
 	import Mannequin from '#lib/components/Mannequin.svelte';
 
@@ -117,7 +118,7 @@
 
 	<!-- Vergessene Teile -->
 	<section class="block" aria-labelledby="forgotten-title">
-		<div class="fc-section-head">
+		<div class="fc-section-head tight">
 			<h2 id="forgotten-title">Lange nicht getragen</h2>
 			{#if data.forgotten.length > 0}
 				<a class="fc-action" href="/closet?filter=vergessen">Alle ansehen</a>
@@ -130,6 +131,7 @@
 				Stark – kein Teil hängt seit über 30 Tagen ungetragen im Schrank.
 			</p>
 		{:else}
+			<ForgottenHint />
 			<div class="fc-grid">
 				{#each data.forgotten as item (item._id)}
 					<ItemCard {item} />
@@ -286,6 +288,11 @@
 
 	.numbers .fc-number {
 		font-size: clamp(1.3rem, 5.4vw, 2rem);
+	}
+
+	/* Unter «Lange nicht getragen» folgt direkt die Erklärung, darum weniger Abstand */
+	.tight {
+		margin-bottom: 0.25rem;
 	}
 
 	/* Abstand zwischen den Abschnitten */

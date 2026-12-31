@@ -3,6 +3,7 @@
 	import { wornLabel } from '#lib/dates.js';
 	import BarList from '#lib/components/BarList.svelte';
 	import EmptyState from '#lib/components/EmptyState.svelte';
+	import ForgottenHint from '#lib/components/ForgottenHint.svelte';
 	import GhostIcon from '#lib/components/GhostIcon.svelte';
 	import UsageChart from '#lib/components/UsageChart.svelte';
 
@@ -71,7 +72,7 @@
 	     der Wert (dd) – das CSS dreht die Reihenfolge um, damit die Zahl oben steht. -->
 	<dl class="facts fc-card-outline">
 		<div>
-			<dt class="fc-label">Schrankhüter</dt>
+			<dt class="fc-label">Vergessen</dt>
 			<dd class="fc-number" class:text-accent={data.warmerCount > 0}>{data.warmerCount}</dd>
 		</div>
 		<div>
@@ -103,18 +104,17 @@
 			<BarList rows={categoryRows} label="Anzahl Teile pro Kategorie" />
 		</section>
 
-		<!-- Schrankhüter -->
+		<!-- Vergessene Teile. Hier stand vorher «Schrankhüter», das verstand TP2 nicht (Issue #4).
+		     Jetzt heisst dieselbe Sache überall gleich: «vergessen». -->
 		<section class="wide" aria-labelledby="warmers-title">
-			<h2 id="warmers-title">Schrankhüter</h2>
+			<h2 id="warmers-title">Vergessene Teile</h2>
 
 			{#if data.warmers.length === 0}
 				<p class="text-secondary mb-0">
 					Kein Teil hängt seit über 30 Tagen ungetragen im Schrank. Stark!
 				</p>
 			{:else}
-				<p class="lead-text">
-					Diese Teile hast du am längsten nicht getragen. Der Würfel bevorzugt sie automatisch.
-				</p>
+				<ForgottenHint />
 				<ul class="warmers">
 					{#each data.warmers as item (item._id)}
 						<li>
@@ -132,14 +132,14 @@
 						</li>
 					{/each}
 				</ul>
-				<!-- Unter der Liste: zuerst der Button, daneben (Handy: darunter) der Link zu allen Schrankhütern -->
+				<!-- Unter der Liste: zuerst der Button, daneben (Handy: darunter) der Link zu allen vergessenen Teilen -->
 				<div class="after-list">
 					<a class="btn btn-primary btn-lg" href="/builder?shuffle=1">
 						<i class="bi bi-dice-5" aria-hidden="true"></i>
 						Vergessene Teile zurückholen
 					</a>
 					{#if data.warmerCount > data.warmers.length}
-						<a class="fc-action" href="/closet?filter=vergessen">Alle {data.warmerCount} Schrankhüter ansehen</a>
+						<a class="fc-action" href="/closet?filter=vergessen">Alle {data.warmerCount} vergessenen Teile ansehen</a>
 					{/if}
 				</div>
 			{/if}

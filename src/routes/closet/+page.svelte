@@ -2,10 +2,11 @@
 	// Kleiderschrank: alle eigenen Teile als Raster – mit Filter, Suche und Sortierung.
 	// Gefiltert wird direkt im Browser ($derived), weil alle Teile schon geladen sind:
 	// Das fühlt sich sofort an und braucht keinen neuen Server-Request.
-	import { CATEGORIES, FORGOTTEN_DAYS } from '#lib/constants.js';
+	import { CATEGORIES } from '#lib/constants.js';
 	import { isForgotten } from '#lib/outfitLogic.js';
 	import EmptyState from '#lib/components/EmptyState.svelte';
 	import FilterChips from '#lib/components/FilterChips.svelte';
+	import ForgottenHint from '#lib/components/ForgottenHint.svelte';
 	import ItemCard from '#lib/components/ItemCard.svelte';
 
 	let { data } = $props();
@@ -120,9 +121,7 @@
 	</div>
 
 	{#if chip === 'vergessen'}
-		<p class="explain">
-			Seit über {FORGOTTEN_DAYS} Tagen nicht getragen. Der Würfel schlägt diese Teile öfter vor.
-		</p>
+		<ForgottenHint />
 	{/if}
 
 	{#if visibleItems.length === 0}
@@ -174,14 +173,7 @@
 	}
 
 	.chips {
-		margin-bottom: 1.25rem;
-	}
-
-	/* Erklärung zum Filter «Vergessen» */
-	.explain {
-		margin: -0.5rem 0 1.25rem;
-		font-size: 0.9375rem;
-		color: var(--fc-muted);
+		margin-bottom: 1rem;
 	}
 
 	.no-results {

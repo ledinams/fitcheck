@@ -7,6 +7,7 @@
 	import { CATEGORIES, OCCASIONS, POSES, SEASONS, SLOTS, emptySlots } from '#lib/constants.js';
 	import { groupBySlot, matchesFilter, shuffleOutfit } from '#lib/outfitLogic.js';
 	import { showToast } from '#lib/toast.svelte.js';
+	import GhostIcon from '#lib/components/GhostIcon.svelte';
 	import Mannequin from '#lib/components/Mannequin.svelte';
 	import SlotCarousel from '#lib/components/SlotCarousel.svelte';
 	import SubmitButton from '#lib/components/SubmitButton.svelte';
@@ -236,6 +237,7 @@
 			<!-- Zeile wie in den iOS-Einstellungen: links der Text, rechts der Schalter -->
 			<div class="weighted">
 				<label for="weighted">
+					<span class="ghost"><GhostIcon /></span>
 					Vergessene Teile zurückholen
 					<span id="weighted-help" class="help">
 						{weighted ? 'Lange nicht Getragenes kommt öfter.' : 'Alle Teile gleich wahrscheinlich.'}
@@ -472,6 +474,13 @@
 		font-weight: 600;
 		line-height: 1.25;
 		cursor: pointer;
+	}
+
+	/* Dasselbe Gespenst wie auf den Teilen: So wird klar, welche Teile gemeint sind */
+	.ghost {
+		display: inline-flex;
+		vertical-align: -0.12em;
+		color: var(--fc-accent);
 	}
 
 	.help {
