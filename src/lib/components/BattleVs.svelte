@@ -165,8 +165,13 @@
 	}
 
 	/* Verlierer: blasser */
-	.side.lost {
+	.side.lost .tile {
 		opacity: 0.5;
+	}
+
+	/* Der Text wird nur grau, nicht durchsichtig: So bleibt er gut lesbar (Kontrast 5 : 1) */
+	.side.lost .name {
+		color: var(--fc-muted);
 	}
 
 	.tile {
