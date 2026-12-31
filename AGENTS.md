@@ -1,4 +1,4 @@
-# AGENTS.md – FitCheck: Projektregeln für KI-Agenten
+# AGENTS.md: Projektregeln für KI-Agenten (FitCheck)
 
 Zentrale Anweisungsdatei für alle Coding-Agents in diesem Projekt (GitHub Copilot, Codex, Claude Code …).
 Claude Code liest sie über [CLAUDE.md](CLAUDE.md) automatisch ein. Sie fasst die verbindlichen Regeln aus
@@ -10,25 +10,28 @@ laufend ergänzt. Wer hier arbeitet (Mensch oder KI), hält sich daran.
 - Repository: https://github.com/ledinams/fitcheck
 - Deployte App (Netlify): https://fitcheck-ledinams.netlify.app
 - Referenz-Mockup (Figma, Übung 10): [docs/mockup/](docs/mockup/)
+- Offene und erledigte Aufgaben: https://github.com/ledinams/fitcheck/issues
+- Usability-Test: [docs/usability/issues.md](docs/usability/issues.md)
 
 ## Projekt in einem Satz
 
-FitCheck ist ein digitaler Kleiderschrank mit Outfit-Generator, Community-Bewertungen und Fit-Battles –
-ein Prototyp für das Modul Prototyping (ZHAW, HS26). Der Verfasser (Wirtschaftsinformatik, 3. Semester)
+FitCheck ist ein digitaler Kleiderschrank mit Outfit-Generator, Community-Bewertungen und Fit-Battles.
+Es ist ein Prototyp für das Modul Prototyping (ZHAW, HS26). Der Verfasser (Wirtschaftsinformatik, 3. Semester)
 muss **jede Zeile Code verstehen und erklären können**.
 
 ## Befehle
 
 ```bash
 npm run dev      # Entwicklungsserver (http://localhost:5173)
-npm run build    # Produktions-Build – muss nach JEDEM Schritt fehlerfrei durchlaufen
-npm run seed     # Demo-Daten in die Datenbank schreiben (braucht .env mit DB_URI)
+npm test         # Unit-Tests (Test-Runner von Node.js, kein Zusatzpaket)
+npm run build    # Produktions-Build, muss nach JEDEM Schritt fehlerfrei durchlaufen
+npm run seed     # Demo-Daten zurücksetzen (braucht .env mit DB_URI)
 ```
 
-## Stack (verbindlich – nicht abweichen)
+## Stack (verbindlich, nicht abweichen)
 
 - **SvelteKit 3** (`@sveltejs/kit ^3`) mit **Svelte 5 Runes**, JavaScript (kein TypeScript)
-- Konfiguration steht in `vite.config.js` im `sveltekit({...})`-Plugin – es gibt **keine** `svelte.config.js`
+- Konfiguration steht in `vite.config.js` im `sveltekit({...})`-Plugin, es gibt **keine** `svelte.config.js`
 - Adapter: `@sveltejs/adapter-netlify` mit `edge: false, split: false, publish: 'build'`
 - Import-Alias **`#lib`** (aus `"imports"` in `package.json`), nicht `$lib`
 - Umgebungsvariablen: `src/env.js` mit `defineEnvVars`, Zugriff über `$app/env/private`
@@ -37,7 +40,7 @@ npm run seed     # Demo-Daten in die Datenbank schreiben (braucht .env mit DB_UR
 - Daten laden mit `load()` in `+page.server.js`, ändern mit **Form Actions** + `use:enhance`
 - Styling: **Bootstrap 5.3** und **Bootstrap Icons** per CDN, dazu `src/app.css` und `<style>`-Blöcke.
   Kein Tailwind, keine weiteren UI-Frameworks
-- Neue npm-Pakete nur, wenn wirklich nötig – dann mit Begründung im README (Kap. 3.4.2) und Lizenz im Anhang (Kap. 7)
+- Neue npm-Pakete nur, wenn wirklich nötig, dann mit Begründung im README (Kap. 3.4.2) und Lizenz im Anhang (Kap. 7)
 
 ## Code-Stil
 
@@ -45,10 +48,11 @@ npm run seed     # Demo-Daten in die Datenbank schreiben (braucht .env mit DB_UR
 - **Kurze deutsche Kommentare**, die erklären, *was* passiert und *warum* (Schweizer Schreibweise: «ss» statt «ß»).
 - Nur Svelte-5-Syntax: `$props()`, `$state`, `$derived`, `$effect`, `onclick={...}`, `{@render children()}`.
   **Nie** Svelte 4: kein `export let`, kein `$:`, kein `on:click`, keine Stores für Seiten-Daten.
-- Logik, die man erklären muss, gehört in **reine Funktionen** (`src/lib/outfitLogic.js`, `src/lib/stats.js`).
+- Logik, die man erklären muss, gehört in **reine Funktionen** (`src/lib/outfitLogic.js`, `src/lib/stats.js`)
+  und bekommt einen Test in `tests/`.
 - Eigene CSS-Klassen dürfen **nicht** wie Bootstrap-Klassen heissen (z. B. nie `.row`, `.card`, `.toast`, `.small`).
 - Unsicher bei einer API von SvelteKit 3 / Svelte 5? Dann im installierten Paket nachschauen
-  (`node_modules/@sveltejs/kit/types/index.d.ts`) statt zu raten – und die Unsicherheit ansprechen.
+  (`node_modules/@sveltejs/kit/types/index.d.ts`) statt zu raten, und die Unsicherheit ansprechen.
 
 ## Datenbank-Regeln
 
@@ -58,8 +62,10 @@ npm run seed     # Demo-Daten in die Datenbank schreiben (braucht .env mit DB_UR
 - Fremdschlüssel (`ownerId`, `imageId`, Slots, `outfitId`, `userId`) werden als String gespeichert.
 - **Jede Action prüft auf dem Server**, ob das Objekt dem eingeloggten User gehört
   (`ownerId === locals.user.id`), bevor etwas geändert oder gelöscht wird.
-- Validierung in jeder Action mit `fail(400, { error, values })` – das Formular behält die Eingaben.
+- Validierung in jeder Action mit `fail(400, { error, values })`, das Formular behält die Eingaben.
 - Keine Secrets im Repository: `DB_URI` steht nur in `.env` (lokal) bzw. in Netlify.
+- Demo-Daten stehen in `src/lib/server/demo/`. Die App setzt sie selbst zurück, sobald sie älter als 7 Tage sind
+  (`src/lib/server/db/demo.js`). Zeitangaben dort immer als «vor x Tagen», nie als festes Datum.
 
 ## Design («Apple-Stil» nach dem Mockup aus Übung 10)
 
@@ -75,9 +81,10 @@ Master-Prompt (dunkles Streetwear-Design) ist damit überholt.
 | `--fc-surface` | `#ffffff` | weisse Fläche auf einer grauen Karte (Inputs, Buttons, Bilder) |
 | `--fc-ink` | `#111111` | Text, Primärbuttons, aktive Zustände |
 | `--fc-muted` | `#6e6e73` | gedämpfter Text |
-| `--fc-accent` | `#ff5b2e` | Orange – der EINE Akzent (vergessene Teile, Flammen, Schalter, «Live») |
+| `--fc-accent` | `#ff5b2e` | Orange, der EINE Akzent (vergessene Teile, Flammen, Schalter, «Live») |
 | `--fc-accent-text` | `#c93a12` | dunkleres Orange für kleinen Text (Kontrast) |
-| `--fc-danger` | `#d92d32` | Rot – nur für Löschen und Fehler |
+| `--fc-danger` | `#d92d32` | Rot, nur für Löschen und Fehler |
+| `--fc-danger-text` | `#a11c21` | dunkleres Rot für Fehlertexte (Kontrast auf Grau und Rosa) |
 | `--fc-radius` | `24px` | grosse Rundungen (Karten), `--fc-radius-sm` = 14 px (Buttons, Inputs) |
 
 **Regeln**
@@ -103,19 +110,26 @@ Master-Prompt (dunkles Streetwear-Design) ist damit überholt.
 - Leerzustände mit `EmptyState` und einem klaren nächsten Schritt.
 - Bestätigung vor dem Löschen (`ConfirmDialog`).
 - Touch-Ziele mind. 44 px, Labels für alle Inputs, sichtbarer Fokus, Alt-Texte.
-- Einheitliche Begriffe: immer **«Teil»** (nie «Item» oder «Kleidungsstück» in der Oberfläche), «Outfit», «Würfeln» (nie «Shuffle»), «Heute getragen».
+- Einheitliche Begriffe: immer **«Teil»** (nie «Item» oder «Kleidungsstück» in der Oberfläche), «Outfit»,
+  «Würfeln» (nie «Shuffle»), «Behalten» (nie «Sperren»), «Vergessen» (nie «Schrankhüter»), «Heute getragen».
+- Barrierefreiheit nach WCAG 2.1 AA: sichtbarer Text steckt auch im Namen für Screenreader, Titel-Ebenen ohne
+  Lücke, alles mit der Tastatur bedienbar, bei 320 px Breite kein seitliches Scrollen.
 - Kontrast: Text mind. 4.5:1, grosse Zahlen und Icons mind. 3:1 (bei neuen Farben nachrechnen).
-- Sprache der App: Deutsch, locker, aber verständlich.
+- Sprache der App: Deutsch, locker, aber verständlich. Kurze Sätze, keine Gedankenstriche.
 
 ## Arbeitsweise
 
-1. Kleine Schritte: pro Schritt ein Feature, danach `npm run build`.
-2. Nach jedem Schritt eine sprechende Commit-Message vorschlagen (`feat:`, `fix:`, `style:`, `docs:`, `chore:`).
-   Committen und pushen nur, wenn der Verfasser es sagt.
-3. Nach jedem Schritt in 3–5 Sätzen erklären, was gebaut wurde und welches Konzept dahintersteckt.
-4. Jeden Schritt in [docs/ki-log.md](docs/ki-log.md) eintragen (Datum, Auftrag, was gemacht wurde, Platz für die eigene Prüfung).
+1. Kleine Schritte: pro Schritt ein Issue, danach `npm test` und `npm run build`. Für Probleme aus dem
+   Usability-Test gibt es den Skill [usability-issue](.claude/skills/usability-issue/SKILL.md) mit festem Ablauf.
+2. Nach jedem Schritt eine sprechende Commit-Message vorschlagen (`feat:`, `fix:`, `style:`, `test:`, `docs:`,
+   `chore:`), mit `closes #Nummer`, wenn sie ein Issue löst. Committen und pushen nur, wenn der Verfasser es sagt.
+   Grössere Änderungen gehen über einen Branch und einen Pull Request nach `main`.
+3. Nach jedem Schritt in 3 bis 5 Sätzen erklären, was gebaut wurde und welches Konzept dahintersteckt.
+4. Jeden Schritt in [docs/ki-log.md](docs/ki-log.md) eintragen (Datum, Modell, Auftrag, was gemacht wurde, was nicht geprüft ist).
 5. Keine fremden Bilder, Fonts oder Icons ohne Lizenz. Alles Verwendete steht im README-Anhang (Kap. 7).
 6. Das Referenz-Mockup aus Übung 10 liegt in `docs/mockup/`. Layout, Flows und Gestaltung richten sich
-   danach; bewusste Abweichungen werden im README (Kap. 3.4.1) begründet.
-7. Deployment: Netlify baut bei jedem Push auf `main` automatisch (Einstellungen in `netlify.toml`).
+   danach. Bewusste Abweichungen werden im README (Kap. 3.4.1) begründet.
+7. Deployment: Netlify baut bei jedem Push auf `main` automatisch (Einstellungen in `netlify.toml`). Vorher
+   laufen Tests und Build in GitHub Actions ([.github/workflows/](.github/workflows/)).
    `DB_URI` ist nur in Netlify gesetzt (Site configuration → Environment variables), nie im Repository.
+8. Nichts erfinden: Beobachtungen, Zahlen und Zitate aus dem Usability-Test bleiben, wie sie protokolliert sind.

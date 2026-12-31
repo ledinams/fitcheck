@@ -1,5 +1,5 @@
 <script>
-	// Formular für ein Teil – wird für «Teil hinzufügen» UND «Teil bearbeiten» verwendet.
+	// Formular für ein Teil, wird für «Teil hinzufügen» UND «Teil bearbeiten» verwendet.
 	// Pflichtfelder sind nur Foto, Name und Kategorie: Erfassen muss schnell gehen.
 	import { enhance } from '$app/forms';
 	import { nearestColorName } from '#lib/colors.js';
@@ -23,7 +23,7 @@
 	let saving = $state(false);
 	let clientError = $state('');
 
-	// Startwerte nur EINMAL übernehmen – danach gehört der Wert dem Formular.
+	// Startwerte nur EINMAL übernehmen, danach gehört der Wert dem Formular.
 	// svelte-ignore state_referenced_locally
 	let color = $state(values.color ?? '#888888');
 	// svelte-ignore state_referenced_locally
@@ -35,7 +35,7 @@
 	// svelte-ignore state_referenced_locally
 	let colorPicked = Boolean(values.color);
 
-	// Farbe setzen und – falls nicht selbst getippt – den passenden Namen vorschlagen.
+	// Farbe setzen und, falls nicht selbst getippt, den passenden Namen vorschlagen.
 	function applyColor(hex) {
 		color = hex;
 		if (!colorNameTyped) colorName = nearestColorName(hex);
@@ -90,11 +90,6 @@
 		<div class="col-lg-5">
 			<p class="form-label">Foto <span class="text-accent">*</span></p>
 			<ImageUpload bind:file={imageFile} bind:transparent currentUrl={currentImageUrl} oncolor={onImageColor} />
-			<p class="tip">
-				<i class="bi bi-lightbulb" aria-hidden="true"></i>
-				Tipp: Auf dem iPhone kannst du das Kleidungsstück im Foto lange drücken und freistellen – dann
-				sieht es auf der Puppe aus wie angezogen.
-			</p>
 		</div>
 
 		<div class="col-lg-7">
@@ -130,9 +125,9 @@
 				</div>
 			</fieldset>
 
-			<!-- Optionale Angaben stehen in einer grauen Karte – so sind sie klar von den Pflichtfeldern getrennt -->
+			<!-- Optionale Angaben stehen in einer grauen Karte. So sind sie klar von den Pflichtfeldern getrennt -->
 			<div class="optional fc-card">
-				<p class="fc-label mb-3">Optional – hilft dem Würfel beim Filtern</p>
+				<p class="fc-label mb-3">Optional: hilft dem Würfel beim Filtern</p>
 
 				<div class="mb-4">
 					<label for="item-color" class="form-label">Farbe</label>
@@ -161,7 +156,7 @@
 						/>
 					</div>
 					<p id="color-help" class="form-text mb-0">
-						Die Farbe wird aus dem Foto vorgeschlagen – du kannst sie anpassen.
+						Die Farbe wird aus dem Foto vorgeschlagen. Du kannst sie anpassen.
 					</p>
 				</div>
 
@@ -199,44 +194,34 @@
 					</div>
 				</fieldset>
 			</div>
+
+			{#if clientError || error}
+				<p class="fc-alert mt-4 mb-0" role="alert">
+					<i class="bi bi-exclamation-circle-fill" aria-hidden="true"></i>
+					{clientError || error}
+				</p>
+			{/if}
+
+			<!-- Der wichtigste Button steht zuerst: Die Enter-Taste löst immer den ersten Submit-Button aus -->
+			<div class="actions">
+				<SubmitButton loading={saving} class="btn-primary">
+					<i class="bi bi-check-lg" aria-hidden="true"></i>
+					{submitLabel}
+				</SubmitButton>
+				{#if allowMore}
+					<!-- name/value landen in den Formulardaten: So weiss der Server, welcher Button gedrückt wurde -->
+					<SubmitButton loading={saving} class="btn-ghost" name="then" value="more">
+						<i class="bi bi-plus-lg" aria-hidden="true"></i>
+						Speichern & nächstes Teil
+					</SubmitButton>
+				{/if}
+				<a class="btn btn-ghost" href={cancelHref}>Abbrechen</a>
+			</div>
 		</div>
-	</div>
-
-	{#if clientError || error}
-		<p class="fc-alert mt-4 mb-0" role="alert">
-			<i class="bi bi-exclamation-circle-fill" aria-hidden="true"></i>
-			{clientError || error}
-		</p>
-	{/if}
-
-	<div class="actions">
-		<a class="btn btn-ghost" href={cancelHref}>Abbrechen</a>
-		{#if allowMore}
-			<!-- name/value landen in den Formulardaten: So weiss der Server, welcher Button gedrückt wurde -->
-			<SubmitButton loading={saving} class="btn-ghost" name="then" value="more">
-				Speichern & nächstes Teil
-			</SubmitButton>
-		{/if}
-		<SubmitButton loading={saving} class="btn-primary">
-			<i class="bi bi-check-lg" aria-hidden="true"></i>
-			{submitLabel}
-		</SubmitButton>
 	</div>
 </form>
 
 <style>
-	.tip {
-		display: flex;
-		gap: 0.5rem;
-		margin: 0.75rem 0.25rem 0;
-		font-size: 0.875rem;
-		color: var(--fc-muted);
-	}
-
-	.tip .bi {
-		color: var(--fc-accent);
-	}
-
 	fieldset legend {
 		float: none; /* Bootstrap lässt legend sonst schweben */
 	}
@@ -257,18 +242,17 @@
 		padding: 0.3rem;
 	}
 
+	/* Handy: Buttons untereinander über die ganze Breite, sonst nebeneinander */
 	.actions {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: flex-end;
+		display: grid;
 		gap: 0.6rem;
 		margin-top: 1.5rem;
 	}
 
-	/* Handy: Buttons untereinander und über die ganze Breite (der wichtigste zuoberst) */
-	@media (max-width: 575.98px) {
+	@media (min-width: 576px) {
 		.actions {
-			flex-direction: column-reverse;
+			display: flex;
+			flex-wrap: wrap;
 		}
 	}
 </style>

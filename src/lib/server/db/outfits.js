@@ -9,7 +9,7 @@ import { getNicknames } from './users.js';
 
 /**
  * Ergänzt jedes Outfit um "items": pro Slot die wichtigsten Daten des Teils (oder null).
- * Die Puppe braucht z. B. die imageId – im Outfit selbst steht aber nur die ID des Teils.
+ * Die Puppe braucht z. B. die imageId, im Outfit selbst steht aber nur die ID des Teils.
  * Alle Teile werden mit EINER Abfrage geladen (statt einer Abfrage pro Slot).
  */
 export async function resolveOutfits(outfits) {
@@ -166,7 +166,7 @@ export async function createOutfit(outfit) {
 	return null;
 }
 
-/** Outfit bearbeiten – nur wenn es dem User gehört (ownerId in der Abfrage). */
+/** Outfit bearbeiten, aber nur, wenn es dem User gehört (ownerId in der Abfrage). */
 export async function updateOutfit(id, ownerId, changes) {
 	try {
 		const _id = toObjectId(id);
@@ -198,7 +198,7 @@ export async function addWornDate(id, ownerId, date) {
 	return false;
 }
 
-/** Outfit löschen – inklusive seiner Bewertungen und Battles (sonst blieben «Leichen» zurück). */
+/** Outfit löschen, inklusive seiner Bewertungen und Battles (sonst blieben «Leichen» zurück). */
 export async function deleteOutfit(id, ownerId) {
 	try {
 		const _id = toObjectId(id);

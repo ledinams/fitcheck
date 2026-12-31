@@ -1,0 +1,36 @@
+# Automatische Prüfung bei jedem Push auf main und bei jedem Pull Request.
+# So fällt ein Fehler auf, bevor Netlify die neue Version veröffentlicht.
+name: Tests und Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read # die Prüfung darf nur lesen
+
+jobs:
+  pruefung:
+    name: Tests und Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Code holen
+        uses: actions/checkout@v7
+
+      - name: Node.js einrichten
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22 # gleiche Version wie auf Netlify (netlify.toml)
+          cache: npm
+
+      - name: Pakete installieren
+        run: npm ci
+
+      - name: Unit-Tests
+        run: npm test
+
+      - name: Build
+        run: npm run build
+        env:
+          DB_URI: mongodb://localhost:27017 # Platzhalter: Der Build braucht keine Datenbank

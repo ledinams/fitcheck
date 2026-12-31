@@ -1,6 +1,6 @@
 <script>
 	// Outfit-Detail: Outfit gross auf der Puppe, Liste der Teile und die wichtigste
-	// Aktion der App – «Heute getragen».
+	// Aktion der App: «Heute getragen».
 	import { enhance } from '$app/forms';
 	import { CATEGORIES } from '#lib/constants.js';
 	import { formatDate } from '#lib/dates.js';
@@ -38,7 +38,7 @@
 </script>
 
 <svelte:head>
-	<title>{outfit.name} – FitCheck</title>
+	<title>{outfit.name} · FitCheck</title>
 </svelte:head>
 
 <div class="fc-topbar">
@@ -119,7 +119,7 @@
 			{/if}
 		</form>
 		<p class="form-text text-center mt-2 mb-0">
-			So lernt FitCheck, was du oft trägst – und was der Würfel zurückholen soll.
+			So lernt FitCheck, was du oft trägst und was der Würfel zurückholen soll.
 		</p>
 
 		<!-- Liste der Teile (verlinkt auf die Teil-Detailseite) -->
@@ -184,7 +184,7 @@
 <ConfirmDialog
 	bind:open={showDelete}
 	title="Outfit löschen?"
-	text="«{outfit.name}» wird gelöscht – inklusive Bewertungen und Battles. Deine Teile bleiben im Schrank."
+	text="«{outfit.name}» wird gelöscht, inklusive Bewertungen und Battles. Deine Teile bleiben im Schrank."
 >
 	<form
 		method="POST"

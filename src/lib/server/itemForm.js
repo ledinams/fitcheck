@@ -53,7 +53,7 @@ export async function readImage(data) {
 		return { image: null, error: 'Bitte lade ein Foto als JPG oder PNG hoch.' };
 	}
 	if (file.size > MAX_IMAGE_BYTES) {
-		return { image: null, error: 'Das Foto ist zu gross. Bitte wähle es nochmals aus – es wird dann verkleinert.' };
+		return { image: null, error: 'Das Foto ist zu gross. Bitte wähle es nochmals aus, es wird dann verkleinert.' };
 	}
 
 	return {

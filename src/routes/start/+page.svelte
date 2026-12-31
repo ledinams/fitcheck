@@ -12,7 +12,7 @@
 </script>
 
 <svelte:head>
-	<title>Willkommen – FitCheck</title>
+	<title>Willkommen · FitCheck</title>
 </svelte:head>
 
 <div class="start">
@@ -85,7 +85,7 @@
 		gap: 1.75rem;
 	}
 
-	/* Ab Tablet: zwei Spalten – links der Text, rechts die Bühne */
+	/* Ab Tablet: zwei Spalten, links der Text, rechts die Bühne */
 	@media (min-width: 768px) {
 		.start {
 			grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);

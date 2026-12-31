@@ -2,7 +2,7 @@ import { fail } from '@sveltejs/kit';
 import { timeAgoLabel } from '#lib/dates.js';
 import db from '#lib/server/db.js';
 
-// Feed: alle öffentlichen Outfits aller User – jeweils mit Durchschnittsbewertung
+// Feed: alle öffentlichen Outfits aller User, jeweils mit Durchschnittsbewertung
 // und der eigenen Bewertung des eingeloggten Users.
 export async function load({ locals }) {
 	const userId = locals.user.id;
@@ -28,7 +28,7 @@ export async function load({ locals }) {
 }
 
 export const actions = {
-	// Form Action: Outfit mit 1–5 Flammen bewerten (oder die eigene Bewertung ändern)
+	// Form Action: Outfit mit 1 bis 5 Flammen bewerten (oder die eigene Bewertung ändern)
 	rate: async ({ request, locals }) => {
 		const data = await request.formData();
 		const outfitId = data.get('outfitId')?.toString() ?? '';

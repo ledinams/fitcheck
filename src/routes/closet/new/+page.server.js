@@ -41,7 +41,7 @@ export const actions = {
 
 		// 4a. «Speichern & nächstes Teil»: auf der Seite bleiben, Toast zeigen (message)
 		if (data.get('then') === 'more') {
-			return { success: true, message: `«${values.name}» gespeichert – weiter mit dem nächsten Teil.` };
+			return { success: true, message: `«${values.name}» ist gespeichert. Weiter mit dem nächsten Teil.` };
 		}
 
 		// 4b. Normal speichern: zurück in den Schrank, Meldung als Flash-Toast

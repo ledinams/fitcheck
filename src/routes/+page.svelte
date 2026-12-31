@@ -1,6 +1,7 @@
 <script>
 	// Dashboard (Startseite): Begrüssung, grosse Karte mit «Outfit würfeln», Kennzahlen.
 	// Neue User ohne Teile sehen stattdessen ein Onboarding in 3 Schritten.
+	import ForgottenHint from '#lib/components/ForgottenHint.svelte';
 	import ItemCard from '#lib/components/ItemCard.svelte';
 	import Mannequin from '#lib/components/Mannequin.svelte';
 
@@ -12,7 +13,7 @@
 	const STEPS = [
 		{
 			title: 'Teile hochladen',
-			text: 'Fotografiere deine Kleider. Foto, Name, Kategorie – mehr braucht es nicht.'
+			text: 'Fotografiere deine Kleider. Foto, Name, Kategorie, mehr braucht es nicht. Bis zu 20 Fotos gehen auf einmal.'
 		},
 		{
 			title: 'Würfeln',
@@ -20,13 +21,13 @@
 		},
 		{
 			title: 'Heute getragen',
-			text: 'Ein Tipp genügt – so lernt FitCheck, was du oft und was du nie trägst.'
+			text: 'Ein Tipp genügt. So lernt FitCheck, was du oft und was du nie trägst.'
 		}
 	];
 </script>
 
 <svelte:head>
-	<title>FitCheck – Was ziehst du heute an?</title>
+	<title>FitCheck · Was ziehst du heute an?</title>
 </svelte:head>
 
 <!-- Begrüssung: Datum klein darüber, rechts das «+» für ein neues Teil -->
@@ -50,11 +51,12 @@
 	<div class="hero-text">
 		{#if isNew}
 			<h2 id="hero-title">Dein Schrank ist noch leer.</h2>
-			<p>Lade dein erstes Teil hoch – in drei Schritten bist du startklar.</p>
+			<p>Lade dein erstes Teil hoch. In drei Schritten bist du startklar.</p>
 			<a class="btn btn-primary btn-lg" href="/closet/new">
 				<i class="bi bi-plus-lg" aria-hidden="true"></i>
 				Erstes Teil hinzufügen
 			</a>
+			<a class="fc-action batch-link" href="/closet/new/batch">Mehrere Teile auf einmal</a>
 		{:else}
 			<h2 id="hero-title">Lass den Würfel entscheiden.</h2>
 			<p>Er bevorzugt Teile, die du lange nicht getragen hast.</p>
@@ -84,42 +86,53 @@
 	<!-- Kennzahlen in einer Zeile (jede Zahl führt zur passenden Seite) -->
 	<section aria-labelledby="stats-title">
 		<h2 id="stats-title" class="visually-hidden">Dein Schrank in Zahlen</h2>
-		<div class="numbers fc-card-outline">
-			<a href="/closet">
-				<span class="fc-number">{stats.itemCount}</span>
-				<span class="fc-label">Teile</span>
-			</a>
-			<a href="/outfits">
-				<span class="fc-number">{stats.outfitCount}</span>
-				<span class="fc-label">Outfits</span>
-			</a>
-			<!-- Vergessene Teile sind der einzige Wert in der Akzentfarbe: Hier gibt es etwas zu tun -->
-			<a href="/closet?sort=forgotten">
-				<span class="fc-number" class:text-accent={stats.forgottenCount > 0}>{stats.forgottenCount}</span>
-				<span class="fc-label">Vergessen</span>
-			</a>
-			<a href="/stats">
-				<span class="fc-number">{stats.usageRate} %</span>
-				<span class="fc-label">Nutzung</span>
+		<div class="overview fc-card-outline">
+			<div class="numbers">
+				<a href="/closet">
+					<span class="fc-number">{stats.itemCount}</span>
+					<span class="fc-label">Teile</span>
+				</a>
+				<a href="/outfits">
+					<span class="fc-number">{stats.outfitCount}</span>
+					<span class="fc-label">Outfits</span>
+				</a>
+				<!-- Vergessene Teile sind der einzige Wert in der Akzentfarbe: Hier gibt es etwas zu tun -->
+				<a href="/closet?filter=vergessen">
+					<span class="fc-number" class:text-accent={stats.forgottenCount > 0}>{stats.forgottenCount}</span>
+					<span class="fc-label">Vergessen</span>
+				</a>
+				<a href="/stats">
+					<span class="fc-number">{stats.usageRate} %</span>
+					<span class="fc-label">Nutzung</span>
+				</a>
+			</div>
+
+			<!-- Sichtbarer Weg zur Statistik (Issue #2): Auf dem Handy war sie nur im Profil-Menü versteckt.
+			     Ein sechster Punkt in der Bottom-Navigation wäre zu viel, darum steht der Link hier. -->
+			<a class="stats-link" href="/stats">
+				<i class="bi bi-bar-chart" aria-hidden="true"></i>
+				Statistik ansehen
+				<i class="bi bi-chevron-right chevron" aria-hidden="true"></i>
 			</a>
 		</div>
 	</section>
 
 	<!-- Vergessene Teile -->
 	<section class="block" aria-labelledby="forgotten-title">
-		<div class="fc-section-head">
+		<div class="fc-section-head tight">
 			<h2 id="forgotten-title">Lange nicht getragen</h2>
 			{#if data.forgotten.length > 0}
-				<a class="fc-action" href="/closet?sort=forgotten">Alle ansehen</a>
+				<a class="fc-action" href="/closet?filter=vergessen">Alle ansehen</a>
 			{/if}
 		</div>
 
 		{#if data.forgotten.length === 0}
 			<p class="fc-card all-good">
 				<i class="bi bi-check-circle-fill" aria-hidden="true"></i>
-				Stark – kein Teil hängt seit über 30 Tagen ungetragen im Schrank.
+				Stark! Kein Teil hängt seit über 30 Tagen ungetragen im Schrank.
 			</p>
 		{:else}
+			<ForgottenHint />
 			<div class="fc-grid">
 				{#each data.forgotten as item (item._id)}
 					<ItemCard {item} />
@@ -144,7 +157,7 @@
 				<span class="icon-circle" aria-hidden="true"><i class="bi bi-lightning-charge-fill"></i></span>
 				<span class="link-text">
 					<strong>Fit-Battles</strong>
-					<span>Zwei Outfits, eine Stimme – wer gewinnt?</span>
+					<span>Zwei Outfits, eine Stimme: Wer gewinnt?</span>
 				</span>
 				<i class="bi bi-chevron-right chevron" aria-hidden="true"></i>
 			</a>
@@ -194,6 +207,10 @@
 		width: 100%;
 	}
 
+	.batch-link {
+		margin: 0.35rem 0.75rem 0;
+	}
+
 	/* Ab Tablet: Puppe links, Text rechts, Button nur so breit wie nötig */
 	@media (min-width: 768px) {
 		.hero {
@@ -222,11 +239,38 @@
 		}
 	}
 
+	/* Karte mit den Kennzahlen: oben die Zahlen, unten der Link zur Statistik */
+	.overview {
+		overflow: hidden; /* der Hover-Hintergrund des Links bleibt innerhalb der Rundung */
+	}
+
 	/* Zahlenreihe: vier gleich breite Felder, getrennt durch feine Linien */
 	.numbers {
 		display: grid;
 		grid-template-columns: repeat(4, minmax(0, 1fr));
 		padding: 0.9rem 0;
+	}
+
+	.stats-link {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5rem;
+		min-height: 48px;
+		border-top: 1px solid var(--fc-border);
+		color: var(--fc-ink);
+		font-size: 0.9375rem;
+		font-weight: 600;
+		text-decoration: none;
+	}
+
+	.stats-link:hover {
+		background: var(--fc-card);
+	}
+
+	.stats-link:focus-visible {
+		outline-offset: -3px; /* sonst schneidet overflow: hidden den Fokus-Rahmen ab */
+		border-radius: 0 0 var(--fc-radius) var(--fc-radius);
 	}
 
 	.numbers a {
@@ -249,6 +293,11 @@
 
 	.numbers .fc-number {
 		font-size: clamp(1.3rem, 5.4vw, 2rem);
+	}
+
+	/* Unter «Lange nicht getragen» folgt direkt die Erklärung, darum weniger Abstand */
+	.tight {
+		margin-bottom: 0.25rem;
 	}
 
 	/* Abstand zwischen den Abschnitten */

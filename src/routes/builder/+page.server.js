@@ -2,6 +2,7 @@ import { error, fail, redirect } from '@sveltejs/kit';
 import { POSES, SLOTS, emptySlots } from '#lib/constants.js';
 import db from '#lib/server/db.js';
 import { setFlash } from '#lib/server/session.js';
+import { wearOutfit } from '#lib/server/wearOutfit.js';
 
 // Lädt alle Teile für die Karussells.
 // - /builder?outfit=[id]  lädt zusätzlich ein bestehendes Outfit (Bearbeiten)
@@ -23,7 +24,7 @@ export async function load({ locals, url }) {
 
 	const items = await db.getItems(ownerId);
 
-	// Das Start-Teil wird nur übernommen, wenn es in der eigenen Liste vorkommt –
+	// Das Start-Teil wird nur übernommen, wenn es in der eigenen Liste vorkommt,
 	// eine fremde oder erfundene ID in der URL wird einfach ignoriert.
 	const startItem = items.find((item) => item._id === url.searchParams.get('item'));
 
@@ -37,7 +38,8 @@ export async function load({ locals, url }) {
 }
 
 export const actions = {
-	// Form Action: Outfit speichern (neu anlegen oder bestehendes ändern)
+	// Form Action: Outfit speichern (neu anlegen oder bestehendes ändern).
+	// Der Button «Speichern und heute tragen» schickt zusätzlich then=wear mit.
 	save: async ({ request, locals, cookies, url }) => {
 		const ownerId = locals.user.id;
 		const data = await request.formData();
@@ -58,11 +60,11 @@ export const actions = {
 			return fail(400, { error: 'Gib deinem Outfit einen Namen.' });
 		}
 		if (itemIds.length === 0) {
-			return fail(400, { error: 'Wähle mindestens ein Teil aus – oder tippe auf «Würfeln».' });
+			return fail(400, { error: 'Wähle mindestens ein Teil aus oder tippe auf «Würfeln».' });
 		}
 
 		// Sicherheit: Jedes Teil muss dem User gehören und in den richtigen Slot passen.
-		// (Die IDs kommen aus versteckten Formularfeldern – die könnte man manipulieren.)
+		// (Die IDs kommen aus versteckten Formularfeldern, die könnte man manipulieren.)
 		const items = await db.getItemsByIds(itemIds);
 		for (const slot of SLOTS) {
 			if (!slots[slot]) continue;
@@ -94,7 +96,20 @@ export const actions = {
 		if (!id) {
 			return fail(500, { error: 'Das Outfit konnte nicht gespeichert werden. Bitte versuch es nochmals.' });
 		}
-		setFlash(cookies, url, `«${name}» ist gespeichert. Getragen? Dann tippe auf «Heute getragen».`);
+
+		// «Speichern und heute tragen»: das neue Outfit gleich für heute eintragen.
+		let worn = null;
+		if (data.get('then') === 'wear') {
+			const outfit = await db.getOutfit(id);
+			if (outfit) worn = await wearOutfit(outfit, ownerId);
+		}
+
+		// Die Meldung sagt immer dazu, ob das Outfit als getragen zählt (im Test war das unklar).
+		if (worn && !worn.error) {
+			setFlash(cookies, url, `«${name}» ist gespeichert und für heute eingetragen. ${worn.note}`.trim());
+		} else {
+			setFlash(cookies, url, `«${name}» ist gespeichert, aber noch nicht als getragen eingetragen.`);
+		}
 		redirect(303, '/outfits/' + id);
 	}
 };

@@ -1,24 +1,25 @@
 <script>
-	// Die Puppe – das Herzstück von FitCheck.
+	// Die Puppe, das Herzstück von FitCheck.
 	//
 	// Aufbau:
 	// 1. Unten liegt eine selbst gezeichnete SVG-Silhouette (schlicht, geschlechtsneutral).
 	// 2. Darüber liegen pro Slot absolut positionierte «Zonen». Die Positionen sind in
-	//    Prozent angegeben – so passt alles bei jeder Grösse (responsive).
+	//    Prozent angegeben. So passt alles bei jeder Grösse (responsive).
 	// 3. In jeder Zone liegt das Bild des Teils mit object-fit: contain.
 	//
 	// Props:
 	// - items:       { kopf: { name, imageId, transparent } | null, oberteil: ..., ... }
 	// - pose:        'standard' | 'hip' | 'walk'
-	// - interactive: true = Zonen sind klickbar, leere Slots zeigen ein «+» (im Builder)
+	// - interactive: true = Teile sind antippbar, leere Slots zeigen ein «+» (im Builder)
+	// - locked:      { hose: true, ... } = diese Slots zeigen ein Schloss («wird behalten»)
 	// - onslotclick: Funktion, die beim Klick auf einen Slot aufgerufen wird
 	// - lazy:        Bilder erst laden, wenn sie sichtbar werden (für lange Listen)
 	import { CATEGORIES } from '#lib/constants.js';
 
-	let { items = {}, pose = 'standard', interactive = false, onslotclick, lazy = false } = $props();
+	let { items = {}, pose = 'standard', interactive = false, locked = {}, onslotclick, lazy = false } = $props();
 
 	// Körperteile der Silhouette als SVG-Pfade (Koordinatensystem 200 x 400).
-	// Arme und Beine sind dicke Linien mit runden Enden – so lassen sich die Posen
+	// Arme und Beine sind dicke Linien mit runden Enden. So lassen sich die Posen
 	// mit wenigen Zahlen verändern.
 	const SHAPES = {
 		standard: {
@@ -67,13 +68,13 @@
 		}
 	};
 
-	// Wo das «+» für einen leeren Slot sitzt (Mittelpunkt in Prozent).
-	// Die Punkte liegen bewusst auseinander, damit sich die Knöpfe nicht überdecken.
-	const PLUS_SPOTS = {
+	// Wo das «+» (leerer Slot) oder das Schloss (behaltenes Teil) sitzt: Mittelpunkt in Prozent.
+	// Die Punkte liegen bewusst auseinander, damit sich die Symbole nicht überdecken.
+	const SPOTS = {
 		kopf: { x: 50, y: 7 },
 		oberteil: { x: 50, y: 32 },
 		jacke: { x: 19, y: 27 },
-		hose: { x: 50, y: 67 },
+		hose: { x: 50, y: 58 },
 		schuhe: { x: 50, y: 93.5 },
 		accessoire: { x: 85, y: 50 }
 	};
@@ -89,15 +90,30 @@
 			.join(', ')
 	);
 
-	function zoneStyle(slot) {
-		const zone = zones[slot];
-		return `left:${zone.left}%;top:${zone.top}%;width:${zone.width}%;height:${zone.height}%`;
+	// Ein normales Foto (nicht freigestellt) liegt als «Sticker» auf der Puppe. Eine Jacke als
+	// Sticker ist nach rechts verschoben (siehe CSS), darum braucht sie eigene Positionen.
+	let jacketIsSticker = $derived(Boolean(items?.jacke) && !items.jacke.transparent);
+
+	function boxStyle(box) {
+		return `left:${box.left}%;top:${box.top}%;width:${box.width}%;height:${box.height}%`;
 	}
 
-	// Position des «+» für einen leeren Slot. Bei der Pose «Hüfte» liegt das Accessoire
-	// auf der anderen Seite – das «+» wandert mit.
-	function plusStyle(slot) {
-		const spot = slot === 'accessoire' && pose === 'hip' ? { x: 14, y: 52 } : PLUS_SPOTS[slot];
+	// Antippbare Fläche eines Teils: so gross wie seine Zone. Ausnahme: Trägt die Puppe eine Jacke,
+	// gehört dem Oberteil nur der Streifen, in dem man es sieht. Aussen trifft man die Jacke.
+	function hitStyle(slot) {
+		if (slot === 'oberteil' && items?.jacke) {
+			return boxStyle({ ...zones.oberteil, left: jacketIsSticker ? 20 : 39, width: jacketIsSticker ? 25 : 22 });
+		}
+		return boxStyle(zones[slot]);
+	}
+
+	// Position von «+» und Schloss
+	function spotStyle(slot) {
+		let spot = SPOTS[slot];
+		// Bei der Pose «Hüfte» liegt das Accessoire auf der anderen Seite.
+		if (slot === 'accessoire' && pose === 'hip') spot = { x: 14, y: 52 };
+		if (jacketIsSticker && slot === 'jacke') spot = { x: 67, y: 38 };
+		if (jacketIsSticker && slot === 'oberteil') spot = { x: 32, y: 32 };
 		return `left:${spot.x}%;top:${spot.y}%`;
 	}
 </script>
@@ -130,39 +146,41 @@
 	{#each CATEGORIES as category (category.id)}
 		{@const item = items?.[category.id]}
 		{#if item}
+			<div class="zone zone-{category.id}" style={boxStyle(zones[category.id])}>
+				<!-- alt leer: Der Name steht schon im aria-label der Puppe bzw. der antippbaren Fläche -->
+				<img
+					class:sticker={!item.transparent}
+					src="/api/images/{item.imageId}"
+					alt=""
+					loading={lazy ? 'lazy' : 'eager'}
+					draggable="false"
+				/>
+			</div>
+
 			{#if interactive}
+				<!-- Durchsichtige Fläche über dem Teil: Antippen heisst «beim Würfeln behalten».
+				     aria-pressed teilt Screenreadern mit, ob das Teil gerade behalten wird. -->
 				<button
 					type="button"
-					class="zone zone-{category.id}"
-					style={zoneStyle(category.id)}
-					aria-label="{category.label}: {item.name} – zur Auswahl springen"
+					class="hit hit-{category.id}"
+					style={hitStyle(category.id)}
+					aria-pressed={Boolean(locked[category.id])}
+					aria-label="{item.name} behalten"
+					title={locked[category.id] ? `${item.name} wird behalten` : `${item.name} behalten`}
 					onclick={() => onslotclick?.(category.id)}
-				>
-					<img
-						class:sticker={!item.transparent}
-						src="/api/images/{item.imageId}"
-						alt=""
-						draggable="false"
-					/>
-				</button>
-			{:else}
-				<div class="zone zone-{category.id}" style={zoneStyle(category.id)}>
-					<!-- alt leer: Die Beschreibung steht schon im aria-label der ganzen Puppe -->
-					<img
-						class:sticker={!item.transparent}
-						src="/api/images/{item.imageId}"
-						alt=""
-						loading={lazy ? 'lazy' : 'eager'}
-						draggable="false"
-					/>
-				</div>
+				></button>
+				{#if locked[category.id]}
+					<span class="lock-badge" style={spotStyle(category.id)} aria-hidden="true">
+						<i class="bi bi-lock-fill"></i>
+					</span>
+				{/if}
 			{/if}
 		{:else if interactive}
 			<!-- Leerer Slot: gestrichelter Kreis mit «+» -->
 			<button
 				type="button"
 				class="plus"
-				style={plusStyle(category.id)}
+				style={spotStyle(category.id)}
 				aria-label="{category.label} auswählen"
 				title="{category.label} auswählen"
 				onclick={() => onslotclick?.(category.id)}
@@ -188,7 +206,7 @@
 		height: 100%;
 	}
 
-	/* Die Puppe ist bewusst blass (helles Grau) – so stehen die Kleider im Vordergrund */
+	/* Die Puppe ist bewusst blass (helles Grau). So stehen die Kleider im Vordergrund */
 	.body {
 		fill: #d9d9d5;
 		stroke: #d9d9d5;
@@ -219,11 +237,6 @@
 		padding: 0;
 		border: 0;
 		background: transparent;
-	}
-
-	button.zone {
-		cursor: pointer;
-		border-radius: 12px;
 	}
 
 	.zone img {
@@ -262,7 +275,7 @@
 		filter: none;
 	}
 
-	/* Sticker leicht gedreht und versetzt – wirkt wie eine Collage, und die Jacke
+	/* Sticker leicht gedreht und versetzt. Das wirkt wie eine Collage, und die Jacke
 	   verdeckt das Oberteil nicht komplett. */
 	.zone-kopf img.sticker {
 		transform: rotate(-4deg);
@@ -280,10 +293,50 @@
 		transform: rotate(6deg);
 	}
 
+	/* --- Antippbare Flächen im Builder --- */
+	.hit {
+		position: absolute;
+		z-index: 6;
+		padding: 0;
+		border: 0;
+		border-radius: 12px;
+		background: transparent;
+		cursor: pointer;
+	}
+
+	/* Das Oberteil liegt unter der Jacke, sein Streifen in der Mitte muss aber antippbar bleiben */
+	.hit-oberteil {
+		z-index: 7;
+	}
+
+	/* Mit der Maus: Das Teil wird leicht hinterlegt, damit man sieht, was man trifft */
+	@media (hover: hover) {
+		.hit:hover {
+			background: rgba(0, 0, 0, 0.05);
+		}
+	}
+
+	/* Schloss auf einem Teil, das beim Würfeln behalten wird (gleiche Farben wie der Knopf «Behalten») */
+	.lock-badge {
+		position: absolute;
+		z-index: 8;
+		transform: translate(-50%, -50%);
+		display: grid;
+		place-items: center;
+		width: 28px;
+		height: 28px;
+		border: 2px solid #ffffff;
+		border-radius: 50%;
+		background: var(--fc-ink);
+		color: #ffffff;
+		font-size: 0.8125rem;
+		pointer-events: none;
+	}
+
 	/* --- «+» für leere Slots --- */
 	.plus {
 		position: absolute;
-		z-index: 6;
+		z-index: 8;
 		transform: translate(-50%, -50%);
 		display: grid;
 		place-items: center;

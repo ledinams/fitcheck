@@ -6,9 +6,11 @@
 	// Datei geben wir über bind:file an das Formular zurück.
 	import { compressImage } from '#lib/imageTools.js';
 	import { rgbToHex } from '#lib/colors.js';
+	import FileButton from '#lib/components/FileButton.svelte';
+	import PhotoTip from '#lib/components/PhotoTip.svelte';
 
 	let {
-		file = $bindable(null), // verkleinertes Bild (Blob) – wird vom Formular mitgeschickt
+		file = $bindable(null), // verkleinertes Bild (Blob), wird vom Formular mitgeschickt
 		transparent = $bindable(false), // true = freigestelltes Bild (PNG)
 		currentUrl = '', // beim Bearbeiten: Adresse des bisherigen Fotos
 		oncolor // Rückmeldung: erkannte Farbe des Teils als Hex-Code
@@ -40,19 +42,14 @@
 
 			const kiloBytes = Math.max(1, Math.round(result.blob.size / 1024));
 			info = result.transparent
-				? `Freigestelltes Bild erkannt – bleibt transparent (${kiloBytes} KB).`
-				: `Foto verkleinert auf ${kiloBytes} KB.`;
+				? `Freigestellt erkannt: Auf der Puppe sieht es aus wie angezogen (${kiloBytes} KB).`
+				: `Foto mit Hintergrund: Auf der Puppe erscheint es als Sticker (${kiloBytes} KB).`;
 
 			oncolor?.(rgbToHex(...result.color));
 		} catch {
 			error = 'Dieses Bild konnte nicht gelesen werden. Versuch es mit einem anderen Foto.';
 		}
 		processing = false;
-	}
-
-	function onInputChange(event) {
-		handleFile(event.currentTarget.files[0]);
-		event.currentTarget.value = ''; // damit dasselbe Foto nochmals gewählt werden kann
 	}
 
 	function onDrop(event) {
@@ -76,37 +73,30 @@
 	ondragleave={() => (dragging = false)}
 	ondrop={onDrop}
 >
-	<div class="preview fc-image-bg">
-		{#if processing}
+	{#if processing}
+		<div class="preview fc-image-bg">
 			<div class="state" role="status">
 				<span class="spinner-border" aria-hidden="true"></span>
 				<span>Bild wird verkleinert …</span>
 			</div>
-		{:else if previewUrl || currentUrl}
+		</div>
+	{:else if previewUrl || currentUrl}
+		<div class="preview fc-image-bg">
 			<img src={previewUrl || currentUrl} alt="Vorschau deines Fotos" />
-		{:else}
-			<div class="state">
-				<i class="bi bi-image" aria-hidden="true"></i>
-				<span class="d-none d-lg-inline">Foto hierher ziehen oder unten auswählen</span>
-				<span class="d-lg-none">Noch kein Foto</span>
-			</div>
-		{/if}
-	</div>
+		</div>
+	{:else}
+		<!-- Noch kein Foto: Statt einer leeren Fläche steht hier der Tipp zum Fotografieren -->
+		<div class="empty-preview fc-image-bg">
+			<PhotoTip />
+			<p class="drop-hint">Foto hierher ziehen oder unten auswählen</p>
+		</div>
+	{/if}
 
 	<div class="buttons">
-		<!-- capture="environment" öffnet auf dem Handy direkt die Rück-Kamera.
-		     Der Knopf ist nur auf Touch-Geräten sichtbar (siehe CSS). -->
-		<label class="btn btn-ghost camera">
-			<i class="bi bi-camera" aria-hidden="true"></i>
-			Foto aufnehmen
-			<input type="file" accept="image/*" capture="environment" onchange={onInputChange} />
-		</label>
-
-		<label class="btn btn-ghost">
-			<i class="bi bi-images" aria-hidden="true"></i>
+		<FileButton icon="bi-camera" camera onfiles={([file]) => handleFile(file)}>Foto aufnehmen</FileButton>
+		<FileButton icon="bi-images" onfiles={([file]) => handleFile(file)}>
 			{previewUrl || currentUrl ? 'Anderes Foto wählen' : 'Foto auswählen'}
-			<input type="file" accept="image/*" onchange={onInputChange} />
-		</label>
+		</FileButton>
 	</div>
 
 	{#if info && !error}
@@ -173,9 +163,32 @@
 		font-size: 0.9375rem;
 	}
 
-	.state .bi {
-		font-size: 2.2rem;
-		color: var(--fc-faint);
+	/* Fläche ohne Foto: so hoch wie ihr Text, damit die Knöpfe auf dem Handy sichtbar bleiben */
+	.empty-preview {
+		display: grid;
+		gap: 1.25rem;
+		place-content: center;
+		padding: 1rem;
+		border-radius: var(--fc-radius-sm);
+	}
+
+	/* Hineinziehen geht nur mit der Maus, darum steht der Satz nur auf Geräten mit Maus */
+	.drop-hint {
+		display: none;
+		margin: 0;
+		font-size: 0.875rem;
+		color: var(--fc-muted);
+		text-align: center;
+	}
+
+	@media (pointer: fine) {
+		.empty-preview {
+			min-height: 250px;
+		}
+
+		.drop-hint {
+			display: block;
+		}
 	}
 
 	.buttons {
@@ -184,34 +197,9 @@
 		gap: 0.5rem;
 	}
 
-	.buttons .btn {
+	/* :global, weil die Knöpfe in der Komponente FileButton stecken */
+	.buttons :global(.btn) {
 		flex: 1 1 180px;
-		cursor: pointer;
-	}
-
-	/* Das echte Datei-Feld ist unsichtbar; geklickt wird das <label> darum herum. */
-	.buttons input {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		opacity: 0;
-		pointer-events: none;
-	}
-
-	.buttons .btn:has(input:focus-visible) {
-		outline: 2px solid var(--fc-ink);
-		outline-offset: 2px;
-	}
-
-	/* «Foto aufnehmen» nur auf Geräten mit Touch-Bedienung zeigen */
-	.camera {
-		display: none;
-	}
-
-	@media (pointer: coarse) {
-		.camera {
-			display: inline-flex;
-		}
 	}
 
 	.info {

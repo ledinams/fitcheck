@@ -23,7 +23,7 @@
 </script>
 
 <svelte:head>
-	<title>{item.name} – FitCheck</title>
+	<title>{item.name} · FitCheck</title>
 </svelte:head>
 
 <div class="fc-topbar">
@@ -71,7 +71,7 @@
 	</div>
 
 	<div class="body">
-		<!-- Kennzahlen. Im HTML steht zuerst die Bezeichnung (dt), dann der Wert (dd) –
+		<!-- Kennzahlen. Im HTML steht zuerst die Bezeichnung (dt), dann der Wert (dd).
 		     das CSS dreht die Reihenfolge um, damit die Zahl oben steht. -->
 		<dl class="facts">
 			<div>

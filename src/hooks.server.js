@@ -11,10 +11,12 @@ export async function handle({ event, resolve }) {
 	const path = event.url.pathname;
 	event.locals.user = null;
 
-	// Bilder (/api/...) brauchen keinen User – das spart eine DB-Abfrage pro Bild.
+	// Bilder (/api/...) brauchen keinen User. Das spart eine DB-Abfrage pro Bild.
 	if (path.startsWith('/api/')) {
 		return resolve(event);
 	}
+
+	await db.keepDemoDataFresh(); // höchstens einmal pro Stunde eine kurze Abfrage
 
 	const userId = event.cookies.get(USER_COOKIE);
 	if (userId) {

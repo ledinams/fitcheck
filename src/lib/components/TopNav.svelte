@@ -47,7 +47,7 @@
 
 <header class="fc-header">
 	<div class="fc-wrap bar">
-		<a class="brand" href="/" aria-label="FitCheck – zur Startseite">
+		<a class="brand" href="/" aria-label="FitCheck, zur Startseite">
 			<img src={logo} alt="" width="28" height="28" />
 			<span>FitCheck</span>
 		</a>
@@ -70,11 +70,11 @@
 				class="user-button"
 				aria-expanded={menuOpen}
 				aria-controls="user-menu"
-				aria-label="Profil-Menü von {user.nickname}"
 				onclick={() => (menuOpen = !menuOpen)}
 			>
 				<span class="fc-avatar" aria-hidden="true">{user.nickname.charAt(0).toUpperCase()}</span>
-				<!-- Name und Pfeil nur auf dem Desktop – auf dem Handy reicht der Kreis -->
+				<span class="visually-hidden">Profil-Menü</span>
+				<!-- Name und Pfeil nur auf dem Desktop, auf dem Handy reicht der Kreis -->
 				<span class="name d-none d-lg-inline">{user.nickname}</span>
 				<i class="bi bi-chevron-down d-none d-lg-inline" aria-hidden="true"></i>
 			</button>

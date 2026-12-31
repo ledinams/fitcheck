@@ -1,4 +1,4 @@
-// Auswertungen für die Statistik-Seite – reine Funktionen (wie outfitLogic.js):
+// Auswertungen für die Statistik-Seite: reine Funktionen (wie outfitLogic.js):
 // Teile hinein, Zahlen heraus. Keine Datenbank, kein Browser.
 import { CATEGORIES, FORGOTTEN_DAYS } from './constants.js';
 import { daysSince } from './dates.js';
@@ -15,8 +15,8 @@ export function topWorn(items, limit = 5) {
 }
 
 /**
- * «Schrankhüter»: Teile, die seit über 30 Tagen nicht getragen wurden (oder noch nie
- * und seit über 30 Tagen im Schrank hängen). Jedes Teil bekommt "idleDays" = Tage ohne Tragen.
+ * Vergessene Teile («Schrankhüter»): seit über 30 Tagen nicht getragen (oder noch nie und
+ * seit über 30 Tagen im Schrank). Jedes Teil bekommt "idleDays" = Tage ohne Tragen.
  * Sortiert nach der längsten Pause.
  */
 export function shelfWarmers(items, now = new Date()) {

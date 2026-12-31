@@ -7,7 +7,7 @@
 </script>
 
 <svelte:head>
-	<title>Deine Outfits – FitCheck</title>
+	<title>Deine Outfits · FitCheck</title>
 </svelte:head>
 
 <div class="fc-section-head head">
@@ -29,11 +29,13 @@
 	<EmptyState
 		icon="dice"
 		title="Noch kein Outfit gespeichert"
-		text="Würfle dir ein Outfit aus deinem Schrank und speichere es – dann findest du es hier wieder."
+		text="Würfle dir ein Outfit aus deinem Schrank und speichere es. Dann findest du es hier wieder."
 		href="/builder?shuffle=1"
 		cta="Outfit würfeln"
 	/>
 {:else}
+	<!-- Unsichtbarer Zwischentitel für Screenreader (nach h1 muss h2 kommen) -->
+	<h2 class="visually-hidden">Gespeicherte Outfits</h2>
 	<div class="fc-grid">
 		{#each data.outfits as outfit (outfit._id)}
 			<OutfitCard {outfit} />

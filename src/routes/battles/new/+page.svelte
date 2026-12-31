@@ -18,7 +18,7 @@
 </script>
 
 <svelte:head>
-	<title>Battle starten – FitCheck</title>
+	<title>Battle starten · FitCheck</title>
 </svelte:head>
 
 <div class="fc-topbar">

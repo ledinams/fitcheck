@@ -1,6 +1,6 @@
 // Bild-Verarbeitung im BROWSER (vor dem Upload).
 //
-// Warum im Browser? Handy-Fotos sind oft 3–8 MB gross. Wir verkleinern sie mit
+// Warum im Browser? Handy-Fotos sind oft 3 bis 8 MB gross. Wir verkleinern sie mit
 // einem <canvas>, bevor sie zum Server gehen. Das spart Datenvolumen, Speicher in
 // der Datenbank und hält die Requests klein (Netlify-Functions haben Grössenlimits).
 //
@@ -40,7 +40,7 @@ function canvasToBlob(canvas, type, quality) {
  * Untersucht das Bild Pixel für Pixel.
  * Jeder Pixel besteht aus 4 Zahlen: Rot, Grün, Blau, Alpha (Alpha 0 = durchsichtig).
  * @returns {{ transparent: boolean, box: object, color: number[] }}
- *          box = Rechteck um alle sichtbaren Pixel (Anteile 0–1), color = Durchschnittsfarbe
+ *          box = Rechteck um alle sichtbaren Pixel (Anteile von 0 bis 1), color = Durchschnittsfarbe
  */
 function analyseImage(image) {
 	const scale = Math.min(1, ANALYSIS_SIDE / Math.max(image.naturalWidth, image.naturalHeight));
@@ -143,7 +143,7 @@ export async function compressImage(file) {
 		canvas.height = Math.max(1, Math.round(crop.height * scale));
 		const context = canvas.getContext('2d');
 		if (!transparent) {
-			// JPEG kennt keine Transparenz – weisser Hintergrund statt Schwarz
+			// JPEG kennt keine Transparenz, darum ein weisser Hintergrund (sonst wäre er schwarz)
 			context.fillStyle = '#ffffff';
 			context.fillRect(0, 0, canvas.width, canvas.height);
 		}

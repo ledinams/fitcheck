@@ -3,7 +3,7 @@ import { isForgotten, usageRate } from '#lib/outfitLogic.js';
 import db from '#lib/server/db.js';
 
 // Dashboard: Kennzahlen zum eigenen Schrank berechnen.
-// Die Zahlen werden auf dem Server ausgerechnet – der Browser bekommt nur das Ergebnis.
+// Die Zahlen werden auf dem Server ausgerechnet, der Browser bekommt nur das Ergebnis.
 export async function load({ locals }) {
 	const ownerId = locals.user.id;
 	const items = await db.getItems(ownerId);

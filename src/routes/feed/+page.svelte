@@ -15,7 +15,7 @@
 		{ value: 'top', label: 'Top bewertet' }
 	];
 
-	// Sortiert wird im Browser – die Daten sind schon da.
+	// Sortiert wird im Browser, die Daten sind schon da.
 	let outfits = $derived.by(() => {
 		const list = [...data.feed]; // Kopie, damit die Original-Reihenfolge (neu) erhalten bleibt
 		if (sort === 'top') {
@@ -27,7 +27,7 @@
 </script>
 
 <svelte:head>
-	<title>Feed – FitCheck</title>
+	<title>Feed · FitCheck</title>
 </svelte:head>
 
 <h1 class="mb-3">Community</h1>
@@ -53,6 +53,8 @@
 		<FilterChips options={SORT_OPTIONS} bind:value={sort} label="Feed sortieren" />
 	</div>
 
+	<!-- Unsichtbarer Zwischentitel für Screenreader (nach h1 muss h2 kommen) -->
+	<h2 class="visually-hidden">Geteilte Outfits</h2>
 	<div class="feed">
 		{#each outfits as outfit (outfit._id)}
 			<article class="post">
@@ -82,9 +84,9 @@
 						</p>
 
 						{#if outfit.isMine}
-							<p class="mine">Dein Outfit – bewerten können nur andere.</p>
+							<p class="mine">Dein Outfit. Bewerten können nur andere.</p>
 						{:else}
-							<RatingFlames outfitId={outfit._id} mine={outfit.rating.mine} />
+							<RatingFlames outfitId={outfit._id} name={outfit.name} mine={outfit.rating.mine} />
 						{/if}
 					</div>
 				</OutfitCard>

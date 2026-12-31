@@ -24,7 +24,7 @@ export async function load({ params, locals }) {
 export const actions = {
 	// Teil löschen (nach Bestätigung im Dialog)
 	delete: async ({ params, locals, cookies, url }) => {
-		// Besitzer-Prüfung auf dem Server – unabhängig davon, was der Browser schickt
+		// Besitzer-Prüfung auf dem Server, unabhängig davon, was der Browser schickt
 		const item = await loadOwnItem(params.id, locals.user);
 
 		const deleted = await db.deleteItem(item._id, locals.user.id);

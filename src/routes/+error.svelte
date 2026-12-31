@@ -5,7 +5,7 @@
 </script>
 
 <svelte:head>
-	<title>Fehler {page.status} – FitCheck</title>
+	<title>Fehler {page.status} · FitCheck</title>
 </svelte:head>
 
 <div class="error-page">
@@ -31,11 +31,12 @@
 		padding: 3rem 0;
 	}
 
-	/* Die Fehlernummer steht riesig und hellgrau im Hintergrund – der Titel darunter ist die Aussage */
+	/* Die Fehlernummer steht riesig und grau da, der Titel darunter ist die Aussage.
+	   Dieses Grau hat auf Weiss einen Kontrast von 3.3 : 1 (nötig für grosse Schrift: 3 : 1). */
 	.code {
 		margin: 0 0 0.5rem;
 		font-size: clamp(5rem, 26vw, 10rem);
-		color: var(--fc-faint);
+		color: #8e8e93;
 	}
 
 	.lead {

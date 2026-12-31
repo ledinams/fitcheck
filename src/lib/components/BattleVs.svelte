@@ -45,14 +45,14 @@
 		{#if winnerOutfit}
 			«{winnerOutfit.name}» gewinnt mit {Math.max(battle.percentA, battle.percentB)} %.
 		{:else}
-			Unentschieden – beide Outfits haben gleich viele Stimmen.
+			Unentschieden: Beide Outfits haben gleich viele Stimmen.
 		{/if}
 	{:else if battle.canVote}
 		Tippe auf deinen Favoriten.
 	{:else if battle.myVote}
 		Deine Stimme ist gezählt.
 	{:else}
-		Du bist selbst dabei – abstimmen dürfen nur andere.
+		Du bist selbst dabei. Abstimmen dürfen nur andere.
 	{/if}
 </p>
 
@@ -108,7 +108,7 @@
 						value={side.key}
 						class="btn btn-primary vote"
 						disabled={voting}
-						aria-label="Stimme für «{side.outfit.name}» geben"
+						aria-label="Stimme geben für «{side.outfit.name}»"
 					>
 						{#if voting}
 							<span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
@@ -165,8 +165,13 @@
 	}
 
 	/* Verlierer: blasser */
-	.side.lost {
+	.side.lost .tile {
 		opacity: 0.5;
+	}
+
+	/* Der Text wird nur grau, nicht durchsichtig: So bleibt er gut lesbar (Kontrast 5 : 1) */
+	.side.lost .name {
+		color: var(--fc-muted);
 	}
 
 	.tile {

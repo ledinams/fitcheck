@@ -1,8 +1,9 @@
 <script>
-	// Statistik: Was trage ich wirklich – und was hängt nur im Schrank?
+	// Statistik: Was trage ich wirklich, und was hängt nur im Schrank?
 	import { wornLabel } from '#lib/dates.js';
 	import BarList from '#lib/components/BarList.svelte';
 	import EmptyState from '#lib/components/EmptyState.svelte';
+	import ForgottenHint from '#lib/components/ForgottenHint.svelte';
 	import GhostIcon from '#lib/components/GhostIcon.svelte';
 	import UsageChart from '#lib/components/UsageChart.svelte';
 
@@ -33,7 +34,7 @@
 </script>
 
 <svelte:head>
-	<title>Statistik – FitCheck</title>
+	<title>Statistik · FitCheck</title>
 </svelte:head>
 
 <h1 class="mb-4">Statistik</h1>
@@ -68,10 +69,10 @@
 	</section>
 
 	<!-- Drei weitere Kennzahlen in einer Zeile. Im HTML steht zuerst die Bezeichnung (dt), dann
-	     der Wert (dd) – das CSS dreht die Reihenfolge um, damit die Zahl oben steht. -->
+	     der Wert (dd), das CSS dreht die Reihenfolge um, damit die Zahl oben steht. -->
 	<dl class="facts fc-card-outline">
 		<div>
-			<dt class="fc-label">Schrankhüter</dt>
+			<dt class="fc-label">Vergessen</dt>
 			<dd class="fc-number" class:text-accent={data.warmerCount > 0}>{data.warmerCount}</dd>
 		</div>
 		<div>
@@ -103,18 +104,17 @@
 			<BarList rows={categoryRows} label="Anzahl Teile pro Kategorie" />
 		</section>
 
-		<!-- Schrankhüter -->
+		<!-- Vergessene Teile. Hier stand vorher «Schrankhüter», das verstand TP2 nicht (Issue #4).
+		     Jetzt heisst dieselbe Sache überall gleich: «vergessen». -->
 		<section class="wide" aria-labelledby="warmers-title">
-			<h2 id="warmers-title">Schrankhüter</h2>
+			<h2 id="warmers-title">Vergessene Teile</h2>
 
 			{#if data.warmers.length === 0}
 				<p class="text-secondary mb-0">
 					Kein Teil hängt seit über 30 Tagen ungetragen im Schrank. Stark!
 				</p>
 			{:else}
-				<p class="lead-text">
-					Diese Teile hast du am längsten nicht getragen. Der Würfel bevorzugt sie automatisch.
-				</p>
+				<ForgottenHint />
 				<ul class="warmers">
 					{#each data.warmers as item (item._id)}
 						<li>
@@ -132,14 +132,14 @@
 						</li>
 					{/each}
 				</ul>
-				<!-- Unter der Liste: zuerst der Button, daneben (Handy: darunter) der Link zu allen Schrankhütern -->
+				<!-- Unter der Liste: zuerst der Button, daneben (Handy: darunter) der Link zu allen vergessenen Teilen -->
 				<div class="after-list">
 					<a class="btn btn-primary btn-lg" href="/builder?shuffle=1">
 						<i class="bi bi-dice-5" aria-hidden="true"></i>
 						Vergessene Teile zurückholen
 					</a>
 					{#if data.warmerCount > data.warmers.length}
-						<a class="fc-action" href="/closet?sort=forgotten">Alle {data.warmerCount} Schrankhüter ansehen</a>
+						<a class="fc-action" href="/closet?filter=vergessen">Alle {data.warmerCount} vergessenen Teile ansehen</a>
 					{/if}
 				</div>
 			{/if}
@@ -149,7 +149,7 @@
 		<section class="wide" aria-labelledby="history-title">
 			<h2 id="history-title">Verlauf</h2>
 			<p class="lead-text">
-				Anteil deiner Teile, die du in den jeweils letzten 30 Tagen getragen hast – ein Messpunkt pro Woche.
+				Anteil deiner Teile, die du in den jeweils letzten 30 Tagen getragen hast. Ein Messpunkt pro Woche.
 			</p>
 			{#if data.history.length < 2}
 				<p class="text-secondary mb-0">
@@ -257,7 +257,7 @@
 
 	.warmers {
 		display: grid;
-		/* minmax(0, 1fr): Die Spalte wird nie breiter als der Bildschirm – lange Namen werden gekürzt */
+		/* minmax(0, 1fr): Die Spalte wird nie breiter als der Bildschirm, lange Namen werden gekürzt */
 		grid-template-columns: minmax(0, 1fr);
 		list-style: none;
 		margin: 0;

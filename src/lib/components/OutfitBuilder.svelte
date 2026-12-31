@@ -1,12 +1,13 @@
 <script>
 	// Outfit-Builder: Puppe + Würfel (Slot-Machine) + Karussells + Speichern.
-	// Die eigentliche Zufalls-Logik steckt in outfitLogic.js (reine Funktionen) –
+	// Die eigentliche Zufalls-Logik steckt in outfitLogic.js (reine Funktionen),
 	// hier geht es nur um die Bedienung und die Animation.
 	import { onMount } from 'svelte';
 	import { enhance } from '$app/forms';
 	import { CATEGORIES, OCCASIONS, POSES, SEASONS, SLOTS, emptySlots } from '#lib/constants.js';
 	import { groupBySlot, matchesFilter, shuffleOutfit } from '#lib/outfitLogic.js';
 	import { showToast } from '#lib/toast.svelte.js';
+	import GhostIcon from '#lib/components/GhostIcon.svelte';
 	import Mannequin from '#lib/components/Mannequin.svelte';
 	import SlotCarousel from '#lib/components/SlotCarousel.svelte';
 	import SubmitButton from '#lib/components/SubmitButton.svelte';
@@ -29,7 +30,7 @@
 	const startSlots = { ...emptySlots(), ...(outfit?.slots ?? {}) };
 	const startLocked = { kopf: false, oberteil: false, jacke: false, hose: false, schuhe: false, accessoire: false };
 
-	// Start mit einem bestimmten Teil: Es wird gesetzt und sein Slot gesperrt –
+	// Start mit einem bestimmten Teil: Es wird gesetzt und sein Slot gesperrt,
 	// der Würfel ergänzt dann nur noch den Rest des Outfits.
 	// svelte-ignore state_referenced_locally
 	const startItem = items.find((item) => item._id === startItemId);
@@ -40,14 +41,14 @@
 
 	// --- State (alles, was sich durch Bedienung ändert) ---
 	let selected = $state(startSlots); // Auswahl pro Slot (Item-ID)
-	let locked = $state(startLocked); // Schloss pro Slot
+	let locked = $state(startLocked); // «Behalten» pro Slot
 	// svelte-ignore state_referenced_locally
 	let pose = $state(outfit?.pose ?? 'standard');
 	let occasion = $state(''); // Filter Anlass ('' = alle)
 	let season = $state(''); // Filter Saison
-	let weighted = $state(true); // «Vergessene Teile zurückholen» – standardmässig AN
+	let weighted = $state(true); // «Vergessene Teile zurückholen», standardmässig AN
 	let spinning = $state(false);
-	let saving = $state(false);
+	let saving = $state(''); // welcher Speichern-Button läuft gerade? ('save' | 'wear' | '')
 	// Selbst getippter Name. null = es gilt der automatische Vorschlag.
 	// svelte-ignore state_referenced_locally
 	let customName = $state(outfit?.name ?? null);
@@ -66,7 +67,17 @@
 	});
 
 	let selectedCount = $derived(SLOTS.filter((slot) => selectedItems[slot]).length);
-	let lockedCount = $derived(SLOTS.filter((slot) => locked[slot]).length);
+
+	// Namen der Teile, die beim Würfeln behalten werden (für den Hinweis unter dem Würfel-Button).
+	// Auch ein leerer Slot lässt sich festhalten, z. B. «Kopf (leer)» = nie eine Mütze würfeln.
+	let keptNames = $derived(
+		CATEGORIES.filter((category) => locked[category.id]).map(
+			(category) => selectedItems[category.id]?.name ?? `${category.label} (leer)`
+		)
+	);
+
+	// Speichern geht nur mit mindestens einem Teil und nicht während der Animation
+	let saveDisabled = $derived(saving !== '' || selectedCount === 0 || spinning);
 
 	// Beschriftung des Würfel-Buttons
 	let rollLabel = $derived.by(() => {
@@ -82,7 +93,7 @@
 	// Ziel der Speichern-Action. Beim Bearbeiten bleibt die Outfit-ID in der URL.
 	let saveAction = $derived(outfit ? `?/save&outfit=${outfit._id}` : '?/save');
 
-	/** Würfelt ein Outfit – mit kurzer Slot-Machine-Animation. */
+	/** Würfelt ein Outfit, mit kurzer Slot-Machine-Animation. */
 	function shuffle() {
 		if (spinning) return;
 
@@ -121,11 +132,21 @@
 		}, SPIN_MS);
 	}
 
-	// Klick auf einen Slot der Puppe: zum passenden Karussell springen.
+	// Antippen auf der Puppe: Ein Teil wird behalten oder wieder freigegeben (so haben es die
+	// Testpersonen erwartet, Issue #1). Bei einem leeren Slot geht es zum passenden Karussell.
+	function onSlotClick(slot) {
+		if (spinning) return;
+		if (selectedItems[slot]) {
+			locked[slot] = !locked[slot];
+		} else {
+			jumpToSlot(slot);
+		}
+	}
+
 	function jumpToSlot(slot) {
 		const section = document.getElementById('slot-' + slot);
 		section?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-		// Fokus auf das gewählte (oder erste) Teil – hilft bei Tastatur-Bedienung
+		// Fokus auf das gewählte (oder erste) Teil, das hilft bei Tastatur-Bedienung
 		section?.querySelector('.pick.selected, .pick')?.focus({ preventScroll: true });
 	}
 
@@ -142,11 +163,11 @@
 	<div class="stage-col">
 		<div class="stage fc-card">
 			<div class="doll" class:spinning>
-				<Mannequin items={selectedItems} {pose} interactive onslotclick={jumpToSlot} />
+				<Mannequin items={selectedItems} {pose} {locked} interactive onslotclick={onSlotClick} />
 			</div>
 		</div>
 
-		<!-- Würfel-Button: schwarz, solange noch nichts gewählt ist. Danach wird «Outfit speichern»
+		<!-- Würfel-Button: schwarz, solange noch nichts gewählt ist. Danach wird das Speichern
 		     zur Hauptaktion und der Würfel-Button tritt in Grau zurück. -->
 		<button
 			type="button"
@@ -159,13 +180,15 @@
 			<i class="bi bi-dice-5 dice" class:rolling={spinning} aria-hidden="true"></i>
 			{rollLabel}
 		</button>
+		<!-- aria-live: Screenreader lesen vor, sobald sich ändert, was behalten wird -->
 		<p class="hint" aria-live="polite">
-			{#if lockedCount > 0}
+			{#if keptNames.length > 0}
 				<i class="bi bi-lock-fill" aria-hidden="true"></i>
-				{lockedCount}
-				{lockedCount === 1 ? 'Slot bleibt' : 'Slots bleiben'} beim Würfeln gleich.
+				Du behältst: {keptNames.join(', ')}
+			{:else if selectedCount > 0}
+				Tippe ein Teil auf der Puppe an, um es beim nächsten Wurf zu behalten.
 			{:else}
-				Tipp: Sperre ein Teil mit dem Schloss, dann bleibt es beim Würfeln.
+				Der Würfel stellt dir ein Outfit aus deinen Teilen zusammen.
 			{/if}
 		</p>
 
@@ -214,6 +237,7 @@
 			<!-- Zeile wie in den iOS-Einstellungen: links der Text, rechts der Schalter -->
 			<div class="weighted">
 				<label for="weighted">
+					<span class="ghost"><GhostIcon /></span>
 					Vergessene Teile zurückholen
 					<span id="weighted-help" class="help">
 						{weighted ? 'Lange nicht Getragenes kommt öfter.' : 'Alle Teile gleich wahrscheinlich.'}
@@ -237,11 +261,11 @@
 			method="POST"
 			action={saveAction}
 			class="save"
-			use:enhance={() => {
-				saving = true;
+			use:enhance={({ submitter }) => {
+				saving = submitter?.value === 'wear' ? 'wear' : 'save';
 				return async ({ update }) => {
 					await update({ reset: false });
-					saving = false;
+					saving = '';
 				};
 			}}
 		>
@@ -270,20 +294,32 @@
 				</p>
 			{/if}
 
+			<!-- Zwei klar benannte Wege (Issue #3): Im Test war unklar, ob «Speichern» schon als getragen
+			     zählt. name/value landen in den Formulardaten, so weiss der Server, was gewünscht ist.
+			     «Nur speichern» steht im HTML zuerst, damit die Enter-Taste nichts als getragen einträgt. -->
 			<div class="save-actions">
 				{#if outfit}
 					<a class="btn btn-ghost btn-lg" href="/outfits/{outfit._id}">Abbrechen</a>
+					<SubmitButton loading={saving === 'save'} class="btn-primary btn-lg grow" disabled={saveDisabled}>
+						Änderungen speichern
+					</SubmitButton>
+				{:else}
+					<SubmitButton loading={saving === 'save'} class="btn-ghost btn-lg" disabled={saveDisabled}>
+						Nur speichern
+					</SubmitButton>
+					<SubmitButton
+						loading={saving === 'wear'}
+						class="btn-primary btn-lg grow"
+						disabled={saveDisabled}
+						name="then"
+						value="wear"
+					>
+						Speichern und heute tragen
+					</SubmitButton>
 				{/if}
-				<SubmitButton
-					loading={saving}
-					class="btn-primary btn-lg flex-grow-1"
-					disabled={saving || selectedCount === 0 || spinning}
-				>
-					{outfit ? 'Änderungen speichern' : 'Outfit speichern'}
-				</SubmitButton>
 			</div>
 			{#if selectedCount === 0}
-				<p class="form-text mb-0 mt-2">Wähle mindestens ein Teil aus – oder tippe auf «Würfeln».</p>
+				<p class="form-text mb-0 mt-2">Wähle mindestens ein Teil aus oder tippe auf «Würfeln».</p>
 			{/if}
 		</form>
 	</div>
@@ -318,7 +354,7 @@
 		}
 	}
 
-	/* Die linke Spalte bleibt beim Scrollen stehen – aber nur, wenn der Bildschirm hoch genug
+	/* Die linke Spalte bleibt beim Scrollen stehen, aber nur, wenn der Bildschirm hoch genug
 	   ist. Auf niedrigen Bildschirmen wäre der Speichern-Button sonst nicht erreichbar. */
 	@media (min-width: 992px) and (min-height: 800px) {
 		.stage-col {
@@ -406,6 +442,12 @@
 		font-size: 0.875rem;
 	}
 
+	@media (min-width: 992px) {
+		.controls .fc-segment {
+			font-size: 0.8125rem;
+		}
+	}
+
 	/* Handy: Anlass und Saison nebeneinander. Desktop: untereinander (die Spalte ist schmal). */
 	.filters {
 		display: grid;
@@ -434,6 +476,13 @@
 		cursor: pointer;
 	}
 
+	/* Dasselbe Gespenst wie auf den Teilen: So wird klar, welche Teile gemeint sind */
+	.ghost {
+		display: inline-flex;
+		vertical-align: -0.12em;
+		color: var(--fc-accent);
+	}
+
 	.help {
 		display: block;
 		margin-top: 0.15rem;
@@ -442,7 +491,7 @@
 		color: var(--fc-muted);
 	}
 
-	/* Bootstrap rückt den Schalter normalerweise nach links ein – hier steht er frei rechts */
+	/* Bootstrap rückt den Schalter normalerweise nach links ein, hier steht er frei rechts */
 	.weighted .form-switch {
 		padding: 0;
 		flex-shrink: 0;
@@ -477,7 +526,7 @@
 	.hint {
 		grid-area: hint;
 		margin: 0.6rem 0 1.25rem;
-		font-size: 0.8125rem;
+		font-size: 0.875rem;
 		color: var(--fc-muted);
 		text-align: center;
 	}
@@ -487,7 +536,7 @@
 		margin-top: 1.5rem;
 	}
 
-	/* Auf dem Desktop stehen die Einstellungen schon oben neben der Puppe –
+	/* Auf dem Desktop stehen die Einstellungen schon oben neben der Puppe,
 	   darum braucht das Speichern-Formular dort keinen Abstand nach oben. */
 	@media (min-width: 992px) {
 		.save {
@@ -495,15 +544,33 @@
 		}
 	}
 
+	/* Handy: untereinander, die Hauptaktion zuoberst (darum "reverse"). */
 	.save-actions {
 		display: flex;
+		flex-direction: column-reverse;
 		gap: 0.5rem;
 		margin-top: 0.75rem;
 	}
 
+	/* Ab Tablet: nebeneinander, die Hauptaktion rechts und breiter */
+	@media (min-width: 576px) {
+		.save-actions {
+			flex-direction: row;
+		}
+
+		.save-actions :global(.btn) {
+			--bs-btn-padding-x: 1rem;
+			white-space: nowrap;
+		}
+
+		.save-actions :global(.grow) {
+			flex-grow: 1;
+		}
+	}
+
 	.slots-col {
 		display: grid;
-		/* minmax(0, 1fr): Die Spalte darf nicht breiter werden als der Bildschirm –
+		/* minmax(0, 1fr): Die Spalte darf nicht breiter werden als der Bildschirm,
 		   die Karussells scrollen dann in sich selbst. */
 		grid-template-columns: minmax(0, 1fr);
 		min-width: 0;

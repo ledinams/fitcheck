@@ -1,10 +1,10 @@
 import { error, fail, redirect } from '@sveltejs/kit';
-import { SLOTS } from '#lib/constants.js';
-import { dayKey, daysSince } from '#lib/dates.js';
+import { dayKey } from '#lib/dates.js';
 import db from '#lib/server/db.js';
 import { setFlash } from '#lib/server/session.js';
+import { wearOutfit } from '#lib/server/wearOutfit.js';
 
-// Outfit laden – nur wenn es dem eingeloggten User gehört (sonst 404).
+// Outfit laden, nur wenn es dem eingeloggten User gehört (sonst 404).
 async function loadOwnOutfit(id, user) {
 	const outfit = await db.getOutfit(id);
 	if (!outfit || outfit.ownerId !== user.id) {
@@ -19,7 +19,7 @@ export async function load({ params, locals }) {
 
 	return {
 		outfit,
-		rating: ratings[outfit._id], // { average, count } – nur bei öffentlichen Outfits interessant
+		rating: ratings[outfit._id], // { average, count }, nur bei öffentlichen Outfits interessant
 		wornToday: outfit.wornDates.some((date) => dayKey(date) === dayKey())
 	};
 }
@@ -27,52 +27,13 @@ export async function load({ params, locals }) {
 export const actions = {
 	// «Heute getragen»: Tragezähler und «zuletzt getragen» aller Teile aktualisieren.
 	wear: async ({ params, locals }) => {
-		const ownerId = locals.user.id;
 		const outfit = await loadOwnOutfit(params.id, locals.user);
-
-		// Regel: pro Tag und Outfit nur einmal (Vergleich über den Kalendertag in Schweizer Zeit)
-		const today = dayKey();
-		if (outfit.wornDates.some((date) => dayKey(date) === today)) {
-			return fail(400, { error: 'Dieses Outfit hast du heute schon eingetragen.' });
+		const result = await wearOutfit(outfit, locals.user.id);
+		if (result.error) {
+			return fail(result.status, { error: result.error });
 		}
-
-		const items = SLOTS.map((slot) => outfit.items[slot]).filter(Boolean);
-		if (items.length === 0) {
-			return fail(400, { error: 'Dieses Outfit hat keine Teile mehr. Bearbeite es zuerst.' });
-		}
-
-		// VOR dem Speichern merken: Welches Teil war am längsten nicht draussen? (für die Meldung)
-		let comeback = null;
-		let comebackDays = 0;
-		for (const item of items) {
-			const days = daysSince(item.lastWornAt);
-			if (days !== null && days > comebackDays) {
-				comeback = item;
-				comebackDays = days;
-			}
-		}
-		const firstTimer = items.find((item) => !item.lastWornAt);
-
-		// Speichern: zuerst die Teile, dann das Datum im Outfit
-		const now = new Date();
-		const count = await db.markItemsWorn(
-			ownerId,
-			items.map((item) => item._id),
-			now
-		);
-		const saved = await db.addWornDate(outfit._id, ownerId, now);
-		if (count === 0 || !saved) {
-			return fail(500, { error: 'Das konnte nicht gespeichert werden. Bitte versuch es nochmals.' });
-		}
-
-		// Feedback mit Persönlichkeit – z. B. «Nice! 4 Teile aktualisiert. «Jeansjacke» war 47 Tage nicht mehr draussen.»
-		let message = `Nice! ${count} ${count === 1 ? 'Teil' : 'Teile'} aktualisiert.`;
-		if (comeback && comebackDays >= 7) {
-			message += ` «${comeback.name}» war ${comebackDays} Tage nicht mehr draussen.`;
-		} else if (firstTimer) {
-			message += ` «${firstTimer.name}» trägst du zum ersten Mal.`;
-		}
-		return { success: true, message };
+		const pieces = `${result.count} ${result.count === 1 ? 'Teil' : 'Teile'}`;
+		return { success: true, message: `Nice! ${pieces} aktualisiert. ${result.note}`.trim() };
 	},
 
 	// «Öffentlich teilen» an/aus: Öffentliche Outfits erscheinen im Feed.

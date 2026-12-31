@@ -6,7 +6,7 @@
 </script>
 
 <svelte:head>
-	<title>{data.battle.outfitA.name} vs. {data.battle.outfitB.name} – FitCheck</title>
+	<title>{data.battle.outfitA.name} vs. {data.battle.outfitB.name} · FitCheck</title>
 </svelte:head>
 
 <!-- Schmale Spalte in der Mitte: Auf grossen Bildschirmen wären zwei Puppen sonst riesig -->

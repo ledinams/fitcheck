@@ -1,5 +1,5 @@
 // DB-Funktionen für die Collection "users"
-// Dokument: { _id, nickname, nicknameLower, createdAt }
+// Dokument: { _id, nickname, nicknameLower, createdAt, demoSeededAt? (nur bei Demo-Usern) }
 import { db, toObjectId, withStringId } from './client.js';
 
 /** Einen User über seine ID laden (wird in hooks.server.js bei jedem Request gebraucht). */
