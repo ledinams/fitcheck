@@ -1,0 +1,25 @@
+# Meldet sich jede Woche einmal im Testzugang der Live-App an.
+# 1. Kontrolle: Antworten die App und die Datenbank? Wenn nicht, schickt GitHub eine E-Mail.
+# 2. Die Datenbank bleibt wach: MongoDB Atlas pausiert kostenlose Cluster nach 30 Tagen ohne Verbindung.
+name: Erreichbarkeit der App
+
+on:
+  schedule:
+    - cron: '23 6 * * 1' # jeden Montag um 06:23 Uhr (UTC)
+  workflow_dispatch: # lässt sich auch von Hand starten
+
+permissions: {} # braucht keinen Zugriff auf das Repository
+
+jobs:
+  anmelden:
+    name: Im Testzugang anmelden
+    runs-on: ubuntu-latest
+    env:
+      APP: https://fitcheck-ledinams.netlify.app
+    steps:
+      - name: Als «Dozent» anmelden und Begrüssung suchen
+        run: |
+          curl --fail --silent --show-error --location --max-time 60 --retry 2 \
+            --cookie-jar cookies.txt --cookie cookies.txt \
+            --header "Origin: $APP" --header 'Accept: text/html' \
+            --data 'nickname=Dozent' "$APP/start?/login" | grep --only-matching 'Hallo, Dozent'
