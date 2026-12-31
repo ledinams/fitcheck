@@ -30,7 +30,7 @@
 
 ## 3. Ergebnis
 
-- **R1 war das grösste Risiko und vorher nicht bemerkt.** Die Demo-Daten vom Dezember wären bei der Bewertung veraltet gewesen: keine offenen Battles, eine Nutzung von 0 %. Daraus ist GitHub-Issue 11 entstanden.
+- **R1 war das grösste Risiko und vorher nicht bemerkt.** Demo-Daten mit festem Stand wären bei der Bewertung veraltet: keine offenen Battles, eine Nutzung von 0 %. Daraus ist GitHub-Issue 11 entstanden. Die Kontrolle der Live-App zeigte danach, dass der Testzugang dort noch ganz fehlte. Seither legt ihn die App selbst an (GitHub-Issue 16).
 - R2 und R3 kommen von den Gratis-Angeboten. Sie lassen sich nicht ganz ausschliessen, aber mit wenig Aufwand klein halten.
 - R5 und R6 kann keine Technik lösen: Code lesen und nochmals mit Personen testen bleibt Handarbeit.
 

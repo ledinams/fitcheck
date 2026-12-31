@@ -5,7 +5,7 @@
 // Darum setzt die App sie zurück, sobald sie älter als 7 Tage sind. Auf Netlify gibt es keinen
 // dauernd laufenden Server mit Timer, also passiert das beim ersten Besuch danach
 // (gleiche Idee wie beim Beenden der Battles).
-import { resetDemoData } from '#lib/server/demo/reset.js';
+import { demoId, resetDemoData } from '#lib/server/demo/reset.js';
 import { db } from './client.js';
 
 const HOUR = 60 * 60 * 1000;
@@ -20,15 +20,23 @@ export async function keepDemoDataFresh() {
 	nextCheck = Date.now() + HOUR;
 
 	try {
+		// Neue, leere Datenbank? Dann gibt es den Testzugang noch nicht, und er wird hier angelegt.
+		// Feste ID: Auch bei zwei gleichzeitigen Besuchern kann es nur einen «Dozent» geben.
+		await db.collection('users').updateOne(
+			DOZENT,
+			{ $setOnInsert: { _id: demoId('user/Dozent'), nickname: 'Dozent', createdAt: new Date() } },
+			{ upsert: true }
+		);
+
 		// Prüfen und Reservieren in EINEM Befehl: Kommen zwei Besucher gleichzeitig, setzt nur einer zurück.
-		// "$not $gte" trifft auch zu, wenn das Feld noch fehlt (Demo-Daten aus der ersten Version).
+		// "$not $gte" trifft auch zu, wenn das Feld noch fehlt (neuer Testzugang oder Daten aus der ersten Version).
 		const result = await db
 			.collection('users')
 			.updateOne(
 				{ ...DOZENT, demoSeededAt: { $not: { $gte: new Date(Date.now() - MAX_AGE) } } },
 				{ $set: { demoSeededAt: new Date() } }
 			);
-		if (result.modifiedCount === 0) return; // noch frisch (oder es gibt gar keine Demo-Daten)
+		if (result.modifiedCount === 0) return; // noch frisch, nichts zu tun
 	} catch (error) {
 		console.log(error.message);
 		return;

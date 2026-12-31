@@ -263,7 +263,7 @@ Die erste Version des Prototyps entstand schon vor dem Mockup. Ihr dunkles Desig
   1. **14.11.2026, erste Version:** Setup und Datenbank-Schicht, dann Profil, Schrank, Würfel, Outfits und Home, danach Feed, Battles, Rangliste und Statistik, am Schluss Demo-Daten.
   2. **01.12.2026, Redesign und Deployment:** Gestaltung nach dem Mockup, Repository auf GitHub, automatisches Deployment auf Netlify.
   3. **16.12.2026, Usability-Test** mit genau dieser Version.
-  4. **31.12.2026, Verbesserungen:** ein Issue, ein Commit. Danach Tests, frische Demo-Daten und Barrierefreiheit.
+  4. **31.12.2026, Verbesserungen:** ein Issue, ein Commit. Danach Tests, frische Demo-Daten, Barrierefreiheit und eine Kontrolle der Live-App.
 
   Nach jedem Schritt lief `npm run build`, und der Ablauf wurde im Browser durchgespielt. Den Code hat ein KI-Agent nach meinen Vorgaben geschrieben. Wer was gemacht und geprüft hat, steht in Kap. 6, jeder einzelne Schritt im [KI-Log](docs/ki-log.md).
 - **Struktur & Komponenten:** Jede Seite besteht aus `+page.server.js` (Daten laden und ändern) und `+page.svelte` (Darstellung).
@@ -334,7 +334,7 @@ Die erste Version des Prototyps entstand schon vor dem Mockup. Ihr dunkles Desig
   - **Anmeldung:** [hooks.server.js](src/hooks.server.js) liest ein Cookie, das JavaScript im Browser nicht auslesen kann. Ohne Profil geht es zuerst auf `/start`.
   - **Schutz:** Jede Action prüft, ob das Objekt der angemeldeten Person gehört. Fremde Teile und Outfits ergeben 404.
 - **Deployment:** Link siehe «Aktuelle App» in der [Projektübersicht](#projektübersicht--zugänge). Netlify baut bei jedem Push auf `main` automatisch ([netlify.toml](netlify.toml)). Jeder Pull Request bekommt vorher eine Vorschau-Version. Die Adresse der Datenbank (`DB_URI`) steht nur in Netlify.
-  - **Lokal starten:** `npm install`, dann [.env.example](.env.example) nach `.env` kopieren und die Atlas-Adresse eintragen, `npm run seed` für die Demo-Daten, `npm run dev`. Ohne `DB_URI` bricht auch der Build ab, eine Verbindung zur Datenbank braucht er aber nicht.
+  - **Lokal starten:** `npm install`, dann [.env.example](.env.example) nach `.env` kopieren und die Atlas-Adresse eintragen, `npm run dev`. Die Demo-Daten legt die App beim ersten Aufruf selbst an, `npm run seed` setzt sie von Hand zurück. Ohne `DB_URI` bricht auch der Build ab, eine Verbindung zur Datenbank braucht er aber nicht.
 - **Besondere Entscheidungen:**
   - **Bilder in eigener Collection:** Ein Teil speichert nur die `imageId`. So bleiben die Seiten klein, und jedes Bild lässt sich einzeln zwischenspeichern.
   - **Fotos im Browser verkleinern:** Handy-Fotos sind oft mehrere MB gross. Die App verkleinert sie vor dem Hochladen auf höchstens 800 px. Ein Foto mit 674 KB wird so zu 85 KB.
@@ -343,6 +343,7 @@ Die erste Version des Prototyps entstand schon vor dem Mockup. Ihr dunkles Desig
   - **Battles enden beim nächsten Lesen:** Auf Netlify läuft kein Server mit einem Timer. Ein abgelaufenes Battle wird darum erst beendet, wenn es jemand aufruft.
   - **Abstimmen in einem einzigen Datenbank-Befehl:** Alle Regeln (offen, nicht beteiligt, noch nicht abgestimmt) stehen in der Abfrage. So sind Doppelstimmen auch bei gleichzeitigen Klicks ausgeschlossen.
   - **Schweizer Zeit:** «Heute» wird mit fester Zeitzone berechnet, weil Netlify in UTC rechnet.
+  - **Platz für das Netlify-Zeichen:** Im Gratis-Angebot blendet Netlify unten rechts «Powered by Netlify» ein. Auf dem Handy lag es über der Navigation. Die Leiste rückt darum hoch, sobald das Zeichen da ist (`--fc-badge` in [app.css](src/app.css), [Issue 15](https://github.com/ledinams/fitcheck/issues/15)).
   - **Vereinfachung beim Profil:** Wer den Nickname kennt, kann das Profil öffnen. Das ist für Demo-Daten vertretbar, für echte Nutzung bräuchte es ein Login.
 
 ### 3.5 Validate
@@ -355,7 +356,7 @@ Die erste Version des Prototyps entstand schon vor dem Mockup. Ihr dunkles Desig
   4. Finden sie heraus, welches Teil lange nicht getragen wurde?
   5. Sind die Bewertung mit Flammen und die Battles ohne Erklärung verständlich?
   6. Finden sie die App nützlich und würden sie sie benutzen (Proof of Value)?
-- **Vorgehen:** Moderierter Usability-Test vor Ort in der Kleinklasse am 16.12.2026, mit lautem Denken (Thinking Aloud), etwa 10 Minuten pro Person. Die Testperson bediente die Live-Version auf dem Smartphone, die Aufgaben standen schriftlich auf dem Laptop. Für Aufgabe 1 startete sie mit einem neuen, leeren Profil, ab Aufgabe 2 mit dem Demo-Profil «Dozent». Pro Aufgabe habe ich Erfolg, Zeit und Beobachtungen protokolliert (Feedback Grid), nach jeder Aufgabe kurz nachgefragt und am Schluss ein Kurzinterview geführt. Ausgewertet wurde mit einer Issue Map, einer Issue-Liste und dem Schweregrad 0 bis 4 nach Nielsen. Details im [Testskript](docs/usability/testskript.md).
+- **Vorgehen:** Moderierter Usability-Test vor Ort in der Kleinklasse am 16.12.2026, mit lautem Denken (Thinking Aloud), etwa 10 Minuten pro Person. Die Testperson bediente die Live-Version auf dem Smartphone, die Aufgaben standen schriftlich auf dem Laptop. Für Aufgabe 1 startete sie mit einem neuen, leeren Profil, ab Aufgabe 2 mit meinem eigenen Profil «Amsal». Geplant war das Demo-Profil «Dozent», die Abweichung steht im Testskript. Pro Aufgabe habe ich Erfolg, Zeit und Beobachtungen protokolliert (Feedback Grid), nach jeder Aufgabe kurz nachgefragt und am Schluss ein Kurzinterview geführt. Ausgewertet wurde mit einer Issue Map, einer Issue-Liste und dem Schweregrad 0 bis 4 nach Nielsen. Details im [Testskript](docs/usability/testskript.md).
 - **Stichprobe:** 2 Mitstudierende aus der Kleinklasse Prototyping (ZHAW), die FitCheck vorher nicht kannten. Beide gehören zur primären Zielgruppe (Studierende, 18 bis 30 Jahre).
   - TP1: Wirtschaftsinformatik, 3. Semester, 20 bis 25 Jahre, nutzt Pinterest für Outfit-Ideen, iPhone.
   - TP2: Wirtschaftsinformatik, 3. Semester, 20 bis 25 Jahre, kennt keine vergleichbare App, Android.
@@ -378,6 +379,7 @@ Die erste Version des Prototyps entstand schon vor dem Mockup. Ihr dunkles Desig
   | 6. Community | geschafft, 1:15 | geschafft, 1:50 | 2/2 | 1:33 |
 
   - **Erfolgsquote:** 10 von 12 Aufgaben ohne Hilfe gelöst (83 %), 2 mit Hilfe, keine abgebrochen. Gesamtdauer 7:05 (TP1) und 9:00 Minuten (TP2).
+  - **Einschränkung bei Aufgabe 5:** Meine Kleider waren erst am Testtag erfasst, darum gab es noch kein vergessenes Teil (dafür braucht es 30 Tage). Beide fanden nur den Bereich «Lange nicht getragen», TP1 allein, TP2 mit Hilfe. Ob man dort ein bestimmtes Teil erkennt, ist nicht getestet.
   - **Positiv:** Beide fanden den Würfel und erfassten ein Teil ohne Hilfe. TP1 lobte Würfel-Animation und Puppe, TP2 die Battles und die einfache Navigation.
   - **Interview:** TP1 würde FitCheck nutzen (morgens unter Zeitdruck, Battles mit Freunden). TP2 nur, wenn das Erfassen schneller geht.
   - **Gefundene Issues** (Auszug, vollständig in der [Issue-Liste](docs/usability/issues.md)):
@@ -387,7 +389,7 @@ Die erste Version des Prototyps entstand schon vor dem Mockup. Ihr dunkles Desig
     | 1 | Würfeln | Schloss wird nicht als Knopf erkannt, TP1 tippte auf die Hose auf der Puppe. | 3 gross | TP1 | Ändern, hohe Priorität |
     | 2 | Navigation Handy | Statistik nicht gefunden, sie ist nur im Profil-Menü. | 3 gross | TP2 | Ändern, hohe Priorität |
     | 3 | Würfeln, Outfit-Seite | «Heute getragen» beim Würfeln gesucht, unklar ob Speichern schon zählt. | 2 klein | TP1, TP2 | Ändern, hohe Priorität |
-    | 4 | Home, Statistik | Gespenst-Symbol und «Schrankhüter» unklar. | 2 klein | TP1, TP2 | Ändern, tiefe Priorität |
+    | 4 | Statistik | Unklar, was ein «Schrankhüter» ist. | 2 klein | TP2 | Ändern, tiefe Priorität |
     | 5 | Teil erfassen | Fotos mit Hintergrund wirken auf der Puppe unruhig. | 2 klein | TP1, TP2 | Ändern, tiefe Priorität |
     | 6 | Allgemein | Erfassen des ganzen Schranks ist viel Aufwand. | 2 klein | TP2 | Ändern, hohe Priorität |
     | 7 | Community | Tab «Battles» zuerst übersehen. | 1 kosmetisch | TP2 | Ändern, tiefe Priorität |
@@ -397,7 +399,7 @@ Die erste Version des Prototyps entstand schon vor dem Mockup. Ihr dunkles Desig
 - **Nachweise:** Anonymisierte Testprotokolle [TP1](docs/usability/protokoll-tp1.md) und [TP2](docs/usability/protokoll-tp2.md) (je mit Feedback Grid und Kurzinterview), [Issue-Liste und Issue Map](docs/usability/issues.md) (nach Arbeitsschritt), [Testskript](docs/usability/testskript.md), [Screenshots der getesteten Version](docs/screenshots/getestete-version/), [GitHub-Issues mit dem Label «usability»](https://github.com/ledinams/fitcheck/issues?q=is%3Aissue%20label%3Ausability).
 - **Zusammenfassung der Resultate:** Die Kern-Workflows funktionieren: 10 von 12 Aufgaben wurden ohne Hilfe gelöst, und beide Testpersonen fanden den Würfel selbst. Die grössten Probleme waren das schwer erkennbare Schloss und die auf dem Handy versteckte Statistik. Dazu kam der Aufwand beim Erfassen vieler Teile, der Nutzer abschrecken kann. Das Konzept stimmt, Würfeln, Navigation und Erfassen brauchten Feinschliff.
 
-  **Wie aussagekräftig ist das?** Zwei Personen finden die groben Probleme, beweisen aber nichts über alle Nutzer. Beide studieren dasselbe wie ich, und ich war Entwickler und Testleiter zugleich, das kann das Lob freundlicher machen. Das Smartphone war meines, nicht ihr eigenes. Nicht getestet ist der Alltag: Ob man wirklich jeden Morgen «Heute getragen» tippt, zeigt erst eine Nutzung über mehrere Wochen.
+  **Wie aussagekräftig ist das?** Zwei Personen finden die groben Probleme, beweisen aber nichts über alle Nutzer. Beide studieren dasselbe wie ich, und ich war Entwickler und Testleiter zugleich, das kann das Lob freundlicher machen. Das Smartphone und der Schrank ab Aufgabe 2 waren meine, nicht ihre eigenen. In Aufgabe 5 fehlte ein vergessenes Teil. Nicht getestet ist der Alltag: Ob man wirklich jeden Morgen «Heute getragen» tippt, zeigt erst eine Nutzung über mehrere Wochen.
 - **Abgeleitete Verbesserungen:** Priorisiert nach Schweregrad und danach, wie stark ein Problem den Nutzen der App bedroht. **Issues 1 bis 7 sind seit dem 31.12.2026 umgesetzt.** Details mit Codestellen stehen in der [Issue-Liste](docs/usability/issues.md#umsetzung-der-verbesserungen-31122026).
 
   | Issue | Priorität | Umgesetzte Verbesserung | Grund |
@@ -406,7 +408,7 @@ Die erste Version des Prototyps entstand schon vor dem Mockup. Ihr dunkles Desig
   | [2](https://github.com/ledinams/fitcheck/issues/2) | hoch | «Statistik ansehen» auf Home, Filter «Vergessen» im Schrank. | TP2 suchte zuerst bei den Filtern. Die Idee der vergessenen Teile muss leicht erreichbar sein. |
   | [3](https://github.com/ledinams/fitcheck/issues/3) | hoch | «Speichern und heute tragen» direkt beim Würfeln. Die Meldung sagt, was eingetragen wurde. | TP1 suchte die Aktion dort, TP2 war unsicher. Die Tragedaten sind die Grundlage der App. |
   | [6](https://github.com/ledinams/fitcheck/issues/6) | hoch | Bis zu 20 Fotos auf einmal erfassen. | Der Aufwand entscheidet, ob TP2 die App überhaupt nutzen würde. |
-  | [4](https://github.com/ledinams/fitcheck/issues/4) | tief | Ein Satz erklärt das Gespenst, «Schrankhüter» heisst jetzt «Vergessene Teile». | Beide fragten nach der Bedeutung. |
+  | [4](https://github.com/ledinams/fitcheck/issues/4) | tief | «Schrankhüter» heisst jetzt «Vergessene Teile», und ein Satz mit dem Gespenst erklärt sie. | TP2 fragte nach der Bedeutung. |
   | [5](https://github.com/ledinams/fitcheck/issues/5) | tief | Foto-Tipp für alle Geräte direkt in der Foto-Fläche. | TP1 las den alten Tipp nicht, und er galt nur für das iPhone. |
   | [7](https://github.com/ledinams/fitcheck/issues/7) | tief | Grössere Tabs mit Icon und mehr Kontrast. | TP2 übersah «Battles» zuerst. |
 
@@ -421,7 +423,7 @@ Die erste Version des Prototyps entstand schon vor dem Mockup. Ihr dunkles Desig
   **Noch nicht nochmals mit Personen getestet:** Der KI-Agent hat die Testaufgaben im Browser auf Handy- und Desktop-Breite nachgespielt. Ob die Änderungen echten Nutzern helfen, muss eine zweite Runde zeigen.
 
   **Als Nächstes sinnvoll:**
-  1. Zweite Testrunde mit 3 bis 5 Personen von ausserhalb der Klasse und dem eigenen Handy. Vor allem Aufgabe 3 und 5, dort brauchte es Hilfe, dazu das Erfassen mehrerer Teile.
+  1. Zweite Testrunde mit 3 bis 5 Personen von ausserhalb der Klasse und dem eigenen Handy. Vor allem Aufgabe 3 und 5, dort brauchte es Hilfe, dazu das Erfassen mehrerer Teile. Aufgabe 5 mit dem Profil «Dozent», dort gibt es vergessene Teile.
   2. Hintergrund auf Fotos automatisch entfernen. Issue 5 ist nur mit einem Hinweis gelöst.
   3. Ideen der Testpersonen prüfen: Wetter, Outfit per Link teilen, Erinnerung an vergessene Teile.
 
@@ -515,11 +517,11 @@ Die erste Version des Prototyps entstand schon vor dem Mockup. Ihr dunkles Desig
 #### 4.1.10 Demo-Daten, die sich selbst erneuern
 - **Beschreibung & Nutzen:** Der Testzugang «Dozent» hat 15 Teile, 4 Outfits, Bewertungen und Battles, alle Kleider sind selbst gezeichnete SVG-Bilder. Die Daten haben echte Datumswerte. Ohne Pflege wären nach einem Monat alle Teile «vergessen» und alle Battles beendet. Darum setzt die App sie zurück, sobald sie älter als 7 Tage sind. Nutzen: Der Testzugang funktioniert auch Wochen nach der Abgabe.
 - **Abgrenzung zum Mindestumfang:** Ein zusätzliches Werkzeug für Test und Bewertung, mit Schutz für echte Daten und für gleichzeitige Zugriffe.
-- **Umsetzung:** Daten in [demo/data.js](src/lib/server/demo/data.js), Bilder in [demo/garments.js](src/lib/server/demo/garments.js), Ablauf in [demo/reset.js](src/lib/server/demo/reset.js) (`buildDemoDocuments`, `resetDemoData`). [db/demo.js](src/lib/server/db/demo.js) (`keepDemoDataFresh`) prüft höchstens einmal pro Stunde, ob es so weit ist. Feste IDs sorgen dafür, dass Links und Bewertungen echter Personen gültig bleiben. Für eine leere Datenbank gibt es `npm run seed`.
-- **Nachweise:** Demo-Schrank und offene Battles. Geprüft mit einer nachgebauten alten Datenbank: Auch bei sechs gleichzeitigen Besuchen entstand nichts doppelt, und das Profil einer echten Person blieb unverändert. Dazu 11 Tests in [demo.test.js](tests/demo.test.js), die auch die Daten selbst kontrollieren.
+- **Umsetzung:** Daten in [demo/data.js](src/lib/server/demo/data.js), Bilder in [demo/garments.js](src/lib/server/demo/garments.js), Ablauf in [demo/reset.js](src/lib/server/demo/reset.js) (`buildDemoDocuments`, `resetDemoData`). [db/demo.js](src/lib/server/db/demo.js) (`keepDemoDataFresh`) prüft höchstens einmal pro Stunde, ob es so weit ist. Feste IDs sorgen dafür, dass Links und Bewertungen echter Personen gültig bleiben. Fehlt der Testzugang noch, etwa in einer neuen Datenbank, legt die App ihn an. `npm run seed` macht dasselbe von Hand.
+- **Nachweise:** Demo-Schrank und offene Battles. Geprüft mit einer alten und einer leeren Datenbank: Auch bei gleichzeitigen Besuchen entstand nichts doppelt, und Profile echter Personen blieben unverändert. Dazu 11 Tests in [demo.test.js](tests/demo.test.js), die auch die Daten selbst kontrollieren.
 
   <img src="docs/screenshots/03-schrank.jpg" width="240" alt="Schrank im Testzugang"> <img src="docs/screenshots/09-battles.jpg" width="240" alt="Offene Battles im Testzugang">
-- **Bezug zur Evaluation:** Nein. Der Anlass war die [Risikoanalyse](docs/methoden/risikoanalyse.md) (Risiko R1, [Issue 11](https://github.com/ledinams/fitcheck/issues/11)).
+- **Bezug zur Evaluation:** Nein. Der Anlass war die [Risikoanalyse](docs/methoden/risikoanalyse.md) (Risiko R1, [Issue 11](https://github.com/ledinams/fitcheck/issues/11)). Dass der Testzugang in einer leeren Datenbank fehlte, zeigte erst die Kontrolle der Live-App ([Issue 16](https://github.com/ledinams/fitcheck/issues/16)).
 
 ### 4.2 Weitere Erweiterungen
 
@@ -586,12 +588,12 @@ Die erste Version des Prototyps entstand schon vor dem Mockup. Ihr dunkles Desig
 - **Beschreibung & Nutzen:** Alle offenen Aufgaben bis zur Abgabe stehen als GitHub-Issues mit Labels und Meilenstein. Die Nummern 1 bis 9 sind dieselben wie in der Issue-Liste des Usability-Tests. Umgesetzt wurde auf einem Branch mit Pull Request. Nutzen: Von der Beobachtung im Test bis zum Commit lässt sich jeder Schritt verfolgen.
 - **Abgrenzung zum Mindestumfang:** Verlangt ist ein Repository mit Code. Issue-Management, Branch, Pull Request und Tags gehen darüber hinaus.
 - **Umsetzung:** Eigene Labels `usability`, `prio: hoch` und `prio: tief`, dazu die Standard-Labels von GitHub, Meilenstein «Abgabe 10.01.2027», Tag `usability-test-v1` für die getestete Version. Die Issues kamen am 31.12.2026 auf GitHub, als die Umsetzung lokal schon lief. Vorher stand die Planung in der Issue-Liste und im README. Beschreibung der Praxis in [Kap. 5](#5-projektorganisation-optional).
-- **Nachweise:** [Issues](https://github.com/ledinams/fitcheck/issues?q=is%3Aissue), [Pull Request 14](https://github.com/ledinams/fitcheck/pull/14), [Tags](https://github.com/ledinams/fitcheck/tags). Oben die Issue-Liste, unten der Pull Request mit den verlinkten Issues und der bestandenen Prüfung (Ausschnitte vom 31.12.2026, vor dem Merge).
+- **Nachweise:** [Issues](https://github.com/ledinams/fitcheck/issues?q=is%3Aissue), [Pull Request 14](https://github.com/ledinams/fitcheck/pull/14), [Pull Request 17](https://github.com/ledinams/fitcheck/pull/17), [Tags](https://github.com/ledinams/fitcheck/tags). Oben die Issue-Liste (31.12.2026, nach dem ersten Merge), unten Pull Request 14 mit den verlinkten Issues und der bestandenen Prüfung (vor dem Merge).
 
   ![Liste der GitHub-Issues mit Labels](docs/screenshots/26-github-issues.jpg)
 
   ![Pull Request mit verlinkten Issues und bestandener Prüfung](docs/screenshots/27-github-pull-request.jpg)
-- **Bezug zur Evaluation:** Ja. Neun der 13 Issues sind die Probleme aus dem Usability-Test.
+- **Bezug zur Evaluation:** Ja. Neun der 15 Issues sind die Probleme aus dem Usability-Test. Die letzten beiden (15 und 16) stammen aus der Kontrolle der Live-App nach dem ersten Merge.
 
 ## 5. Projektorganisation [Optional]
 
@@ -644,17 +646,15 @@ Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im 
   | Übung 8 | bis 06.11.2026 | Claude, Modell nicht notiert | Recherche und erster Textentwurf |
   | Übung 9 | 14. und 15.11.2026 | Claude, Modell nicht notiert | Vorlagen für Crazy 8s und Skizze (danach von mir von Hand gezeichnet), Texte zu Proto-Personas, Bewertung der Varianten und User Journey Map, Layout der Abgabe |
   | Übung 10 | bis 22.11.2026 | Claude, Modell nicht notiert | Text, Ablaufdiagramme und Layout der Abgabe, nicht das Mockup selbst |
-  | Master-Prompt | 14.11.2026 | Claude, Modell nicht notiert | Meine Ideen und Anforderungen als ausführlichen Auftrag ausformulieren |
   | Erste Version | 14.11.2026 | Claude Code, Claude Fable 5.2 | Gesamter Code, Demo-Daten, erste Dokumentation |
   | GitHub und Netlify | 01.12.2026 | Claude, Claude Opus 5.5 | AGENTS.md, Repository, Deployment |
   | Redesign | 01.12.2026 | Claude Code, Claude Fable 5.2 | Gestaltung nach dem Mockup |
   | Usability-Test | 16. bis 20.12.2026 | Claude, Modell nicht notiert | Testskript, Protokolle und Auswertung ausformulieren |
-  | Fertigstellung | 31.12.2026 | Claude Code, Claude Opus 5.6 | Verbesserungen aus dem Test, Unit-Tests, Demo-Daten, Barrierefreiheit, Methoden, GitHub-Issues, README |
+  | Fertigstellung | 31.12.2026 | Claude Code, Claude Opus 5.6 | Verbesserungen aus dem Test, Unit-Tests, Demo-Daten, Barrierefreiheit, Methoden, GitHub-Issues, README, Kontrolle der Live-App |
 
 - **Zweck & Umfang**: Agentic Coding. Der Agent hat den gesamten Code geschrieben, dazu die Grafiken (Puppe, Logo, Demo-Kleider), die Tests, die Screenshots und die Dokumentation. Er hat die App auch selbst im Browser getestet. Jeder Schritt steht im [KI-Log](docs/ki-log.md).
-  - **Nicht als Nachweis verwendet:** In meiner Abgabe zu Übung 9 steht ein Dot-Voting mit Kommentaren. Dieses Feedback ist von der KI simuliert. Der Entscheid in Kap. 3.3 stützt sich darum nur auf die vier Kriterien. Echtes Feedback gab es erst im Usability-Test.
 - **Eigene Leistung (Abgrenzung):**
-  - Idee und Wahl des Problems, Anforderungen an die App
+  - Idee und Wahl des Problems, Anforderungen an die App, Master-Prompt
   - Crazy 8s und ausgearbeitete Skizze von Hand gezeichnet, nach Vorlagen der KI
   - klickbares Mockup in Figma
   - beide Usability-Tests durchgeführt und geleitet
@@ -686,8 +686,9 @@ SvelteKit 3 ist neu, und viele Beispiele im Netz zeigen noch die alte Version. I
 1. **Design am Bedarf vorbei.** Der Master-Prompt verlangte, dass die App «richtig krass» aussieht. Der Agent lieferte genau das: dunkel, laut, viele Effekte. Mir gefiel es nicht, und zum Mockup passte es auch nicht. Der Fehler lag im Auftrag, nicht in der Umsetzung. Ich habe das Redesign nach dem Mockup verlangt, und seither stehen Farben und Regeln in AGENTS.md, damit es nicht wieder passiert.
 2. **Der Agent testet, was er gebaut hat, nicht wie es sich anfühlt.** Er klickte alle Abläufe durch und fand technische Fehler und zu lange Wege beim Scrollen, aber nicht die zwei grössten Bedienprobleme. Im Usability-Test tippte TP1 auf die Hose statt auf das Schloss, und TP2 fand die Statistik nicht. Für Bedienbarkeit braucht es echte Menschen.
 3. **«Geprüft» heisst nicht «richtig».** Am 01.12.2026 meldete der Agent, alle Kontraste seien nachgerechnet. Die Prüfung mit axe-core fand vier Wochen später Text mit Kontrast 2 : 1. Seither prüfen Werkzeuge und Tests, was sich messen lässt, statt dass die KI es nur behauptet.
+4. **Lokal in Ordnung heisst nicht live in Ordnung.** Alle Tests waren grün, trotzdem hatte die veröffentlichte App zwei Fehler: Das Zeichen von Netlify verdeckte auf dem Handy einen Teil der Navigation, und der Testzugang «Dozent» war leer, weil die Demo-Daten nie in die Live-Datenbank gekommen waren. Beides fiel erst auf, als der Agent die Live-App auf Handy-Breite öffnete. Eine Kontrolle nach der Veröffentlichung gehört darum fest zum Ablauf.
 
-**Risiken:** Das grösste Risiko ist, Code abzugeben, den ich nicht erklären kann. Dagegen helfen einfache Strukturen, deutsche Kommentare zum Warum, das KI-Log und vor allem das eigene Lesen. Ein zweites Risiko sind Texte, die überzeugend klingen, aber nicht stimmen. Darum steht in diesem README auch, was nachträglich entstanden, simuliert oder nicht getestet ist.
+**Risiken:** Das grösste Risiko ist, Code abzugeben, den ich nicht erklären kann. Dagegen helfen einfache Strukturen, deutsche Kommentare zum Warum, das KI-Log und vor allem das eigene Lesen. Ein zweites Risiko sind Texte, die überzeugend klingen, aber nicht stimmen. Ein Beispiel: Im ausformulierten Protokoll von TP1 stand eine Frage, die im Test nicht gestellt wurde. Aufgefallen ist sie erst beim Abgleich mit der getesteten Version, jetzt ist sie gestrichen und die Korrektur vermerkt. Darum steht in diesem README auch, was nachträglich entstanden oder nicht getestet ist.
 
 **Was ich anders machen würde:** In kleineren Schritten arbeiten und jeden Schritt prüfen, bevor der nächste kommt. Die erste Version entstand an einem Tag in einem Durchgang. Danach war viel Code auf einmal zu lesen, und das Design musste ganz ersetzt werden. Mit einem fertigen Mockup vor dem ersten Code und einem Commit pro Schritt wäre das früher aufgefallen. Die Verbesserungen nach dem Usability-Test gingen in diese Richtung: ein Issue, eine kleine Änderung, eine Prüfung mit Tests und Browser, ein Commit. Meine eigene Prüfung lag aber auch dort nicht zwischen den Schritten.
 
