@@ -1,6 +1,6 @@
 <script>
 	// Tipp für ein gutes Foto. Er steht genau dort, wo später das Foto erscheint: Unter dem
-	// Upload haben ihn im Usability-Test beide Testpersonen überlesen (Issue #5).
+	// Upload wurde er im Usability-Test überlesen (Issue #5).
 	// Er gilt für alle Geräte, nicht nur für das iPhone.
 </script>
 
