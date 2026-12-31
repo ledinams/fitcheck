@@ -1,17 +1,17 @@
 <script>
-	// Liniendiagramm «Nutzungsquote im Zeitverlauf» – selbst gebaut mit SVG + HTML,
+	// Liniendiagramm «Nutzungsquote im Zeitverlauf», selbst gebaut mit SVG + HTML,
 	// ohne Chart-Library.
 	//
 	// Aufbau:
 	// - Ein SVG zeichnet Gitterlinien, Fläche und Linie. Es wird einfach auf die Breite
-	//   gestreckt (viewBox 0–100), so ist das Diagramm automatisch responsive.
-	// - Punkte, Achsen-Beschriftung und Tooltip sind normales HTML, in Prozent positioniert –
+	//   gestreckt (viewBox 0 bis 100), so ist das Diagramm automatisch responsive.
+	// - Punkte, Achsen-Beschriftung und Tooltip sind normales HTML, in Prozent positioniert,
 	//   so bleibt die Schrift auf jedem Bildschirm gleich gross und scharf.
 	// - Hover: Eine senkrechte Linie springt zum nächsten Messpunkt und zeigt den Wert.
 	//   Dieselben Werte stehen auch in der Tabelle unter dem Diagramm (nichts ist nur per Hover erreichbar).
 	import { formatDate } from '#lib/dates.js';
 
-	let { points } = $props(); // [{ date, rate }] – älteste zuerst, rate in Prozent (0–100)
+	let { points } = $props(); // [{ date, rate }], älteste zuerst, rate in Prozent (0 bis 100)
 
 	const TICKS = [0, 25, 50, 75, 100]; // Beschriftung der y-Achse
 

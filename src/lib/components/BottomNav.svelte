@@ -31,7 +31,7 @@
 		>
 			<span class="icon" aria-hidden="true">
 				{#if item.icon === 'hanger'}
-					<!-- Den Kleiderbügel gibt es nicht bei Bootstrap Icons – er ist selbst gezeichnet -->
+					<!-- Den Kleiderbügel gibt es nicht bei Bootstrap Icons, er ist selbst gezeichnet -->
 					<HangerIcon />
 				{:else}
 					<i class="bi {item.icon}"></i>
@@ -73,7 +73,7 @@
 		text-decoration: none;
 	}
 
-	/* Alle Icons sitzen in einem gleich grossen Feld – so stehen die Beschriftungen auf einer Linie */
+	/* Alle Icons sitzen in einem gleich grossen Feld. So stehen die Beschriftungen auf einer Linie */
 	.icon {
 		display: grid;
 		place-items: center;
@@ -89,7 +89,7 @@
 		font-weight: 700;
 	}
 
-	/* Mitte: schwarzes, abgerundetes Quadrat mit Würfel – die Hauptaktion der App */
+	/* Mitte: schwarzes, abgerundetes Quadrat mit Würfel, die Hauptaktion der App */
 	.center .icon {
 		border-radius: 11px;
 		background: var(--fc-ink);

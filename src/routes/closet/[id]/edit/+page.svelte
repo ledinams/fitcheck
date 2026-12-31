@@ -6,7 +6,7 @@
 </script>
 
 <svelte:head>
-	<title>{data.item.name} bearbeiten – FitCheck</title>
+	<title>{data.item.name} bearbeiten · FitCheck</title>
 </svelte:head>
 
 <div class="fc-topbar">

@@ -5,7 +5,7 @@
 </script>
 
 <svelte:head>
-	<title>Fehler {page.status} – FitCheck</title>
+	<title>Fehler {page.status} · FitCheck</title>
 </svelte:head>
 
 <div class="error-page">

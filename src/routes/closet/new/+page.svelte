@@ -17,7 +17,7 @@
 </script>
 
 <svelte:head>
-	<title>Teil hinzufügen – FitCheck</title>
+	<title>Teil hinzufügen · FitCheck</title>
 </svelte:head>
 
 <div class="fc-topbar">

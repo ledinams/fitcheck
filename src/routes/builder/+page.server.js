@@ -24,7 +24,7 @@ export async function load({ locals, url }) {
 
 	const items = await db.getItems(ownerId);
 
-	// Das Start-Teil wird nur übernommen, wenn es in der eigenen Liste vorkommt –
+	// Das Start-Teil wird nur übernommen, wenn es in der eigenen Liste vorkommt,
 	// eine fremde oder erfundene ID in der URL wird einfach ignoriert.
 	const startItem = items.find((item) => item._id === url.searchParams.get('item'));
 
@@ -60,11 +60,11 @@ export const actions = {
 			return fail(400, { error: 'Gib deinem Outfit einen Namen.' });
 		}
 		if (itemIds.length === 0) {
-			return fail(400, { error: 'Wähle mindestens ein Teil aus – oder tippe auf «Würfeln».' });
+			return fail(400, { error: 'Wähle mindestens ein Teil aus oder tippe auf «Würfeln».' });
 		}
 
 		// Sicherheit: Jedes Teil muss dem User gehören und in den richtigen Slot passen.
-		// (Die IDs kommen aus versteckten Formularfeldern – die könnte man manipulieren.)
+		// (Die IDs kommen aus versteckten Formularfeldern, die könnte man manipulieren.)
 		const items = await db.getItemsByIds(itemIds);
 		for (const slot of SLOTS) {
 			if (!slots[slot]) continue;

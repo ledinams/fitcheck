@@ -1,5 +1,5 @@
 <script>
-	// Battle-Übersicht mit drei Filtern: «Offen – stimm ab», «Meine Battles», «Beendet».
+	// Battle-Übersicht mit drei Filtern: «Jetzt abstimmen», «Meine Battles», «Beendet».
 	import BattleCard from '#lib/components/BattleCard.svelte';
 	import CommunityTabs from '#lib/components/CommunityTabs.svelte';
 	import EmptyState from '#lib/components/EmptyState.svelte';
@@ -9,9 +9,9 @@
 
 	let tab = $state('open');
 
-	// Filter mit Anzahl – $derived, damit die Zahlen nach einer Stimme sofort stimmen
+	// Filter mit Anzahl. $derived, damit die Zahlen nach einer Stimme sofort stimmen
 	let tabs = $derived([
-		{ value: 'open', label: 'Offen – stimm ab', count: data.open.length },
+		{ value: 'open', label: 'Jetzt abstimmen', count: data.open.length },
 		{ value: 'mine', label: 'Meine Battles', count: data.mine.length },
 		{ value: 'closed', label: 'Beendet', count: data.closed.length }
 	]);
@@ -26,7 +26,7 @@
 		},
 		mine: {
 			title: 'Du hast noch kein Battle',
-			text: 'Stell ein Outfit öffentlich und fordere jemanden heraus – die Community stimmt ab.'
+			text: 'Stell ein Outfit öffentlich und fordere jemanden heraus. Die Community stimmt ab.'
 		},
 		closed: {
 			title: 'Noch kein Battle beendet',
@@ -36,7 +36,7 @@
 </script>
 
 <svelte:head>
-	<title>Fit-Battles – FitCheck</title>
+	<title>Fit-Battles · FitCheck</title>
 </svelte:head>
 
 <h1 class="mb-3">Community</h1>

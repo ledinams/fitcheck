@@ -2,7 +2,7 @@
 	// Bestätigungsdialog (z. B. vor dem Löschen), gestaltet wie ein Hinweis von iOS:
 	// Titel und Text in der Mitte, darunter zwei gleich breite Text-Knöpfe.
 	// Wir nutzen das HTML-Element <dialog>: showModal() legt es über die Seite,
-	// hält den Tastatur-Fokus im Dialog und schliesst mit der Escape-Taste – ohne Extra-Bibliothek.
+	// hält den Tastatur-Fokus im Dialog und schliesst mit der Escape-Taste, ohne Extra-Bibliothek.
 	//
 	// Verwendung:
 	//   <ConfirmDialog bind:open={showDelete} title="Teil löschen?" text="...">
@@ -87,7 +87,7 @@
 		border-top: 1px solid var(--fc-border);
 	}
 
-	/* :global(...) – der zweite Button kommt aus der Eltern-Seite und liegt in einem <form> */
+	/* :global(...), denn der zweite Button kommt aus der Eltern-Seite und liegt in einem <form> */
 	.actions :global(form) {
 		display: grid;
 		border-left: 1px solid var(--fc-border);
@@ -112,7 +112,7 @@
 		font-size: 1.0625rem;
 	}
 
-	/* Die gefährliche Aktion ist rot und fett – so erkennt man sie sofort */
+	/* Die gefährliche Aktion ist rot und fett. So erkennt man sie sofort */
 	.actions :global(.btn-danger) {
 		--bs-btn-color: var(--fc-danger);
 		--bs-btn-hover-color: var(--fc-danger);

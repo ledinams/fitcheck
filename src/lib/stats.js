@@ -1,4 +1,4 @@
-// Auswertungen für die Statistik-Seite – reine Funktionen (wie outfitLogic.js):
+// Auswertungen für die Statistik-Seite: reine Funktionen (wie outfitLogic.js):
 // Teile hinein, Zahlen heraus. Keine Datenbank, kein Browser.
 import { CATEGORIES, FORGOTTEN_DAYS } from './constants.js';
 import { daysSince } from './dates.js';

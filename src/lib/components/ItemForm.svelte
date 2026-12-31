@@ -1,5 +1,5 @@
 <script>
-	// Formular für ein Teil – wird für «Teil hinzufügen» UND «Teil bearbeiten» verwendet.
+	// Formular für ein Teil, wird für «Teil hinzufügen» UND «Teil bearbeiten» verwendet.
 	// Pflichtfelder sind nur Foto, Name und Kategorie: Erfassen muss schnell gehen.
 	import { enhance } from '$app/forms';
 	import { nearestColorName } from '#lib/colors.js';
@@ -23,7 +23,7 @@
 	let saving = $state(false);
 	let clientError = $state('');
 
-	// Startwerte nur EINMAL übernehmen – danach gehört der Wert dem Formular.
+	// Startwerte nur EINMAL übernehmen, danach gehört der Wert dem Formular.
 	// svelte-ignore state_referenced_locally
 	let color = $state(values.color ?? '#888888');
 	// svelte-ignore state_referenced_locally
@@ -35,7 +35,7 @@
 	// svelte-ignore state_referenced_locally
 	let colorPicked = Boolean(values.color);
 
-	// Farbe setzen und – falls nicht selbst getippt – den passenden Namen vorschlagen.
+	// Farbe setzen und, falls nicht selbst getippt, den passenden Namen vorschlagen.
 	function applyColor(hex) {
 		color = hex;
 		if (!colorNameTyped) colorName = nearestColorName(hex);
@@ -125,9 +125,9 @@
 				</div>
 			</fieldset>
 
-			<!-- Optionale Angaben stehen in einer grauen Karte – so sind sie klar von den Pflichtfeldern getrennt -->
+			<!-- Optionale Angaben stehen in einer grauen Karte. So sind sie klar von den Pflichtfeldern getrennt -->
 			<div class="optional fc-card">
-				<p class="fc-label mb-3">Optional – hilft dem Würfel beim Filtern</p>
+				<p class="fc-label mb-3">Optional: hilft dem Würfel beim Filtern</p>
 
 				<div class="mb-4">
 					<label for="item-color" class="form-label">Farbe</label>
@@ -156,7 +156,7 @@
 						/>
 					</div>
 					<p id="color-help" class="form-text mb-0">
-						Die Farbe wird aus dem Foto vorgeschlagen – du kannst sie anpassen.
+						Die Farbe wird aus dem Foto vorgeschlagen. Du kannst sie anpassen.
 					</p>
 				</div>
 

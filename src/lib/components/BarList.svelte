@@ -1,5 +1,5 @@
 <script>
-	// Balken-Liste (Rangliste mit horizontalen Balken) – nur HTML und CSS, keine Chart-Library.
+	// Balken-Liste (Rangliste mit horizontalen Balken), nur HTML und CSS, keine Chart-Library.
 	// Pro Zeile: Bild (optional), Name mit dünnem Balken darunter, Wert rechts.
 	// Alle Balken haben EINE Farbe: Die Länge zeigt die Menge, der Name sagt, was es ist.
 	//

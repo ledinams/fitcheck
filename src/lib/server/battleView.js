@@ -1,5 +1,5 @@
 // Bereitet Battles für die Anzeige auf (Liste, VS-Screen, Rangliste).
-// In der Datenbank stehen nur IDs und Stimmen – die Seiten brauchen aber die
+// In der Datenbank stehen nur IDs und Stimmen, die Seiten brauchen aber die
 // Outfits samt Teilen, Prozentwerte und die Info, was der eingeloggte User tun darf.
 import db from '#lib/server/db.js';
 
@@ -38,7 +38,7 @@ export async function enrichBattles(battles, userId) {
 				const myVote = battle.votes.find((vote) => vote.userId === userId)?.choice ?? null;
 				const isOpen = battle.status === 'open';
 
-				// Wichtig: Die Liste der Stimmen (wer wie gestimmt hat) geht NICHT an den Browser –
+				// Wichtig: Die Liste der Stimmen (wer wie gestimmt hat) geht NICHT an den Browser,
 				// nur die Zahlen.
 				return {
 					_id: battle._id,
@@ -58,7 +58,7 @@ export async function enrichBattles(battles, userId) {
 					myVote,
 					// Abstimmen dürfen nur Dritte, und nur einmal
 					canVote: isOpen && !isParticipant && !myVote,
-					// Zwischenstand erst zeigen, wenn man nicht mehr abstimmen kann –
+					// Zwischenstand erst zeigen, wenn man nicht mehr abstimmen kann,
 					// sonst würde er die eigene Wahl beeinflussen.
 					showResult: !isOpen || isParticipant || Boolean(myVote)
 				};

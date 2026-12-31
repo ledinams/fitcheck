@@ -1,5 +1,5 @@
 <script>
-	// Seite «Würfeln»: Outfit zusammenstellen – manuell oder mit dem Würfel.
+	// Seite «Würfeln»: Outfit zusammenstellen, manuell oder mit dem Würfel.
 	import EmptyState from '#lib/components/EmptyState.svelte';
 	import OutfitBuilder from '#lib/components/OutfitBuilder.svelte';
 
@@ -7,7 +7,7 @@
 </script>
 
 <svelte:head>
-	<title>{data.outfit ? 'Outfit bearbeiten' : 'Outfit würfeln'} – FitCheck</title>
+	<title>{data.outfit ? 'Outfit bearbeiten' : 'Outfit würfeln'} · FitCheck</title>
 </svelte:head>
 
 {#if data.outfit}
@@ -25,7 +25,7 @@
 	<EmptyState
 		icon="dice"
 		title="Zum Würfeln brauchst du Teile"
-		text="Lade zuerst ein paar Kleidungsstücke hoch – dann stellt dir der Würfel daraus Outfits zusammen."
+		text="Lade zuerst ein paar Kleidungsstücke hoch. Dann stellt dir der Würfel daraus Outfits zusammen."
 		href="/closet/new"
 		cta="Erstes Teil hinzufügen"
 	/>

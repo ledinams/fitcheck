@@ -16,7 +16,7 @@ export async function getItems(ownerId) {
 	return items;
 }
 
-/** Ein einzelnes Teil laden (ohne Besitzer-Prüfung – die macht die aufrufende Seite). */
+/** Ein einzelnes Teil laden (ohne Besitzer-Prüfung, die macht die aufrufende Seite). */
 export async function getItem(id) {
 	let item = null;
 	try {
@@ -88,7 +88,7 @@ export async function updateItem(id, ownerId, changes) {
 }
 
 /**
- * Teil löschen – inklusive Aufräumen:
+ * Teil löschen, inklusive Aufräumen:
  * 1. das Teil selbst, 2. das zugehörige Bild, 3. das Teil aus allen Outfits entfernen (Slot = null).
  */
 export async function deleteItem(id, ownerId) {

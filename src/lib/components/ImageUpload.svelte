@@ -10,7 +10,7 @@
 	import PhotoTip from '#lib/components/PhotoTip.svelte';
 
 	let {
-		file = $bindable(null), // verkleinertes Bild (Blob) – wird vom Formular mitgeschickt
+		file = $bindable(null), // verkleinertes Bild (Blob), wird vom Formular mitgeschickt
 		transparent = $bindable(false), // true = freigestelltes Bild (PNG)
 		currentUrl = '', // beim Bearbeiten: Adresse des bisherigen Fotos
 		oncolor // Rückmeldung: erkannte Farbe des Teils als Hex-Code

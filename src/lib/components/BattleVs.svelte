@@ -45,14 +45,14 @@
 		{#if winnerOutfit}
 			«{winnerOutfit.name}» gewinnt mit {Math.max(battle.percentA, battle.percentB)} %.
 		{:else}
-			Unentschieden – beide Outfits haben gleich viele Stimmen.
+			Unentschieden: Beide Outfits haben gleich viele Stimmen.
 		{/if}
 	{:else if battle.canVote}
 		Tippe auf deinen Favoriten.
 	{:else if battle.myVote}
 		Deine Stimme ist gezählt.
 	{:else}
-		Du bist selbst dabei – abstimmen dürfen nur andere.
+		Du bist selbst dabei. Abstimmen dürfen nur andere.
 	{/if}
 </p>
 

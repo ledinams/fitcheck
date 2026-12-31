@@ -16,7 +16,7 @@ export default defineConfig({
 
 			// Deployment auf Netlify (siehe Tutorial "Deployment mit SvelteKit und Netlify")
 			adapter: adapter({
-				edge: false, // normale Netlify Functions (Node.js) – nötig für den MongoDB-Treiber
+				edge: false, // normale Netlify Functions (Node.js), nötig für den MongoDB-Treiber
 				split: false, // eine einzige Function für die ganze App
 				publish: 'build' // Ausgabeordner, den Netlify veröffentlicht
 			})

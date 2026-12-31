@@ -1,10 +1,10 @@
 // DB-Funktionen für die Collection "ratings" (Bewertungen im Feed)
-// Dokument: { _id, outfitId, userId, score (1–5), createdAt, updatedAt }
+// Dokument: { _id, outfitId, userId, score (1 bis 5), createdAt, updatedAt }
 import { db } from './client.js';
 
 /**
  * Bewertung speichern. Pro User und Outfit gibt es nur EINE Bewertung:
- * "upsert" = update, falls es schon eine gibt – sonst insert. So kann man
+ * "upsert" = update, falls es schon eine gibt, sonst insert. So kann man
  * seine Bewertung später ändern, ohne dass Duplikate entstehen.
  */
 export async function rateOutfit(outfitId, userId, score) {

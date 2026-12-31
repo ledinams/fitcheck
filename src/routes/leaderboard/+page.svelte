@@ -11,14 +11,14 @@
 	let podium = $derived(data.ranking.slice(0, 3).map((entry, index) => ({ ...entry, rank: index + 1 })));
 	let others = $derived(data.ranking.slice(3).map((entry, index) => ({ ...entry, rank: index + 4 })));
 
-	// Bewertung als Text, z. B. «4.5» – oder ein Strich, wenn es noch keine gibt
+	// Bewertung als Text, z. B. «4.5», oder ein Strich, wenn es noch keine gibt
 	function ratingText(entry) {
-		return entry.rating.count > 0 ? entry.rating.average.toFixed(1) : '–';
+		return entry.rating.count > 0 ? entry.rating.average.toFixed(1) : '-';
 	}
 </script>
 
 <svelte:head>
-	<title>Rangliste – FitCheck</title>
+	<title>Rangliste · FitCheck</title>
 </svelte:head>
 
 <h1 class="mb-3">Community</h1>
@@ -62,7 +62,7 @@
 		{/each}
 	</ol>
 
-	<!-- Plätze 4–10 -->
+	<!-- Plätze 4 bis 10 -->
 	{#if others.length > 0}
 		<ol class="ranking" start="4">
 			{#each others as entry (entry._id)}
@@ -142,7 +142,7 @@
 		background: var(--fc-card);
 	}
 
-	/* Platz 1: helles Orange und mehr Luft nach oben – dadurch ragt die Kachel heraus */
+	/* Platz 1: helles Orange und mehr Luft nach oben, dadurch ragt die Kachel heraus */
 	.place-1 .tile {
 		padding-top: 2.75rem;
 		background: var(--fc-accent-soft);

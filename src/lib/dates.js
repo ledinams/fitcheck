@@ -2,7 +2,7 @@
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-// Wir rechnen immer in Schweizer Zeit. Netlify-Server laufen in UTC – ohne feste
+// Wir rechnen immer in Schweizer Zeit. Netlify-Server laufen in UTC. Ohne feste
 // Zeitzone wäre «heute» zwischen 00:00 und 02:00 Uhr auf dem Server noch «gestern».
 export const APP_TIMEZONE = 'Europe/Zurich';
 

@@ -10,7 +10,7 @@
 		items, // alle Teile dieses Slots
 		selectedId = $bindable(null), // gewähltes Teil (ID) oder null = leer
 		locked = $bindable(false), // «Behalten»: bleibt beim Würfeln gleich
-		filter = {}, // { occasion, season } – Teile, die nicht passen, werden blasser
+		filter = {}, // { occasion, season }: Teile, die nicht passen, werden blasser
 		spinning = false // läuft gerade die Würfel-Animation?
 	} = $props();
 

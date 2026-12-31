@@ -2,7 +2,7 @@
 // Randomizer-Logik von FitCheck («Vergessene Teile zurückholen»)
 //
 // Alle Funktionen hier sind REINE Funktionen: Sie bekommen Daten hinein und
-// geben ein Ergebnis zurück – ohne Datenbank, ohne Browser, ohne Seiteneffekte.
+// geben ein Ergebnis zurück, ohne Datenbank, ohne Browser, ohne Seiteneffekte.
 // Deshalb kann man sie einfach testen und erklären.
 // ---------------------------------------------------------------------------
 
@@ -10,7 +10,7 @@ import { CATEGORIES, SLOTS, FORGOTTEN_DAYS, MAX_WEIGHT_DAYS } from './constants.
 import { daysSince } from './dates.js';
 
 // Optionale Slots (Kopf, Jacke, Accessoire) bleiben beim Würfeln mit dieser
-// Wahrscheinlichkeit leer – sonst hätte JEDES Outfit eine Mütze und eine Jacke.
+// Wahrscheinlichkeit leer, sonst hätte JEDES Outfit eine Mütze und eine Jacke.
 export const EMPTY_CHANCE = 0.25;
 
 /**
@@ -36,7 +36,7 @@ export function itemWeight(item, now = new Date()) {
 /**
  * Gilt ein Teil als «vergessen» (Gespenst-Symbol)?
  * Ja, wenn es länger als 30 Tage nicht getragen wurde. Bei nie getragenen Teilen
- * zählt das Datum, an dem das Teil erfasst wurde – ein frisch hochgeladenes Teil
+ * zählt das Datum, an dem das Teil erfasst wurde. Ein frisch hochgeladenes Teil
  * ist also nicht sofort «vergessen».
  */
 export function isForgotten(item, now = new Date()) {
@@ -45,7 +45,7 @@ export function isForgotten(item, now = new Date()) {
 }
 
 /**
- * Zieht EIN Teil aus einer Liste – gewichtet oder rein zufällig.
+ * Zieht EIN Teil aus einer Liste, gewichtet oder rein zufällig.
  *
  * So funktioniert der gewichtete Zufall (wie ein Glücksrad):
  * 1. Jedes Teil bekommt ein Stück vom Rad, so gross wie sein Gewicht.
@@ -75,7 +75,7 @@ export function pickWeighted(items, options = {}) {
 
 /**
  * Passt ein Teil zu den gewählten Filtern (Anlass, Saison)?
- * Teile OHNE Angabe passen immer – so funktioniert der Filter auch,
+ * Teile OHNE Angabe passen immer. So funktioniert der Filter auch,
  * wenn man beim Erfassen nur die Pflichtfelder ausgefüllt hat.
  */
 export function matchesFilter(item, filter = {}) {

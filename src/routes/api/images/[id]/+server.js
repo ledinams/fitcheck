@@ -10,7 +10,7 @@ import db from '#lib/server/db.js';
  * - Der Browser kann jedes Bild einzeln cachen.
  *
  * Hinweis: Bilder sind über ihre (nicht erratbare) ID abrufbar, auch von anderen
- * Usern – das ist nötig, damit Outfits im Feed und in Battles sichtbar sind.
+ * Usern. Das ist nötig, damit Outfits im Feed und in Battles sichtbar sind.
  */
 export async function GET({ params }) {
 	const image = await db.getImage(params.id);

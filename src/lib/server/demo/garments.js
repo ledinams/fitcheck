@@ -56,7 +56,7 @@ export function tshirt(color) {
 	);
 }
 
-// Körper mit langen Ärmeln – Grundform für Hoodie, Hemd und Longsleeve
+// Körper mit langen Ärmeln: Grundform für Hoodie, Hemd und Longsleeve
 const LONG_BODY =
 	'M46 10 L26 16 L12 76 L8 124 L24 128 L31 80 L35 50 L33 126 Q64 131 95 126 L93 50 L97 80 L104 128 L120 124 L116 76 L102 16 L82 10 Q64 30 46 10 Z';
 

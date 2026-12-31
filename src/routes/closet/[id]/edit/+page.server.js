@@ -3,7 +3,7 @@ import db from '#lib/server/db.js';
 import { readImage, readItemFields } from '#lib/server/itemForm.js';
 import { setFlash } from '#lib/server/session.js';
 
-// Teil laden – nur wenn es dem eingeloggten User gehört (sonst 404).
+// Teil laden, nur wenn es dem eingeloggten User gehört (sonst 404).
 async function loadOwnItem(id, user) {
 	const item = await db.getItem(id);
 	if (!item || item.ownerId !== user.id) {

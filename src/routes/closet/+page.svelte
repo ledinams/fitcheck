@@ -1,5 +1,5 @@
 <script>
-	// Kleiderschrank: alle eigenen Teile als Raster – mit Filter, Suche und Sortierung.
+	// Kleiderschrank: alle eigenen Teile als Raster, mit Filter, Suche und Sortierung.
 	// Gefiltert wird direkt im Browser ($derived), weil alle Teile schon geladen sind:
 	// Das fühlt sich sofort an und braucht keinen neuen Server-Request.
 	import { CATEGORIES } from '#lib/constants.js';
@@ -75,7 +75,7 @@
 </script>
 
 <svelte:head>
-	<title>Dein Schrank – FitCheck</title>
+	<title>Dein Schrank · FitCheck</title>
 </svelte:head>
 
 <div class="fc-section-head">

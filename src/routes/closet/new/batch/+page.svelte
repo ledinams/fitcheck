@@ -165,7 +165,7 @@
 </script>
 
 <svelte:head>
-	<title>Mehrere Teile hinzufügen – FitCheck</title>
+	<title>Mehrere Teile hinzufügen · FitCheck</title>
 </svelte:head>
 
 <div class="fc-topbar">

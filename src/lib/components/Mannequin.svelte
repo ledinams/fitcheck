@@ -1,10 +1,10 @@
 <script>
-	// Die Puppe – das Herzstück von FitCheck.
+	// Die Puppe, das Herzstück von FitCheck.
 	//
 	// Aufbau:
 	// 1. Unten liegt eine selbst gezeichnete SVG-Silhouette (schlicht, geschlechtsneutral).
 	// 2. Darüber liegen pro Slot absolut positionierte «Zonen». Die Positionen sind in
-	//    Prozent angegeben – so passt alles bei jeder Grösse (responsive).
+	//    Prozent angegeben. So passt alles bei jeder Grösse (responsive).
 	// 3. In jeder Zone liegt das Bild des Teils mit object-fit: contain.
 	//
 	// Props:
@@ -19,7 +19,7 @@
 	let { items = {}, pose = 'standard', interactive = false, locked = {}, onslotclick, lazy = false } = $props();
 
 	// Körperteile der Silhouette als SVG-Pfade (Koordinatensystem 200 x 400).
-	// Arme und Beine sind dicke Linien mit runden Enden – so lassen sich die Posen
+	// Arme und Beine sind dicke Linien mit runden Enden. So lassen sich die Posen
 	// mit wenigen Zahlen verändern.
 	const SHAPES = {
 		standard: {
@@ -206,7 +206,7 @@
 		height: 100%;
 	}
 
-	/* Die Puppe ist bewusst blass (helles Grau) – so stehen die Kleider im Vordergrund */
+	/* Die Puppe ist bewusst blass (helles Grau). So stehen die Kleider im Vordergrund */
 	.body {
 		fill: #d9d9d5;
 		stroke: #d9d9d5;
@@ -275,7 +275,7 @@
 		filter: none;
 	}
 
-	/* Sticker leicht gedreht und versetzt – wirkt wie eine Collage, und die Jacke
+	/* Sticker leicht gedreht und versetzt. Das wirkt wie eine Collage, und die Jacke
 	   verdeckt das Oberteil nicht komplett. */
 	.zone-kopf img.sticker {
 		transform: rotate(-4deg);

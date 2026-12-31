@@ -1,5 +1,5 @@
 <script>
-	// Statistik: Was trage ich wirklich – und was hängt nur im Schrank?
+	// Statistik: Was trage ich wirklich, und was hängt nur im Schrank?
 	import { wornLabel } from '#lib/dates.js';
 	import BarList from '#lib/components/BarList.svelte';
 	import EmptyState from '#lib/components/EmptyState.svelte';
@@ -34,7 +34,7 @@
 </script>
 
 <svelte:head>
-	<title>Statistik – FitCheck</title>
+	<title>Statistik · FitCheck</title>
 </svelte:head>
 
 <h1 class="mb-4">Statistik</h1>
@@ -69,7 +69,7 @@
 	</section>
 
 	<!-- Drei weitere Kennzahlen in einer Zeile. Im HTML steht zuerst die Bezeichnung (dt), dann
-	     der Wert (dd) – das CSS dreht die Reihenfolge um, damit die Zahl oben steht. -->
+	     der Wert (dd), das CSS dreht die Reihenfolge um, damit die Zahl oben steht. -->
 	<dl class="facts fc-card-outline">
 		<div>
 			<dt class="fc-label">Vergessen</dt>
@@ -149,7 +149,7 @@
 		<section class="wide" aria-labelledby="history-title">
 			<h2 id="history-title">Verlauf</h2>
 			<p class="lead-text">
-				Anteil deiner Teile, die du in den jeweils letzten 30 Tagen getragen hast – ein Messpunkt pro Woche.
+				Anteil deiner Teile, die du in den jeweils letzten 30 Tagen getragen hast. Ein Messpunkt pro Woche.
 			</p>
 			{#if data.history.length < 2}
 				<p class="text-secondary mb-0">
@@ -257,7 +257,7 @@
 
 	.warmers {
 		display: grid;
-		/* minmax(0, 1fr): Die Spalte wird nie breiter als der Bildschirm – lange Namen werden gekürzt */
+		/* minmax(0, 1fr): Die Spalte wird nie breiter als der Bildschirm, lange Namen werden gekürzt */
 		grid-template-columns: minmax(0, 1fr);
 		list-style: none;
 		margin: 0;

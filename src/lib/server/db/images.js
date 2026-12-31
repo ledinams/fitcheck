@@ -4,7 +4,7 @@
 // Warum eine eigene Collection? Die Bilder sind gross. Wenn sie direkt im Teil
 // (items) stehen würden, müsste jede Seite alle Bilddaten mitladen. So speichert
 // das Teil nur die imageId, und der Browser holt das Bild separat über
-// /api/images/[id] – die Seiten-Antworten bleiben klein (Netlify-Functions
+// /api/images/[id]. Die Seiten-Antworten bleiben klein (Netlify-Functions
 // haben Grössenlimits) und der Browser kann die Bilder cachen.
 import { Binary } from 'mongodb';
 import { db, toObjectId } from './client.js';
@@ -43,7 +43,7 @@ export async function getImage(id) {
 	return image;
 }
 
-/** Bild löschen – nur, wenn es dem User gehört (ownerId in der Abfrage). */
+/** Bild löschen, aber nur, wenn es dem User gehört (ownerId in der Abfrage). */
 export async function deleteImage(id, ownerId) {
 	try {
 		const _id = toObjectId(id);

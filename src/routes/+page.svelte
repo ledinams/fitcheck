@@ -21,13 +21,13 @@
 		},
 		{
 			title: 'Heute getragen',
-			text: 'Ein Tipp genügt – so lernt FitCheck, was du oft und was du nie trägst.'
+			text: 'Ein Tipp genügt. So lernt FitCheck, was du oft und was du nie trägst.'
 		}
 	];
 </script>
 
 <svelte:head>
-	<title>FitCheck – Was ziehst du heute an?</title>
+	<title>FitCheck · Was ziehst du heute an?</title>
 </svelte:head>
 
 <!-- Begrüssung: Datum klein darüber, rechts das «+» für ein neues Teil -->
@@ -51,7 +51,7 @@
 	<div class="hero-text">
 		{#if isNew}
 			<h2 id="hero-title">Dein Schrank ist noch leer.</h2>
-			<p>Lade dein erstes Teil hoch – in drei Schritten bist du startklar.</p>
+			<p>Lade dein erstes Teil hoch. In drei Schritten bist du startklar.</p>
 			<a class="btn btn-primary btn-lg" href="/closet/new">
 				<i class="bi bi-plus-lg" aria-hidden="true"></i>
 				Erstes Teil hinzufügen
@@ -129,7 +129,7 @@
 		{#if data.forgotten.length === 0}
 			<p class="fc-card all-good">
 				<i class="bi bi-check-circle-fill" aria-hidden="true"></i>
-				Stark – kein Teil hängt seit über 30 Tagen ungetragen im Schrank.
+				Stark! Kein Teil hängt seit über 30 Tagen ungetragen im Schrank.
 			</p>
 		{:else}
 			<ForgottenHint />
@@ -157,7 +157,7 @@
 				<span class="icon-circle" aria-hidden="true"><i class="bi bi-lightning-charge-fill"></i></span>
 				<span class="link-text">
 					<strong>Fit-Battles</strong>
-					<span>Zwei Outfits, eine Stimme – wer gewinnt?</span>
+					<span>Zwei Outfits, eine Stimme: Wer gewinnt?</span>
 				</span>
 				<i class="bi bi-chevron-right chevron" aria-hidden="true"></i>
 			</a>

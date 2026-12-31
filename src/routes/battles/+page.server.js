@@ -10,7 +10,7 @@ export async function load({ locals }) {
 	open.sort((a, b) => Number(b.canVote) - Number(a.canVote));
 
 	return {
-		open, // «Offen – stimm ab»: laufende Battles anderer User
+		open, // «Jetzt abstimmen»: laufende Battles anderer User
 		mine: battles.filter((battle) => battle.isParticipant), // «Meine Battles»
 		closed: battles.filter((battle) => battle.status === 'closed') // «Beendet»
 	};

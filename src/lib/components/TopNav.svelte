@@ -47,7 +47,7 @@
 
 <header class="fc-header">
 	<div class="fc-wrap bar">
-		<a class="brand" href="/" aria-label="FitCheck – zur Startseite">
+		<a class="brand" href="/" aria-label="FitCheck, zur Startseite">
 			<img src={logo} alt="" width="28" height="28" />
 			<span>FitCheck</span>
 		</a>

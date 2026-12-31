@@ -1,6 +1,6 @@
 // Zentrale Konstanten der App.
 // Alles, was an mehreren Stellen gebraucht wird (Kategorien, Anlässe, Grenzwerte),
-// steht hier – so gibt es nur EINE Quelle und keine Tippfehler in den Seiten.
+// steht hier. So gibt es nur EINE Quelle und keine Tippfehler in den Seiten.
 
 // Kategorien = Slots der Puppe. Die Reihenfolge ist die Reihenfolge von oben nach unten.
 // "optional: true" heisst: Dieser Slot darf in einem Outfit leer bleiben.

@@ -1,14 +1,14 @@
 // Zentrale Sammelstelle für alle Datenbank-Funktionen.
 //
 // Die Funktionen selbst liegen nach Collection sortiert im Ordner ./db/ (eine Datei
-// pro Collection – so bleibt jede Datei kurz und übersichtlich). Hier werden sie zu
+// pro Collection, so bleibt jede kurz und übersichtlich). Hier werden sie zu
 // EINEM Objekt zusammengefasst, damit die Seiten wie im Unterricht arbeiten können:
 //
 //   import db from '#lib/server/db.js';
 //   const items = await db.getItems(locals.user.id);
 //
 // Der Ordner "server" sorgt dafür, dass dieser Code nie im Browser landet
-// (SvelteKit verbietet den Import von dort in Client-Code) – das DB-Passwort bleibt geheim.
+// (SvelteKit verbietet den Import von dort in Client-Code). Das DB-Passwort bleibt geheim.
 import * as users from './db/users.js';
 import * as images from './db/images.js';
 import * as items from './db/items.js';

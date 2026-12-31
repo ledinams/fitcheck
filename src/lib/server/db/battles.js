@@ -107,7 +107,7 @@ export async function createBattle({ outfitAId, outfitBId, userAId, userBId }) {
 }
 
 /**
- * Stimme abgeben. Alle Regeln stehen direkt in der Abfrage – die Stimme wird nur
+ * Stimme abgeben. Alle Regeln stehen direkt in der Abfrage. Die Stimme wird nur
  * gespeichert, wenn ALLE Bedingungen stimmen:
  * - das Battle ist noch offen
  * - der User ist keiner der beiden Beteiligten (nur Dritte dürfen abstimmen)

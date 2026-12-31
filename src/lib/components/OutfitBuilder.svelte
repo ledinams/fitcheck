@@ -1,6 +1,6 @@
 <script>
 	// Outfit-Builder: Puppe + Würfel (Slot-Machine) + Karussells + Speichern.
-	// Die eigentliche Zufalls-Logik steckt in outfitLogic.js (reine Funktionen) –
+	// Die eigentliche Zufalls-Logik steckt in outfitLogic.js (reine Funktionen),
 	// hier geht es nur um die Bedienung und die Animation.
 	import { onMount } from 'svelte';
 	import { enhance } from '$app/forms';
@@ -30,7 +30,7 @@
 	const startSlots = { ...emptySlots(), ...(outfit?.slots ?? {}) };
 	const startLocked = { kopf: false, oberteil: false, jacke: false, hose: false, schuhe: false, accessoire: false };
 
-	// Start mit einem bestimmten Teil: Es wird gesetzt und sein Slot gesperrt –
+	// Start mit einem bestimmten Teil: Es wird gesetzt und sein Slot gesperrt,
 	// der Würfel ergänzt dann nur noch den Rest des Outfits.
 	// svelte-ignore state_referenced_locally
 	const startItem = items.find((item) => item._id === startItemId);
@@ -46,7 +46,7 @@
 	let pose = $state(outfit?.pose ?? 'standard');
 	let occasion = $state(''); // Filter Anlass ('' = alle)
 	let season = $state(''); // Filter Saison
-	let weighted = $state(true); // «Vergessene Teile zurückholen» – standardmässig AN
+	let weighted = $state(true); // «Vergessene Teile zurückholen», standardmässig AN
 	let spinning = $state(false);
 	let saving = $state(''); // welcher Speichern-Button läuft gerade? ('save' | 'wear' | '')
 	// Selbst getippter Name. null = es gilt der automatische Vorschlag.
@@ -93,7 +93,7 @@
 	// Ziel der Speichern-Action. Beim Bearbeiten bleibt die Outfit-ID in der URL.
 	let saveAction = $derived(outfit ? `?/save&outfit=${outfit._id}` : '?/save');
 
-	/** Würfelt ein Outfit – mit kurzer Slot-Machine-Animation. */
+	/** Würfelt ein Outfit, mit kurzer Slot-Machine-Animation. */
 	function shuffle() {
 		if (spinning) return;
 
@@ -146,7 +146,7 @@
 	function jumpToSlot(slot) {
 		const section = document.getElementById('slot-' + slot);
 		section?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-		// Fokus auf das gewählte (oder erste) Teil – hilft bei Tastatur-Bedienung
+		// Fokus auf das gewählte (oder erste) Teil, das hilft bei Tastatur-Bedienung
 		section?.querySelector('.pick.selected, .pick')?.focus({ preventScroll: true });
 	}
 
@@ -319,7 +319,7 @@
 				{/if}
 			</div>
 			{#if selectedCount === 0}
-				<p class="form-text mb-0 mt-2">Wähle mindestens ein Teil aus – oder tippe auf «Würfeln».</p>
+				<p class="form-text mb-0 mt-2">Wähle mindestens ein Teil aus oder tippe auf «Würfeln».</p>
 			{/if}
 		</form>
 	</div>
@@ -354,7 +354,7 @@
 		}
 	}
 
-	/* Die linke Spalte bleibt beim Scrollen stehen – aber nur, wenn der Bildschirm hoch genug
+	/* Die linke Spalte bleibt beim Scrollen stehen, aber nur, wenn der Bildschirm hoch genug
 	   ist. Auf niedrigen Bildschirmen wäre der Speichern-Button sonst nicht erreichbar. */
 	@media (min-width: 992px) and (min-height: 800px) {
 		.stage-col {
@@ -491,7 +491,7 @@
 		color: var(--fc-muted);
 	}
 
-	/* Bootstrap rückt den Schalter normalerweise nach links ein – hier steht er frei rechts */
+	/* Bootstrap rückt den Schalter normalerweise nach links ein, hier steht er frei rechts */
 	.weighted .form-switch {
 		padding: 0;
 		flex-shrink: 0;
@@ -536,7 +536,7 @@
 		margin-top: 1.5rem;
 	}
 
-	/* Auf dem Desktop stehen die Einstellungen schon oben neben der Puppe –
+	/* Auf dem Desktop stehen die Einstellungen schon oben neben der Puppe,
 	   darum braucht das Speichern-Formular dort keinen Abstand nach oben. */
 	@media (min-width: 992px) {
 		.save {
@@ -570,7 +570,7 @@
 
 	.slots-col {
 		display: grid;
-		/* minmax(0, 1fr): Die Spalte darf nicht breiter werden als der Bildschirm –
+		/* minmax(0, 1fr): Die Spalte darf nicht breiter werden als der Bildschirm,
 		   die Karussells scrollen dann in sich selbst. */
 		grid-template-columns: minmax(0, 1fr);
 		min-width: 0;

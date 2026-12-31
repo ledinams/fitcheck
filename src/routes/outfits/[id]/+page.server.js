@@ -4,7 +4,7 @@ import db from '#lib/server/db.js';
 import { setFlash } from '#lib/server/session.js';
 import { wearOutfit } from '#lib/server/wearOutfit.js';
 
-// Outfit laden – nur wenn es dem eingeloggten User gehört (sonst 404).
+// Outfit laden, nur wenn es dem eingeloggten User gehört (sonst 404).
 async function loadOwnOutfit(id, user) {
 	const outfit = await db.getOutfit(id);
 	if (!outfit || outfit.ownerId !== user.id) {
@@ -19,7 +19,7 @@ export async function load({ params, locals }) {
 
 	return {
 		outfit,
-		rating: ratings[outfit._id], // { average, count } – nur bei öffentlichen Outfits interessant
+		rating: ratings[outfit._id], // { average, count }, nur bei öffentlichen Outfits interessant
 		wornToday: outfit.wornDates.some((date) => dayKey(date) === dayKey())
 	};
 }

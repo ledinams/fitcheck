@@ -8,14 +8,14 @@ export function load({ locals }) {
 }
 
 export const actions = {
-	// «Wie heisst du?» – Profil light ohne Passwort.
+	// «Wie heisst du?»: Profil light ohne Passwort.
 	// Gibt es den Nickname schon, wird dieses Profil geöffnet. Sonst wird ein neues angelegt.
 	login: async ({ request, cookies, url }) => {
 		const data = await request.formData();
 		const nickname = data.get('nickname')?.toString().trim() ?? '';
 		const values = { nickname }; // damit das Formular die Eingabe bei einem Fehler behält
 
-		// Validierung (immer auf dem Server – dem Browser darf man nie vertrauen)
+		// Validierung (immer auf dem Server, dem Browser darf man nie vertrauen)
 		if (nickname.length < 2 || nickname.length > 20) {
 			return fail(400, { error: 'Dein Nickname braucht 2 bis 20 Zeichen.', values });
 		}

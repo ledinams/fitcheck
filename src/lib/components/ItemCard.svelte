@@ -12,7 +12,7 @@
 	let forgotten = $derived(isForgotten(item));
 
 	// Zweite Zeile: Bei vergessenen oder nie getragenen Teilen steht, WIE LANGE das Teil
-	// nicht getragen wurde – sonst, WIE OFT.
+	// nicht getragen wurde. Sonst, WIE OFT.
 	let wornText = $derived(
 		forgotten || item.wearCount === 0 ? wornLabel(item.lastWornAt) : `${item.wearCount}× getragen`
 	);

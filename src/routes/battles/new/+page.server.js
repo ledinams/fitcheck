@@ -47,13 +47,13 @@ export const actions = {
 		// Der Gegner muss ein öffentliches Outfit eines ANDEREN Users sein.
 		const outfitB = candidates.find((outfit) => outfit._id === outfitBId);
 		if (!outfitB) {
-			return fail(400, { error: 'Wähle ein Gegner-Outfit aus – oder tippe auf «Zufälliger Gegner».', values });
+			return fail(400, { error: 'Wähle ein Gegner-Outfit aus oder tippe auf «Zufälliger Gegner».', values });
 		}
 
 		// Kein zweites Battle zwischen denselben zwei Outfits, solange eines läuft.
 		const existing = await db.findOpenBattle(outfitA._id, outfitB._id);
 		if (existing) {
-			setFlash(cookies, url, 'Dieses Battle läuft schon – hier ist der aktuelle Stand.', 'info');
+			setFlash(cookies, url, 'Dieses Battle läuft schon. Hier ist der aktuelle Stand.', 'info');
 			redirect(303, '/battles/' + existing._id);
 		}
 

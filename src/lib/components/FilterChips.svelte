@@ -3,7 +3,7 @@
 	//
 	// Props:
 	// - options: [{ value, label, count?, ghost? }]   ghost: true = Gespenst-Symbol vor dem Text
-	// - value:   aktuell gewählter Wert – mit bind:value an die Eltern-Seite gekoppelt
+	// - value:   aktuell gewählter Wert, mit bind:value an die Eltern-Seite gekoppelt
 	// - label:   Beschreibung der Gruppe für Screenreader
 	// - scroll:  true = eine Zeile zum seitlichen Wischen (Handy)
 	import GhostIcon from '#lib/components/GhostIcon.svelte';
