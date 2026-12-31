@@ -16,6 +16,8 @@ export async function handle({ event, resolve }) {
 		return resolve(event);
 	}
 
+	await db.keepDemoDataFresh(); // höchstens einmal pro Stunde eine kurze Abfrage
+
 	const userId = event.cookies.get(USER_COOKIE);
 	if (userId) {
 		const user = await db.getUser(userId);

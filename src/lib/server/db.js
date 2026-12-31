@@ -15,6 +15,7 @@ import * as items from './db/items.js';
 import * as outfits from './db/outfits.js';
 import * as ratings from './db/ratings.js';
 import * as battles from './db/battles.js';
+import * as demo from './db/demo.js';
 
 export default {
 	...users, // getUser, getUserByNickname, createUser, getNicknames
@@ -22,5 +23,6 @@ export default {
 	...items, // getItems, getItem, getItemsByIds, createItem, updateItem, deleteItem, removeItemFromSlot, markItemsWorn
 	...outfits, // getOutfits, getOutfit, getOutfitsByIds, getPublicOutfits, countOutfits, getOutfitsWithItem, createOutfit, updateOutfit, addWornDate, deleteOutfit
 	...ratings, // rateOutfit, getRatingSummary
-	...battles // getBattles, getBattle, createBattle, voteBattle, countVotes, countOpenBattlesForOutfit, findOpenBattle
+	...battles, // getBattles, getBattle, createBattle, voteBattle, countVotes, countOpenBattlesForOutfit, findOpenBattle
+	...demo // keepDemoDataFresh
 };

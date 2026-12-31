@@ -1,7 +1,8 @@
 // DB-Funktionen für die Collection "battles" (Fit-Battles)
 // Dokument: { _id, outfitAId, outfitBId, userAId, userBId,
 //             votes: [{ userId, choice: 'A' | 'B' }], status: 'open' | 'closed',
-//             winner: 'A' | 'B' | 'draw' | null, endsAt, closedAt, createdAt }
+//             winner: 'A' | 'B' | 'draw' | null, endsAt, closedAt, createdAt,
+//             demo?: true (nur bei Demo-Battles) }
 import { BATTLE_HOURS, BATTLE_MAX_VOTES } from '#lib/constants.js';
 import { db, toObjectId, withStringId } from './client.js';
 
@@ -29,10 +30,17 @@ async function closeBattle(battle) {
 		);
 }
 
+/** Neues Ende: 48 Stunden ab jetzt. */
+function newEnd() {
+	return new Date(Date.now() + BATTLE_HOURS * 60 * 60 * 1000);
+}
+
 /**
  * Beendet alle Battles, deren 48 Stunden abgelaufen sind.
  * Das passiert «lazy» immer dann, wenn Battles gelesen werden: Auf Netlify gibt es
  * keinen dauernd laufenden Server, der mit einem Timer pünktlich schliessen könnte.
+ * Demo-Battles gehen stattdessen in die Verlängerung, damit es in der App immer etwas
+ * zum Abstimmen gibt.
  */
 async function closeExpiredBattles() {
 	const expired = await db
@@ -40,7 +48,11 @@ async function closeExpiredBattles() {
 		.find({ status: 'open', endsAt: { $lte: new Date() } })
 		.toArray();
 	for (const battle of expired) {
-		await closeBattle(battle);
+		if (battle.demo) {
+			await db.collection('battles').updateOne({ _id: battle._id }, { $set: { endsAt: newEnd() } });
+		} else {
+			await closeBattle(battle);
+		}
 	}
 }
 
@@ -75,7 +87,6 @@ export async function getBattle(id) {
 /** Neues Battle starten: A fordert B heraus. Läuft 48 Stunden. Gibt die neue ID zurück. */
 export async function createBattle({ outfitAId, outfitBId, userAId, userBId }) {
 	try {
-		const now = new Date();
 		const battle = {
 			outfitAId,
 			outfitBId,
@@ -84,8 +95,8 @@ export async function createBattle({ outfitAId, outfitBId, userAId, userBId }) {
 			votes: [],
 			status: 'open',
 			winner: null,
-			endsAt: new Date(now.getTime() + BATTLE_HOURS * 60 * 60 * 1000),
-			createdAt: now
+			endsAt: newEnd(),
+			createdAt: new Date()
 		};
 		const result = await db.collection('battles').insertOne(battle);
 		return result.insertedId.toString();

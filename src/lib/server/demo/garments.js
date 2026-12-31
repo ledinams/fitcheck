@@ -3,7 +3,7 @@
 // KEINE fremden Bilder: Alle Formen sind eigene, einfache Pfade.
 //
 // Die viewBox jedes Teils hat das gleiche Seitenverhältnis wie seine Zone auf der Puppe
-// (siehe Mannequin.svelte) – so sitzen die Teile wie angezogen.
+// (siehe Mannequin.svelte), so sitzen die Teile wie angezogen.
 
 /** Macht eine Farbe heller (amount > 0) oder dunkler (amount < 0). amount: -1 bis 1 */
 function shade(hex, amount) {
