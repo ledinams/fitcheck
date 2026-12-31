@@ -350,23 +350,23 @@ Die erste Version des Prototyps entstand schon vor dem Mockup. Ihr dunkles Desig
 
 - **Getestete Version:** Separat deployt, Link und Commit/Tag siehe «Getestete Version» in der [Projektübersicht](#projektübersicht--zugänge). Alle Verbesserungen kamen erst danach dazu.
 - **Ziele der Prüfung:** Ich wollte herausfinden:
-  1. Schaffen es neue Nutzer ohne Hilfe, ein Kleidungsstück zu erfassen?
-  2. Verstehen sie, wie man sich ein Outfit vorschlagen lässt und wie das Schloss funktioniert?
-  3. Verstehen sie, wofür «Heute getragen» da ist?
-  4. Finden sie heraus, welches Teil lange nicht getragen wurde?
-  5. Sind die Bewertung mit Flammen und die Battles ohne Erklärung verständlich?
-  6. Finden sie die App nützlich und würden sie sie benutzen (Proof of Value)?
+  - **Ziel 1:** Schaffen es neue Nutzer ohne Hilfe, ein Kleidungsstück zu erfassen?
+  - **Ziel 2:** Verstehen sie, wie man sich ein Outfit vorschlagen lässt und wie das Schloss funktioniert?
+  - **Ziel 3:** Verstehen sie, wofür «Heute getragen» da ist?
+  - **Ziel 4:** Finden sie heraus, welches Teil lange nicht getragen wurde?
+  - **Ziel 5:** Sind die Bewertung mit Flammen und die Battles ohne Erklärung verständlich?
+  - **Ziel 6:** Finden sie die App nützlich und würden sie sie benutzen (Proof of Value)?
 - **Vorgehen:** Moderierter Usability-Test vor Ort in der Kleinklasse am 16.12.2026, mit lautem Denken (Thinking Aloud), etwa 10 Minuten pro Person. Die Testperson bediente die Live-Version auf dem Smartphone, die Aufgaben standen schriftlich auf dem Laptop. Für Aufgabe 1 startete sie mit einem neuen, leeren Profil, ab Aufgabe 2 mit meinem eigenen Profil «Amsal». Geplant war das Demo-Profil «Dozent», die Abweichung steht im Testskript. Pro Aufgabe habe ich Erfolg, Zeit und Beobachtungen protokolliert (Feedback Grid), nach jeder Aufgabe kurz nachgefragt und am Schluss ein Kurzinterview geführt. Ausgewertet wurde mit einer Issue Map, einer Issue-Liste und dem Schweregrad 0 bis 4 nach Nielsen. Details im [Testskript](docs/usability/testskript.md).
 - **Stichprobe:** 2 Mitstudierende aus der Kleinklasse Prototyping (ZHAW), die FitCheck vorher nicht kannten. Beide gehören zur primären Zielgruppe (Studierende, 18 bis 30 Jahre).
   - TP1: Wirtschaftsinformatik, 3. Semester, 20 bis 25 Jahre, nutzt Pinterest für Outfit-Ideen, iPhone.
   - TP2: Wirtschaftsinformatik, 3. Semester, 20 bis 25 Jahre, kennt keine vergleichbare App, Android.
 - **Aufgaben/Szenarien:** Ausgangslage: «Sie haben viele Kleider, ziehen aber fast immer dieselben paar Teile an. Ein Kollege hat Ihnen FitCheck empfohlen.»
-  1. «Sie möchten die App ausprobieren und ein Kleidungsstück, das Sie gerade tragen, darin festhalten.»
-  2. «Morgen haben Sie Uni und wissen nicht, was Sie anziehen sollen. Sie möchten, dass die App Ihnen einen Vorschlag macht.»
-  3. «Die Hose im Vorschlag gefällt Ihnen, der Rest nicht. Sie möchten einen anderen Vorschlag, bei dem die Hose bleibt.»
-  4. «Sie ziehen dieses Outfit heute an. Sie möchten es später wiederfinden, und die App soll wissen, dass Sie es heute tragen.»
-  5. «Sie haben das Gefühl, dass manche Kleider schon ewig unberührt im Schrank liegen. Sie möchten wissen, welches Teil das ist.»
-  6. «Sie möchten sehen, was andere zusammengestellt haben, und Ihre Meinung dazu abgeben. Zwei andere Personen können sich nicht einigen, wessen Outfit besser ist. Sie möchten bei der Entscheidung helfen.»
+  - **Aufgabe 1:** «Sie möchten die App ausprobieren und ein Kleidungsstück, das Sie gerade tragen, darin festhalten.»
+  - **Aufgabe 2:** «Morgen haben Sie Uni und wissen nicht, was Sie anziehen sollen. Sie möchten, dass die App Ihnen einen Vorschlag macht.»
+  - **Aufgabe 3:** «Die Hose im Vorschlag gefällt Ihnen, der Rest nicht. Sie möchten einen anderen Vorschlag, bei dem die Hose bleibt.»
+  - **Aufgabe 4:** «Sie ziehen dieses Outfit heute an. Sie möchten es später wiederfinden, und die App soll wissen, dass Sie es heute tragen.»
+  - **Aufgabe 5:** «Sie haben das Gefühl, dass manche Kleider schon ewig unberührt im Schrank liegen. Sie möchten wissen, welches Teil das ist.»
+  - **Aufgabe 6:** «Sie möchten sehen, was andere zusammengestellt haben, und Ihre Meinung dazu abgeben. Zwei andere Personen können sich nicht einigen, wessen Outfit besser ist. Sie möchten bei der Entscheidung helfen.»
 - **Kennzahlen & Beobachtungen:**
 
   | Aufgabe | TP1 | TP2 | Ohne Hilfe geschafft | Ø Zeit |

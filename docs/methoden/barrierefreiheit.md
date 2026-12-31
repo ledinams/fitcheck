@@ -27,7 +27,7 @@ axe-core lief ausserhalb des Repositories. Es ist kein neues Paket dazugekommen.
 | 7 | Battle-Karten ragen bei 320 px aus dem Rand | 1.4.10 Umfluss | Battles | Karte wird höchstens so breit wie der Bildschirm |
 | 8 | Wer mit der Tastatur navigiert, muss auf jeder Seite durch das ganze Menü | 2.4.1 Blöcke umgehen | alle Seiten | Link «Zum Inhalt springen» als erster Tab-Stopp |
 
-**Ergebnis:** 0 Verstösse in 75 Zuständen, kein seitliches Scrollen bei 320 px.
+**Ergebnis:** 0 Verstösse in 75 Zuständen, kein seitliches Scrollen bei 320 px. Die automatische Prüfung wurde nach den letzten Änderungen am 31.12.2026 mit dem fertigen Build wiederholt, wieder ohne Verstoss.
 
 ## 3. Was schon vorher erfüllt war
 
